@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "tools": [
     {
       "id": "ai2ps",
@@ -3080,22 +3080,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.118.0",
-        "date": "2026-11-30",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.118.0.exe",
-        "sha256": "83288b09376a231ce6285733d71186b6cc65b1ee6f621067e7fca5aab6ab5840",
-        "size": 66255239,
-        "notes": "선 따라 계단 — 꺾인 곳 참 · 참 높이 간격 (호용 2026-11-30 '스플라인은 잘 먹는데 각도가 확 꺾이는 직선은 잘 못하잖아 — 꺾이는 부분에는 강제로 참을 둬 줘야 하나? 참생성 단갯수 기준도 좋지만 높이 기준도')\n- 꺾은선 길: 15° 넘게 꺾인 꼭짓점마다 **L 자 참을 저절로** — 꺾인 곳을 가운데로 앞뒤 같은 길이, 옆선 · 참 둘레는 맞모서리로 꺾임(90° 가운데 기준선이면 폭 × 폭 정사각 참).\n  변 위 단은 변에 직각 그대로 — 예전엔 꼭짓점 접선을 변 전체에 섞어 곧은 변의 단까지 부채꼴로 돌았고, 급한 꺾임은 '안쪽 단이 겹쳐요'로 거절됐어요.\n- 참 깊이보다 짧게는 안 만듦(꺾인 곳 앞뒤로 참 깊이의 반 이상 · 안쪽 맞모서리까지). 참 간격(단 수) 참이 꺾인 곳 참 자리에 걸리면 하나로, 꺾인 곳 참 뒤에서 판을 새로 셈. 꺾인 곳 바로 앞에서 끝나면 그 앞에서 멈춤.\n- 거절: 시작점이 꺾인 곳 맞모서리 안(꺾인 곳에서 안쪽 옆선까지 × tan(꺾인 각/2) 안) · 150° 넘게 되돌아가는 꺾임.\n- 스플라인 · 원호를 나눈 점(꼭짓점마다 15° 아래)은 1.117 과 같은 그림. 명령줄 · 미리보기 요약에 '참 n — 꺾인 곳 k'.\n- **참 높이 간격**: [그리기] › 계단 › 1자 연속 '참 높이 간격'(mm, 비우면 안 씀 — 예: 건축법 3,000) — 판 높이가 이 높이를 안 넘게 참. 단 높이 = 목표 층고면 층고 ÷ 단 수, 아니면 '단 높이 최대', 그것도 없으면 170.\n  '참 간격'(단 수)과 둘 다 적으면 판이 짧은 쪽. 설정 stair.run_land_rise.\n- 스케치업: 꺾인 곳 참이 있는 계단은 SR·01 1.7(API 판 4)이 맞모서리 그대로 3D 로 — 옛 SR·01 이면 그 계단은 2D 만 + 알림. 참 높이 간격은 run_every · run_riser 로 보내 판 높이가 같게.",
+        "version": "1.119.0",
+        "date": "2026-12-01",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.119.0.exe",
+        "sha256": "ad1957d6127f548ce9f45c6baf64c212a7b9caf6ed1b61c9d840102b59bfd207",
+        "size": 66261134,
+        "notes": "벽 휨도 벽 속 다른 레이어 선은 그대로 · '벽' 보기 설명 글 줄임 (호용 2026-12-01 '벽그리기 ui를 좀 다듬어야 — 기능마다 설명이 너무 많아서 친절하긴 하지만 좀 불편')\n- **벽 휨**(벽 단면 창 '평면 휨' · [벽] 카드 [휘기] · HYBEND): 휠 벽 띠 안에 놓인 선 · 호 · 폴리선 · 원 가운데 **벽 레이어가 아닌 것은 제자리** — 벽 옮기기(1.117)와 같은 규칙\n  (벽면 선과 같은 레이어 · 레이어 이름표의 벽 · 벽 중심선 · 벽 정보 중심선 · 문 · 창 · 이름에 벽 · WALL · CEN · 창 · 문 · 마감 · 단열 … 이 든 레이어 · 중심선은 같이).\n  - 같이 휘는 선의 끝에 이어 붙은 것(0 레이어 마구리 · 분해한 문틀선)은 같이 가요.\n  - 예전엔 벽 속 다른 레이어의 호 · 스플라인 · 잠긴 레이어 선 하나 때문에 '휠 벽 안에 호가 있어요' · '못 읽는 것이 있어요' · '잠긴 레이어'로 못 휘었어요 — 이제 그 선은 그대로 두고 휘어요.\n  - 명령줄 끝에 '벽 속 다른 레이어 선 n개는 그대로'. 예전처럼 다 같이 휘려면 벽 옮기기와 같은 스위치 '벽 속 다른 레이어 선도 같이'(설정 walldraw.move_other).\n- **[그리기] › 벽 보기**: 화면에 깔려 있던 긴 설명 글을 걷어 냈어요 — 그림 · 값 · 단추만 남기고, 사용법(순서 · 키 · 대신하는 리습)은 구역 머리의 **?** 를 누르면 그 아래에 짧은 줄로 펼쳐져요(한 번 더 누르면 접힘).\n  - 벽 그리기 · 뼈대로 한 번에 · 벽 옮기기 · 교차부 정리 · 벽 끝 막기 다섯 구역 모두. 머리 오른쪽에는 명령 이름(HYWALL · HYWM · HYWX · HYCAP).\n  - 칸 하나의 뜻은 그 칸에 마우스를 올리면 말풍선으로. 스위치 · 체크 글은 한 줄로 줄임('벽을 지금 레이어에' · '만나는 곳에서 먼저 끊기' · '기둥 · 창호 면으로 막기').\n  - 뼈대 그림 설명은 한 줄('외벽 300 · 그린 선 = 바깥 면 · 내벽 120'), 레이어 줄 · 레이어 체크 둘은 그 구역 맨 아래에 모음.\n  - 교차부 정리: 길이 칸 옆에 '벽 두께(200)보다 조금 크게' 한 줄. 벽 끝 막기: 범위 알림은 틀렸을 때만 · '지난 벽 레이어'는 있을 때만.\n  - 벽 옮기기: 방식 칩 바로 아래에 그림 → '벽 속 다른 레이어 선도 같이' → 단추.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.118.0.exe.part1",
-            "sha256": "7ea12393222b39faa9fec94668463e6fe37bc8f6fe0acabff6109498278cb265",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.119.0.exe.part1",
+            "sha256": "714fd1a0f1a95ec67b435825ab823a384aa13e5ca759e545a2571eaf6ad4ff7f",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.118.0.exe.part2",
-            "sha256": "5c6076d336c0f94b7250b3c26e6eb99c73905912f541d42096b5440e55b9817c",
-            "size": 19069319
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.119.0.exe.part2",
+            "sha256": "3cddcc4ac17f78f47cd30b7b86a6a1745e93fe793ea6e91f8a720145015c31c9",
+            "size": 19075214
           }
         ],
         "min_hub": "0.11.0"
