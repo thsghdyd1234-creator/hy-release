@@ -1767,6 +1767,34 @@
       "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/icon.png"
     },
     {
+      "id": "hy-move",
+      "stable": null,
+      "test": {
+        "version": "0.1.0",
+        "date": "2026-12-01",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-move/hy-move-0.1.0.rbz",
+        "sha256": "1a11b94498faed388e0db8784ff0c699c99abf75abab8156aeeccb677028d8fd",
+        "size": 11734,
+        "notes": "- 첫 등록\n- 점 찍어 옮기기 — 기준점을 찍는 순간 옮길 것을 숨기고(작업 안에서), 목표점을 찍으면 그 자리에 나타남. 물체가 커서를 따라다니며 목표를 가리지 않고, 커서가 옮기는 물체 자신에 붙지 않음\n- 목표를 고르는 동안 기준점 → 커서 점선과 옅은 테두리 상자(Tab 으로 끄고 켬 · 기억)만 보임\n- Ctrl = 이동 ↔ 복사 (복사는 원본을 숨기지 않음), → X · ← Y · ↑ Z 축 고정(같은 키 다시 · ↓ 풀기), Shift = 지금 방향 고정\n- 거리 입력 · <x,y,z>(지금 축 기준 상대) · [x,y,z](그 자리로), 끝난 뒤 거리 · <x,y,z> 로 방금 한 것 고치기, 복사 뒤 *3 · /3 배열 (되돌리기 한 번에 같이)\n- 아무것도 안 고르고 물체 위를 찍으면 그것을 옮김, 잠긴 그룹 · 컴포넌트는 알림\n- Esc · 다른 도구 = 원래대로, 되돌리기 한 번 = 이동 전\n- 툴바 없음 — 메뉴 확장 › hy Move 의 '점 찍어 이동' · '점 찍어 복사'에 스케치업 단축키를 지정해 씀, 우클릭 'hy 이동 · hy 복사', hy CMD MV · MC, MOSAIC hy.move · hy.move.copy\n- 아직 실제 스케치업에서 확인 전: '숨은 형상 보기'를 켜 두면 숨긴 것이 흐리게 보이고 거기에 붙을 수 있음 · 흩어진 선 · 면 복사는 임시 그룹으로 묶었다 푸는 방식"
+      },
+      "history": [],
+      "name": "hy Move",
+      "type": "ruby",
+      "host": {
+        "app": "SketchUp",
+        "versions": "2022+"
+      },
+      "summary": "점 찍어 옮기기 — 기준점을 찍으면 옮길 것이 숨고, 목표점을 찍으면 그 자리에 (캐드 MOVE 처럼)",
+      "description": "스케치업 이동은 기준점을 찍으면 물체가 커서를 따라다녀 목표 자리를 가리고 커서가 그 물체 자신에 붙기도 해서 기준점 맞추기가 어렵다. hy Move 는 기준점을 찍는 순간 옮길 것을 숨기고(작업 안에서 — Esc 면 그대로) 목표점을 찍으면 그 자리에 나타나게 한다. 목표를 고르는 동안은 기준점 → 커서 점선과 옅은 테두리 상자(Tab 으로 끔)만 보인다. Ctrl 이동 ↔ 복사, 방향키 축 고정(→ X ← Y ↑ Z, 편집 중인 그룹 축 기준), Shift 방향 고정, 거리 · <x,y,z> · [x,y,z] 입력, 끝난 뒤 거리로 고치기, 복사 뒤 *3 · /3 배열. 아무것도 안 고르고 물체 위를 찍으면 그것을 옮긴다. 툴바 없음 — 메뉴 확장 › hy Move 의 두 명령에 스케치업 단축키를 지정해 쓰고, 우클릭 · hy CMD MV · MC · MOSAIC(hy.move · hy.move.copy)로도 연다. 진단 HY::Move.selfcheck.",
+      "category": "select-edit",
+      "install": {
+        "loader": "hy_move.rb"
+      },
+      "user_data": [],
+      "requires": [],
+      "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-move/icon.png"
+    },
+    {
       "id": "hy-nav",
       "stable": {
         "version": "0.2.0",

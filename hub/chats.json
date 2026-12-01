@@ -3589,6 +3589,20 @@
           "0.3.0"
         ]
       }
+    ],
+    "hy-move": [
+      {
+        "url": "https://claude.ai/code/session_01XFvXeAq3DWkC5UdTtwEFUS",
+        "kind": "code",
+        "by": "git",
+        "title": "처음 등록 · 점 찍어 옮기기 — 기준점을 찍으면 숨기고 목표점에서 나타남 (첫 등록)",
+        "first": "2026-12-01",
+        "last": "2026-12-01",
+        "n": 1,
+        "vers": [
+          "0.1.0"
+        ]
+      }
     ]
   }
 }
