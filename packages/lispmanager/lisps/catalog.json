@@ -649,12 +649,12 @@
       "warning": "",
       "stable": null,
       "test": {
-        "version": "1.2.0",
+        "version": "1.2.1",
         "date": "2026-12-01",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/bxi/bxi-1.2.0.zip",
-        "sha256": "01510b230922869d972a2d5b3f2c20e954feabe2d7ecdfcd030d666a6f6bc2ba",
-        "size": 42562,
-        "notes": "- 방향을 수평(X) · 수직(Y)으로 한 번 쓰면 그 값이 기억되어, 다음에 Enter 로 넘기면 사선 선을 말없이 건너뛰던 것 — 안 자른 객체 수와 '전체(All)로 하세요'를 끝에 알림\n- 수평 · 수직을 월드 축이 아니라 지금 UCS 기준으로 — 돌려 그린 평면에 UCS 를 맞추면 그 평면의 가로 · 세로를 고름\n- 폴리선은 예전처럼 자르는 기준으로만 쓰고, 다른 선과 만나는 폴리선이 있으면 '먼저 분해(X)하세요'를 알림",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/bxi/bxi-1.2.1.zip",
+        "sha256": "075ae11605fb73cf732d7bca3354969c9b3f2860db16187d312165488bb1be6a",
+        "size": 43221,
+        "notes": "- 높이(Z)가 다른 선끼리는 평면에서 만나도 안 자르던 것 — 캐드의 교점 찾기가 3D 라서. 이제 위에서 본 평면 교점에서 자르고, 조각은 제 높이 그대로 (기운 선도)\n- 평면 교점은 잠깐 눕힌 복사본으로 찾고 바로 지움 — 실행 취소 한 번(U)은 그대로",
         "file": "교차점 분할 BXI.lsp",
         "image": "BXI.gif",
         "extra_files": []
