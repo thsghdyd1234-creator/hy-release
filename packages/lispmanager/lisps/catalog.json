@@ -935,12 +935,12 @@
       "warning": "",
       "stable": null,
       "test": {
-        "version": "1.1.1",
-        "date": "2026-11-12",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/vw/vw-1.1.1.zip",
-        "sha256": "41d90c26149d16475ff0804cb708f66bc5d1ca50ac738285e401f4c130774783",
-        "size": 46219,
-        "notes": "- 경계 찾기를 -BOUNDARY 명령의 옵션 키워드 없이 — 캐드 판에 따라 옵션 키워드가 거절되어 '옵션 키워드가 유효하지 않음' 뒤 실루엣을 못 뽑던 것 고침 (bpoly 함수로)\n- bpoly 가 안 되거나 섬(동마다 실루엣)을 만들지 않는 캐드면 옵션 없는 -BOUNDARY 로 한 번 더 — 이때는 화면에 보이는 모든 선이 경계가 되어 알림을 띄움\n- 틈 · 섬 · 폴리선으로 만들기는 시스템 변수로 넘기고 바로 원래대로 (ESC · 오류에도)",
+        "version": "1.2.0",
+        "date": "2026-12-02",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/vw/vw-1.2.0.zip",
+        "sha256": "4d5e361048fb250e3bba7df3cbe857079e49fd0a73d5f37253ff600fd3b5ff3c",
+        "size": 47314,
+        "notes": "- 빠르게: 경계에 안 쓰는 객체(글자 · 치수 · 해치 · 지시선 · 점 …)는 빼고 찾음 — 범위도 선 · 폴리선 · 블록으로만 (멀리 떨어진 글자 · 치수 때문에 '바깥이 샜다'고 나오던 것도 고침)\n- 틈 허용치가 있으면 먼저 틈 0 으로 찾고(캐드 경계 찾기는 틈 허용치가 있으면 훨씬 느림), 고른 선이 모두 실루엣 안에 들면 그것으로 끝 · 아니면 틈 허용치로 한 번 더\n- 바깥이 샜는지 범위만이 아니라 고른 선마다 봄 — 나란한 세 동 중 가운데 동만 새도 잡음\n- 끝 알림에 경계에서 뺀 객체 수",
         "file": "최외곽선 추출 VW.lsp",
         "image": "VW.gif",
         "extra_files": []
@@ -1476,7 +1476,7 @@
       "history": []
     }
   ],
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "categories": [
     "받은 도면 정리",
     "벽·문·계단",
