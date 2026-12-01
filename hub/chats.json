@@ -1758,6 +1758,18 @@
           "0.16.0",
           "0.18.1"
         ]
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe7YEr9NQ58gBs8ZRyG",
+        "kind": "code",
+        "by": "git",
+        "title": "안 보이는 선(꺼진 태그)으로 나뉜 면 합치기",
+        "first": "2026-12-02",
+        "last": "2026-12-02",
+        "n": 1,
+        "vers": [
+          "0.19.0"
+        ]
       }
     ],
     "hy-jpush": [
