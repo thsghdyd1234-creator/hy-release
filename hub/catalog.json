@@ -3117,22 +3117,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.122.0",
+        "version": "1.122.1",
         "date": "2026-12-01",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.0.exe",
-        "sha256": "f86e27a3f40f4cb2966c66ca34d0bd2cbc1195735e81c9ac4b20ccaf04179da5",
-        "size": 66276857,
-        "notes": "YGN CAD 선을 그리는 동안 커서 옆에 길이 · 각도 (호용 2026-12-01 '선 그리면 그리는 동안 길이와 각도가 안 나오잖아 — 가시성을 해치지 않으면서 모드로 on off')\n- LINE · PLINE · RAY · MLINE(단축키 L · PL 도)으로 첫 점을 찍은 뒤 커서 옆에 작은 한 줄 **'3,600 · 30°'** — 지난 점에서 커서(객체 스냅 · 직교 · 극좌표가 잡은 점)까지의 길이와 각도.\n- 글은 고무줄 선의 앞쪽 빈 곳에 놓여 선 · 커서를 가리지 않아요. 작은 글자(화면 11점) · 옅은 청록, 도면에는 아무것도 안 남아요.\n- 각도는 캐드 설정대로(UCS · ANGBASE · ANGDIR), 소수 자리는 LUPREC · AUPREC 에서 뒤 0 을 지우고 천 단위 쉼표.\n- **LD** 로 켜고 끔 — 그리는 도중에도 'LD (처음엔 켜짐, hycad.json lineinfo). 캐드 동적 입력(F12)을 켜 두었다면 둘 다 보여요.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.1.exe",
+        "sha256": "cbb672d0f1e095f1443bebfeb98ec6270d8d87ca365944a5f12246a21e51ced8",
+        "size": 66273968,
+        "notes": "선 길이 · 각도가 안 보이던 것 고침 (호용 2026-12-01 '안보이는데?')\n- 화면 방향을 읽을 때 캐드가 VIEWDIR 을 점(Point3d)으로 줘서 마우스를 움직일 때마다 오류가 나 아무것도 안 그렸어요 — 점 · 벡터 둘 다 받게.\n- 같은 오류는 명령마다 한 번만 기록에 남겨요 (예전엔 마우스 움직임마다 쌓였음).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.0.exe.part1",
-            "sha256": "633b6e0d448edc278b74f3823e628e148129abdbcdf36ee11b1104fb54dffe25",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.1.exe.part1",
+            "sha256": "1579d6be90fef85305d7bc56363254397bcac98e451c15b1fc90c8c157583fbf",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.0.exe.part2",
-            "sha256": "ad5f8f6abf4deb782e00facac12f47b042910ad42a6c027059bb7a63da4d02f6",
-            "size": 19090937
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.1.exe.part2",
+            "sha256": "7a3cb97c3fdb7db212c53064d1aab46a586c1ec54665a908df6dc72508253eff",
+            "size": 19088048
           }
         ],
         "min_hub": "0.11.0"
