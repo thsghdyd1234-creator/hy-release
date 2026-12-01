@@ -3573,6 +3573,20 @@
           "0.1.0"
         ]
       }
+    ],
+    "hy-settings": [
+      {
+        "url": "https://claude.ai/code/session_01XFvXeAq3DWkC5UdTtwEFUS",
+        "kind": "code",
+        "by": "git",
+        "title": "첫 등록 — 단위 · 툴바 · 확장 · 단축키 정리 · MOSAIC/hy CMD 설정창",
+        "first": "2026-12-01",
+        "last": "2026-12-01",
+        "n": 1,
+        "vers": [
+          "0.3.0"
+        ]
+      }
     ]
   }
 }
