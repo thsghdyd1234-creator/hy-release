@@ -3145,22 +3145,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.123.0",
+        "version": "1.124.0",
         "date": "2026-12-02",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.123.0.exe",
-        "sha256": "1b1c89580bd3fcfa10e4fb97c1403b324c2ac71ad29f7619fd9ede74c56c5845",
-        "size": 66271860,
-        "notes": "YGN CAD 경사로 — 고른 선이 경사로 가운데 · 왼쪽 끝 · 오른쪽 끝 (호용 2026-12-02 '경사로 만드는 것도 가운데선, 끝 왼쪽, 끝 오른쪽 고를 수 있게')\n- [경사로] '길' 칸에 **고른 선 · 찍은 점 = 경사로의 [가운데 | 왼쪽 끝 | 오른쪽 끝]** (오르는 쪽으로 볼 때). 아래 띠 단추도 '왼쪽 끝 선 고르기'처럼 바뀌어요.\n- 끝이면 그 선에서 폭의 반만큼 안쪽으로 옮긴 길이 경사로 가운데가 돼요 — 꺾인 곳은 연귀라 경사로 가장자리가 고른 선 위에 그대로 놓여요.\n- 명령줄 HYRAMP: 선 고르기 · 낮은 쪽 끝 클릭 · 점 찍어 그리기에서 **J** 로 가운데 → 왼쪽 끝 → 오른쪽 끝. 낮은 쪽 끝을 반대로 고르면 왼쪽 · 오른쪽도 따라 바뀌어요(오르는 쪽 기준).\n- 선 따라(F)는 예전처럼 커서로 (선 위 = 가운데 · 옆 = 그쪽에 붙음). 스케치업 3D 는 바뀐 것 없음 (가운데 길로 보냄).\n\n선 길이 · 각도 표시 LD 를 뺐어요 (호용 2026-12-01 '그럼 애초에 필요없는 기능 아닌가')\n- 캐드 동적 입력(F12 · DYNMODE)이 선을 그리는 동안 길이 · 각도를 같은 자리에 보여 줘요. 명령 LD · 설정 lineinfo · 단축키 목록에서 빠졌어요.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.124.0.exe",
+        "sha256": "2a6272cc1a74d6f69934fb9e52ffe71ffba2776711381950048d6b6b5e73a16f",
+        "size": 66274845,
+        "notes": "한글 자판으로 명령줄에 치고 Space · Enter 를 누르면 이전 명령이 실행되던 것 고침 (호용 2026-12-02 '이전실행했던 명령어가 실행된다던지')\n- 까닭: 한글 입력기가 조합 중인 글자를 내보내기 전에 캐드가 Space · Enter 를 먼저 받아, 빈 명령줄에서 Enter = 이전 명령이 됐어요.\n- 이제 YGN CAD 가 그 순간 조합 중인 글자를 먼저 넣고 Space · Enter 는 그 뒤에 보내요. 들어간 한글 명령(예: ㅣㅑㅜㄷ)은 예전처럼 영문 명령(LINE)으로 바꿔 실행해요.\n- 캐드 창 안(명령줄 · 떠 있는 명령줄 · 캐드 팔레트)만 · Ctrl · Alt 를 같이 누르면 그대로. 끄기: 데이터 폴더 cad_palette.json \"ime_fix\": false.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.123.0.exe.part1",
-            "sha256": "ba25cd3fa4ee6ca04b8fae596ff9dd014ff199fd72b8cdcad4eed0c224b94230",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.124.0.exe.part1",
+            "sha256": "2ad2a7db796f39992019366ace9f41a4a6a17ef66bfb5216c41f8b58e19dbb34",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.123.0.exe.part2",
-            "sha256": "6049fef78c73712cc4acd4334e994e1bf7b3b88613c6c228f6f977bd743fe838",
-            "size": 19085940
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.124.0.exe.part2",
+            "sha256": "dda79271e21ac64bc8889e549aad21435956dd1e5d32c3484c5e7239308ed717",
+            "size": 19088925
           }
         ],
         "min_hub": "0.11.0"
