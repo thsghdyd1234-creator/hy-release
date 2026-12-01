@@ -3087,22 +3087,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.119.0",
+        "version": "1.120.0",
         "date": "2026-12-01",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.119.0.exe",
-        "sha256": "ad1957d6127f548ce9f45c6baf64c212a7b9caf6ed1b61c9d840102b59bfd207",
-        "size": 66261134,
-        "notes": "벽 휨도 벽 속 다른 레이어 선은 그대로 · '벽' 보기 설명 글 줄임 (호용 2026-12-01 '벽그리기 ui를 좀 다듬어야 — 기능마다 설명이 너무 많아서 친절하긴 하지만 좀 불편')\n- **벽 휨**(벽 단면 창 '평면 휨' · [벽] 카드 [휘기] · HYBEND): 휠 벽 띠 안에 놓인 선 · 호 · 폴리선 · 원 가운데 **벽 레이어가 아닌 것은 제자리** — 벽 옮기기(1.117)와 같은 규칙\n  (벽면 선과 같은 레이어 · 레이어 이름표의 벽 · 벽 중심선 · 벽 정보 중심선 · 문 · 창 · 이름에 벽 · WALL · CEN · 창 · 문 · 마감 · 단열 … 이 든 레이어 · 중심선은 같이).\n  - 같이 휘는 선의 끝에 이어 붙은 것(0 레이어 마구리 · 분해한 문틀선)은 같이 가요.\n  - 예전엔 벽 속 다른 레이어의 호 · 스플라인 · 잠긴 레이어 선 하나 때문에 '휠 벽 안에 호가 있어요' · '못 읽는 것이 있어요' · '잠긴 레이어'로 못 휘었어요 — 이제 그 선은 그대로 두고 휘어요.\n  - 명령줄 끝에 '벽 속 다른 레이어 선 n개는 그대로'. 예전처럼 다 같이 휘려면 벽 옮기기와 같은 스위치 '벽 속 다른 레이어 선도 같이'(설정 walldraw.move_other).\n- **[그리기] › 벽 보기**: 화면에 깔려 있던 긴 설명 글을 걷어 냈어요 — 그림 · 값 · 단추만 남기고, 사용법(순서 · 키 · 대신하는 리습)은 구역 머리의 **?** 를 누르면 그 아래에 짧은 줄로 펼쳐져요(한 번 더 누르면 접힘).\n  - 벽 그리기 · 뼈대로 한 번에 · 벽 옮기기 · 교차부 정리 · 벽 끝 막기 다섯 구역 모두. 머리 오른쪽에는 명령 이름(HYWALL · HYWM · HYWX · HYCAP).\n  - 칸 하나의 뜻은 그 칸에 마우스를 올리면 말풍선으로. 스위치 · 체크 글은 한 줄로 줄임('벽을 지금 레이어에' · '만나는 곳에서 먼저 끊기' · '기둥 · 창호 면으로 막기').\n  - 뼈대 그림 설명은 한 줄('외벽 300 · 그린 선 = 바깥 면 · 내벽 120'), 레이어 줄 · 레이어 체크 둘은 그 구역 맨 아래에 모음.\n  - 교차부 정리: 길이 칸 옆에 '벽 두께(200)보다 조금 크게' 한 줄. 벽 끝 막기: 범위 알림은 틀렸을 때만 · '지난 벽 레이어'는 있을 때만.\n  - 벽 옮기기: 방식 칩 바로 아래에 그림 → '벽 속 다른 레이어 선도 같이' → 단추.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.120.0.exe",
+        "sha256": "9a4205bfc79da6c1d4f700b04acc91a9c76e9ecc7dc8930c807df8a82df7c5b5",
+        "size": 66260856,
+        "notes": "YGN 패널 문 · 창 · 계단 · 난간 · 경사로 · 그리드 보기도 설명 글을 ? 로 접음 (호용 2026-12-01 '다른 보기도 ? 방식으로' — 1.119.0 벽 보기와 같은 방식)\n- 보기마다 맨 위 머리 **?** — 문 넣기(HYDOOR) · 창 넣기(HYWIN) · 창호 일람표 · 계단 그리기(HYSTAIR) · 난간 그리기(HYRAIL) · 경사로 그리기(HYRAMP) · 그리드 놓기(HYGRID) · hy Column 기둥 배치(HYCOL).\n  누르면 순서 · 키 · 스케치업 3D 이야기가 짧은 줄로 펼쳐지고, 한 번 더 누르면 접혀요.\n- 화면에서 걷어 낸 긴 글: 문 · 창 넣는 순서, 계단 [그리기] · 1자 연속 · 선 따라 안내, 난간 · 경사로 길 안내, 그리드 놓는 순서 · 영역 안 간격 · hy Column 설명.\n- 줄인 글: 벽 두께 '맞은편 벽선을 찾아 재요' · '맞은편 벽선을 200 거리에서 — 없으면 200 그대로', 인방 한 줄(인방 = 창대 + 창 높이), 일람표 요약 '문 4개 · 창 3개 · 기본 창대 900',\n  계단 1자 연속 미리보기 설명(끝의 덧붙임 문장 뺌), 층고 칩 자리 '층고는 층 · 면적 탭 [층]에서 정해요', 경사로 '손스침' · '난간벽 모양'(치수는 ? 안에).\n- 칸 뜻은 말풍선으로: 창대 칸(비우면 내보내기 창 3D 설정의 기본) · 그리드 간격 칸(쉼표로 나눠 — 8000*3,6000) · 라이브러리 문 줄 · 층고 안내.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.119.0.exe.part1",
-            "sha256": "714fd1a0f1a95ec67b435825ab823a384aa13e5ca759e545a2571eaf6ad4ff7f",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.120.0.exe.part1",
+            "sha256": "082b796cf2a744a250f4cb1200402eb86b2748d933c92724f99868bd035134c8",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.119.0.exe.part2",
-            "sha256": "3cddcc4ac17f78f47cd30b7b86a6a1745e93fe793ea6e91f8a720145015c31c9",
-            "size": 19075214
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.120.0.exe.part2",
+            "sha256": "9302390a9448844433844235e5498dda6403d2d85fee41d8dd4edf93ccb6fc7e",
+            "size": 19074936
           }
         ],
         "min_hub": "0.11.0"
