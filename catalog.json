@@ -3117,22 +3117,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.121.0",
+        "version": "1.122.0",
         "date": "2026-12-01",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.121.0.exe",
-        "sha256": "05d555ff8207ae52ec357f9ec2360004f7bd9bb18b29ba1c2943b2ee147f78ca",
-        "size": 66268533,
-        "notes": "YGN 패널 벽 단면 편집을 특성 탭에서 [그리기] › 벽 보기로 옮김 (호용 2026-12-01 '특성 탭에 벽 단면 모양 있는건 다른 탭으로 — ctrl 1 누르면 벽 단면 때문에 반짝반짝')\n- 특성 [벽] 카드에는 지금 단면 한 줄(예: '단면 — 윗면이 아래쪽 면 쪽으로 240 (5.1°)')과 **[단면 고치기 ›]** 만 — Ctrl+1 · 고른 것이 바뀔 때마다 단면 그림을 다시 그리지 않아 깜빡이지 않아요.\n- [단면 고치기 ›] → [그리기] › 벽 보기의 **'벽 단면'** 칸(벽 옮기기 아래)으로 건너가 맨 위에 보여요. 모양 칩 · 칸 · 그림의 점 끌기 · [반대쪽으로] · [다른 벽에도] · [크게 보기](벽 단면 창)는 예전 그대로.\n- 벽 단면 칸은 벽 보기가 보일 때만 고른 것을 따라가요 — 벽선 · 벽 정보 중심선 하나를 고르면 그 조각, 아니면 안내 한 줄. 사용법은 머리의 **?**.\n- 높이(윗면 · 밑) · 중심선 · 끌어 옮기기 · 휘기 · 연결된 벽은 그대로 특성 [벽] 카드에.\n\n아래층 실루엣을 이미 그리고 있던 층에 깔 때 기준점에 맞춤 (호용 2026-12-01 '이미 2층을 작업하고 있었다면 어느 기준점에 맞춰서 1층을 깔아야')\n- [아래층 실루엣 깔기]: 두 층 도곽 안에 같은 이름 축선(그리드 탭으로 놓은 X1 · Y1 …)이 두 방향 이상 있으면 **그 교점끼리 저절로** 맞춰 깔아요 ('축선 X1 · Y1 교점끼리 맞췄어요').\n  같은 이름 축선이 하나라도 어긋나면(간격이 다른 층) 저절로 맞추지 않아요.\n- 축선이 안 맞는데 이 층 도곽에 이미 그린 선이 있으면, 깐 뒤 바로 **기준점을 물어요** — 실루엣에서 기둥 · 벽 모서리를 찍고 그 점이 이 층에서 올 자리를 찍기 (Enter = 도곽 가운데 맞춤 그대로). 맞춘 자리는 따라가기 · 스케치업 층 쌓기가 같이 써요.\n- 스케치업 보내기는 예전처럼 실루엣(1층 선)을 보내지 않아요. [선으로 풀기]를 한 선만 이 층 선이라 보내요.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.0.exe",
+        "sha256": "f86e27a3f40f4cb2966c66ca34d0bd2cbc1195735e81c9ac4b20ccaf04179da5",
+        "size": 66276857,
+        "notes": "YGN CAD 선을 그리는 동안 커서 옆에 길이 · 각도 (호용 2026-12-01 '선 그리면 그리는 동안 길이와 각도가 안 나오잖아 — 가시성을 해치지 않으면서 모드로 on off')\n- LINE · PLINE · RAY · MLINE(단축키 L · PL 도)으로 첫 점을 찍은 뒤 커서 옆에 작은 한 줄 **'3,600 · 30°'** — 지난 점에서 커서(객체 스냅 · 직교 · 극좌표가 잡은 점)까지의 길이와 각도.\n- 글은 고무줄 선의 앞쪽 빈 곳에 놓여 선 · 커서를 가리지 않아요. 작은 글자(화면 11점) · 옅은 청록, 도면에는 아무것도 안 남아요.\n- 각도는 캐드 설정대로(UCS · ANGBASE · ANGDIR), 소수 자리는 LUPREC · AUPREC 에서 뒤 0 을 지우고 천 단위 쉼표.\n- **LD** 로 켜고 끔 — 그리는 도중에도 'LD (처음엔 켜짐, hycad.json lineinfo). 캐드 동적 입력(F12)을 켜 두었다면 둘 다 보여요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.121.0.exe.part1",
-            "sha256": "94474d7f9ae2f777d409e004d3b9128f621d2d71bf7a2f259bfc4b707525ce26",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.0.exe.part1",
+            "sha256": "633b6e0d448edc278b74f3823e628e148129abdbcdf36ee11b1104fb54dffe25",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.121.0.exe.part2",
-            "sha256": "571153f0884b98fbed49117f3c8d60ceb663a158e72133f1a97f3548f8926d35",
-            "size": 19082613
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.122.0.exe.part2",
+            "sha256": "ad5f8f6abf4deb782e00facac12f47b042910ad42a6c027059bb7a63da4d02f6",
+            "size": 19090937
           }
         ],
         "min_hub": "0.11.0"
