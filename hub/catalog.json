@@ -3153,22 +3153,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.127.0",
+        "version": "1.128.0",
         "date": "2026-12-02",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.127.0.exe",
-        "sha256": "bb9845872240f562aa35e48d800b7a863cd69506ff1bc85725f8cc18aa870eae",
-        "size": 66280702,
-        "notes": "YGN CAD 경사로 — 화살표도 끄기 (호용 2026-12-02 '화살표도 끌 수 있어야 하는데')\n- 패널 [그리기] › 경사로 '표기' 맨 위 **화살표** 스위치 (글자 넣기 옆, 처음엔 켬). HYRAMP 고치기(E) → 표기(T) → R 로도.\n- 끄면 오르는 쪽 화살표 줄 · 화살촉 · UP 을 빼요. 글자를 켜 두었으면 경사 글(S=1/12)은 이름표 옆 메모 자리로 가요 (이름표를 껐으면 경사로 옆에 경사 글만).\n- 글자 · 화살표를 둘 다 끄면 윤곽 · 참 경계 · 난간벽 · 미끄럼 방지 줄만.\n- 켜 둔 경사로 기록은 예전과 같은 글 (끌 때만 arw false) — 옛 판도 그대로 읽어요. 스케치업 3D 는 그대로.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.128.0.exe",
+        "sha256": "db7cd0ec9009f46aef0758834a0131bd3641b60835c4d7731dcf5ac9884ff606",
+        "size": 66328343,
+        "notes": "YGN CAD 도곽 — 표제란 모양 고르기 · 편집 (호용 2026-12-02 '도곽 스타일 추가 — 설명이 세로로 가는 형식, 엑셀처럼 프리셋에서 구간 쪼개기, 학생 설계용 · 실시도면용 간단 · 상세')\n- 도곽 탭 '새 도곽'에 **표제란** 칩: 기본(예전 아래 띠 한 줄) · 학생 간단 · 학생 상세 · 실시 간단 · 실시 상세 (+ 내 프리셋). 띠 자리 [아래 띠 | 오른쪽 세로 띠] — 오른쪽이면 칸이 위에서 아래로 쌓여요.\n  - 학생 간단: 프로젝트 · 도면명 · 설계자 · 번호 · 장 · 축척 · 날짜 / 학생 상세: + 학교 · 학과 · 과목 · 담당 교수 · 단계 · 대지위치 · 비고.\n  - 실시 간단: 공사명 · 건축주 · 설계사무소 · 도면명 · 번호 · 축척 · 날짜 · 장 / 실시 상세: + 개정 표(번호 · 날짜 · 내용 세 줄) · 대지위치 · 건축사 인 · 구조 · 기계 · 전기 · 설계 · 작성 · 검토 · 승인 · 비고.\n- **[표제란 편집]** 창 — 엑셀 표처럼: 칸을 누르고 [위아래로 나누기] · [좌우로 나누기] · [앞 · 다음 칸과 합치기](Ctrl+누르기로 짝) · [칸 지우기], 칸 사이 선을 끌어 크기.\n  고른 칸의 들어갈 값(도면명 · 번호 · 학교 · 건축주 … · 직접 1~6 · 고정 글 · 빈 칸) · 칸 이름 · 글자 높이, 띠 크기, 실제 비율 미리보기(A3), 되돌리기(Ctrl+Z), 내 프리셋 저장.\n- 학교 · 과목 · 건축주처럼 모든 도곽에 같은 값은 도곽 탭 '공통' 칸에 그 표제란이 쓰는 것만 나와요 (도면 속성 HY_<값>). [모든 도곽에 적용]이 같이 적어요.\n- 이미 놓인 도곽: 목록 아래 **[모든 도곽 표제란 맞추기 (n장)]** · 고른 도곽 [표제란을 위에서 고른 모양으로] — 적어 둔 값 · 방위표 · 축척 막대는 그대로 옮겨요 (U 한 번).\n- 블록: 기본은 예전 HY_TB_A3 그대로, 다른 표제란은 HY_TB_A3(_P)_S<모양 코드> (모양이 같으면 같은 블록). 리습 BPLOT 1.1.4 · HLE 0.6.5 도 이 도곽을 읽어요 — 옛 판 리습 · 1.127 이하 YGN CAD 는 새 표제란 도곽을 도곽으로 못 봐요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.127.0.exe.part1",
-            "sha256": "31ab80b065c4d9f423993551f1efe80b1c4714838e6dec1a931356bd1073ca83",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.128.0.exe.part1",
+            "sha256": "fd5b6cebb9eb2674603b4f6613e748c415bb85dcda0bcacae1e12ca97bbc196b",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.127.0.exe.part2",
-            "sha256": "6509c39b07b7d6c5db58c5a9aadc3107514e28311cdfe49facbd51642ba96e09",
-            "size": 19094782
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.128.0.exe.part2",
+            "sha256": "39fd79912e94ae27bd6fd588e39bbd22811405df41239dc8033251eef0194c6a",
+            "size": 19142423
           }
         ],
         "min_hub": "0.11.0"
