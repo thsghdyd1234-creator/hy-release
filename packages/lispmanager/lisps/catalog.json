@@ -1375,12 +1375,12 @@
       "warning": "hy 허브에서 hy Layer Export 를 먼저 설치해야 함. 모형 탭 · AutoCAD 2021 이상.",
       "stable": null,
       "test": {
-        "version": "0.6.4",
-        "date": "2026-11-22",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/hle/hle-0.6.4.zip",
-        "sha256": "a08deadb7149716aa8e770d26e1c7b24895c58cde9709c8d9fe1cd8b82306186",
-        "size": 18691,
-        "notes": "- YGN CAD 줄자(1.92.0~ TT — 레이어 YGN-줄자 · 출력 안 하는 무한선 안내선)는 내보내지 않음 — 무한선이라 어느 영역을 골라도 걸침 선택에 걸리고, 레이어 목록에도 나왔음",
+        "version": "0.6.5",
+        "date": "2026-12-02",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/hle/hle-0.6.5.zip",
+        "sha256": "85f721bc67f9883c82a66284c2225343042450d6470bb302b22d73d9720cca3a",
+        "size": 18836,
+        "notes": "- YGN CAD 1.128 표제란 모양 도곽(블록 HY_TB_<용지>(_P)_S<코드> — 오른쪽 세로 띠 · 학생 · 실시 프리셋)도 YGN 도곽으로 읽음 (용지 · 방향 · 축척).",
         "file": "HLE 레이어별 내보내기.lsp",
         "image": "",
         "extra_files": []
