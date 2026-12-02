@@ -238,12 +238,12 @@
         "notes": "- **포토샵 소스 탭에 Pinterest** (맨 앞 · '추천'도 Pinterest로) — 누끼 PNG·하늘·질감 핀을 pinterest.com에서 찾음 (웹 이미지 검색 키)\n  - '누끼·png'나 '배경: 투명'이면 png, '흰 배경'이면 white background를 붙이고 한글은 영어로 (사람 누끼 → people png)\n  - PNG로 올라온 핀은 받을 때 원본 PNG를 받아 **투명 배경 그대로** (Pinterest가 줄인 그림은 늘 JPG라 바탕이 칠해져 있음)\n  - 웹 칩 **Pinterest**(진짜 Pinterest 검색) 맨 앞 — 앱 브라우저에서 받으면 포토샵 소스로, 포토샵이 켜져 있으면 바로 넣기\n- **Pixabay는 포토샵 소스·포토샵 패턴 모두 맨 뒤로**, 포토샵 패턴 '전체'에서도 뺌 (누끼·질감이 거의 없어서)\n  - 아예 안 보이게 하려면 설정 → 자료 출처에서 Pixabay '사용'을 끄면 됨\n- 포토샵 소스 추천 줄(하늘·종이 질감 등)이 Pixabay로 옮겨 가던 것 — Pixabay에만 있는 '종류' 필터를 뺌"
       },
       "test": {
-        "version": "0.16.1",
-        "date": "2026-11-22",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-asset-library/hy-asset-library-0.16.1.exe",
-        "sha256": "21cb67608fe3d122fcfa4a1f962a379e22a014c5db9044a14801b7caa41499c0",
-        "size": 30013300,
-        "notes": "- 일러스트 소스 탭: 어두운 화면에서 받은 자료의 '받음' 표시(✓)가 밝은 종이 바탕에 묻혀 잘 안 보이던 것 — 종이 카드에서는 늘 어두운 표시로"
+        "version": "0.17.0",
+        "date": "2026-12-03",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-asset-library/hy-asset-library-0.17.0.exe",
+        "sha256": "56d39340d72bdb3d0a3cc0e47cc4d6c38ee3b1dcb8c5e389df4b82da003717d8",
+        "size": 30056964,
+        "notes": "- **패턴 탭 방사형 무늬** (호용 2026-12-03 '방사형으로 넣을 수 있나? 벽돌 같은거'): 방사형 벽돌 (엇갈림) · 방사형 벽돌 (통줄눈) · 동심원 포장\n  - 일러스트 패턴 견본은 네모 칸을 되풀이하는 것뿐이라 원을 따라 도는 무늬를 못 만들어서, 견본 대신 **일러스트에서 고른 닫힌 도형 안에 가운데부터 돌며 그림** (클리핑 그룹 — 원래 도형은 그대로 바로 아래)\n  - 가운데 = 도형 상자 가운데 · 작은 원을 같이 고르면 그 자리 · 여러 도형을 고르면 도형마다\n  - 엇갈림: 켜마다 반 장씩 엇갈려 쌓고 바깥으로 갈수록 벽돌 수가 늘어 길이가 거의 같음 · 통줄눈: 줄눈이 안에서 밖으로 곧게 (벽돌이 길어지면 개수 두 배)\n  - 무늬 색 · 바탕 · 크기 · 선 굵기는 다른 무늬와 같이. SVG · PNG 저장은 둥근 견본 한 장 · 포토샵에는 넣지 않음\n  - 규칙은 YGN CAD(리습매니저 1.130) 해치 탭 [방사형]과 같음 (`asset_library/core/radial.py` — 시험 `python -m tests.test_radial`)"
       },
       "history": [],
       "name": "hy Asset Library",
@@ -253,7 +253,7 @@
         "versions": "Windows 10 이상"
       },
       "summary": "무료 레퍼런스·아이콘·재질·벡터·브러쉬·폰트·패턴을 찾아 받고 포토샵·일러스트에 바로 넣는 자료 라이브러리",
-      "description": "Pinterest·Commons 등 레퍼런스 검색, 포토샵 소스(Pinterest 누끼 PNG·누끼 사이트), 일러스트 소스(FreeSVG·Commons SVG·Freepik·Vecteezy의 나무·사람·차 벡터 → 일러스트에 편집할 수 있는 벡터 그룹으로), Iconify 아이콘과 PNG 내보내기, Poly Haven·ambientCG 재질·HDRI, 브러쉬 사이트 앱 브라우저(받으면 '내 브러쉬'로), 무료 폰트 설치, 건축 리터칭 패턴 66종(일러스트 패턴 칠), 포토샵 패턴 탭(이음새 없는 CC0 재질 색 맵·Pinterest·.pat 팩 → 포토샵 패턴에 추가), 누끼 따기, 보드·내 라이브러리, 색 프리셋 8종. 작업 중인 포토샵·일러스트·인디자인 문서에 바로 넣는다.",
+      "description": "Pinterest·Commons 등 레퍼런스 검색, 포토샵 소스(Pinterest 누끼 PNG·누끼 사이트), 일러스트 소스(FreeSVG·Commons SVG·Freepik·Vecteezy의 나무·사람·차 벡터 → 일러스트에 편집할 수 있는 벡터 그룹으로), Iconify 아이콘과 PNG 내보내기, Poly Haven·ambientCG 재질·HDRI, 브러쉬 사이트 앱 브라우저(받으면 '내 브러쉬'로), 무료 폰트 설치, 건축 리터칭 패턴 66종(일러스트 패턴 칠) + 방사형 무늬 3종(원형 광장 벽돌 — 일러스트에서 고른 도형 안에 가운데부터 돌며 그림), 포토샵 패턴 탭(이음새 없는 CC0 재질 색 맵·Pinterest·.pat 팩 → 포토샵 패턴에 추가), 누끼 따기, 보드·내 라이브러리, 색 프리셋 8종. 작업 중인 포토샵·일러스트·인디자인 문서에 바로 넣는다.",
       "category": "library",
       "install": {
         "entry": "hy_asset_library.exe"
