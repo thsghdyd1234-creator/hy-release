@@ -3145,22 +3145,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.124.0",
+        "version": "1.125.0",
         "date": "2026-12-02",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.124.0.exe",
-        "sha256": "2a6272cc1a74d6f69934fb9e52ffe71ffba2776711381950048d6b6b5e73a16f",
-        "size": 66274845,
-        "notes": "한글 자판으로 명령줄에 치고 Space · Enter 를 누르면 이전 명령이 실행되던 것 고침 (호용 2026-12-02 '이전실행했던 명령어가 실행된다던지')\n- 까닭: 한글 입력기가 조합 중인 글자를 내보내기 전에 캐드가 Space · Enter 를 먼저 받아, 빈 명령줄에서 Enter = 이전 명령이 됐어요.\n- 이제 YGN CAD 가 그 순간 조합 중인 글자를 먼저 넣고 Space · Enter 는 그 뒤에 보내요. 들어간 한글 명령(예: ㅣㅑㅜㄷ)은 예전처럼 영문 명령(LINE)으로 바꿔 실행해요.\n- 캐드 창 안(명령줄 · 떠 있는 명령줄 · 캐드 팔레트)만 · Ctrl · Alt 를 같이 누르면 그대로. 끄기: 데이터 폴더 cad_palette.json \"ime_fix\": false.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.125.0.exe",
+        "sha256": "f9cbaeeede2db255a35bb7b06446b7129a342f3a65aac73a4745ef721c3caba5",
+        "size": 66274445,
+        "notes": "YGN CAD 경사로 — 글자 없이 그리기 (호용 2026-12-02 '글자 같은거 편집이 너무 어려워 … 글자 없어도 상관 없긴 해서 선택사항으로')\n- [경사로] '표기' 맨 위 **글자 넣기** 스위치 — 끄면 화살표 · 경사 줄 · 참만 그리고 경사 글(S=1/12) · UP · 바닥 높이 ▽ · 이름표(SL1)를 모두 빼요. 아래 표기 칸은 흐려질 뿐 값은 남아 다시 켜면 돌아와요.\n- 이미 놓은 경사로: [고른 경사로 고치기](HYRAMP E) → 표기(T) → **X** 글자 모두 끄기 · 켜기 (여럿 골라 한 번에).\n- 경사로는 이름 없는 블록('hy CAD 경사로')이라 블록 편집으로는 안 열려요 — 모양 · 글은 고치기(E) · 패널로 바꿔요. 스케치업 3D · 이름(일람 · 내보내기)은 그대로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.124.0.exe.part1",
-            "sha256": "2ad2a7db796f39992019366ace9f41a4a6a17ef66bfb5216c41f8b58e19dbb34",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.125.0.exe.part1",
+            "sha256": "38294f884e5f28c62572f87b2af0affc12e7456d4cd7edcb2e10bc72dbdda245",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.124.0.exe.part2",
-            "sha256": "dda79271e21ac64bc8889e549aad21435956dd1e5d32c3484c5e7239308ed717",
-            "size": 19088925
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.125.0.exe.part2",
+            "sha256": "2266bf0e479fb475de57b0f6f8d72d61d01c7dd6800e3c4590c2c75fb7a2c22d",
+            "size": 19088525
           }
         ],
         "min_hub": "0.11.0"
