@@ -3145,22 +3145,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.126.0",
+        "version": "1.127.0",
         "date": "2026-12-02",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.126.0.exe",
-        "sha256": "dbd29e244a885adf26d4638f8fc1944e1dccf04504715e60038ccd63fcf609ab",
-        "size": 66280029,
-        "notes": "YGN CAD 스케치업 내보내기 — 보낸 뒤 연동 끊기 (호용 2026-12-02 '내보내기가 안먹을 때가 있어 미리보기도 되는 상황인데 … 보내고 나면 연동 끊기 옵션')\n- 내보내기 창 스케치업 칸에 **보낸 뒤 연동 끊기 (늘 새 사본으로)** 스위치 (처음엔 꺼짐). 켜고 보내면 스케치업에 따로 된 새 사본으로 놓고(클릭해 놓기), 그 도곽은 캐드를 고쳐도 따라가지 않아요.\n  패널 3D 탭 · 3D 미리보기 창(HY3D)의 [스케치업으로 보내기]도 같은 설정을 따라요.\n- 까닭: 연동 중인 도곽은 스케치업이 이미 받은 사본과 견줘 '바뀐 것 없음'이면 그대로 두고, 3분 넘게 지난 [내보내기] 요청은 놓인 사본이 없으면 놓기를 띄우지 않고, 이미 받은 것보다 옛 요청이면 건너뛰어요 —\n  그래서 미리보기는 되는데 보낸 것이 안 보이는 때가 있었어요. 연동을 끊고 보내면 보낼 때마다 새 연동 번호라 이 규칙에 안 걸려요.\n- 끊고 보낸 도곽은 이 도면의 실시간 기록에서 빠져요 — 스케치업에 이미 받아 둔 옛 사본도 더는 안 따라가요 (지우지는 않음). 실시간 줄에 그 말.\n- 같은 번에 보낸 도곽끼리는 같은 바탕이라 층대로 쌓기는 그대로 돼요.\n- 스케치업 쪽은 hy CADPaste 0.29 — 연동 창 목록에 '연동 끊음' 표시 · 3분 넘게 지나 받아도 놓기를 띄움. 옛 hy CADPaste 도 새 사본으로는 받아요 (표시 · 늦은 요청 놓기만 없음).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.127.0.exe",
+        "sha256": "bb9845872240f562aa35e48d800b7a863cd69506ff1bc85725f8cc18aa870eae",
+        "size": 66280702,
+        "notes": "YGN CAD 경사로 — 화살표도 끄기 (호용 2026-12-02 '화살표도 끌 수 있어야 하는데')\n- 패널 [그리기] › 경사로 '표기' 맨 위 **화살표** 스위치 (글자 넣기 옆, 처음엔 켬). HYRAMP 고치기(E) → 표기(T) → R 로도.\n- 끄면 오르는 쪽 화살표 줄 · 화살촉 · UP 을 빼요. 글자를 켜 두었으면 경사 글(S=1/12)은 이름표 옆 메모 자리로 가요 (이름표를 껐으면 경사로 옆에 경사 글만).\n- 글자 · 화살표를 둘 다 끄면 윤곽 · 참 경계 · 난간벽 · 미끄럼 방지 줄만.\n- 켜 둔 경사로 기록은 예전과 같은 글 (끌 때만 arw false) — 옛 판도 그대로 읽어요. 스케치업 3D 는 그대로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.126.0.exe.part1",
-            "sha256": "2b4d6903188e76c3db48d1b0a75e4304d6319e1c33ac1e586d1413ceeb1c8f43",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.127.0.exe.part1",
+            "sha256": "31ab80b065c4d9f423993551f1efe80b1c4714838e6dec1a931356bd1073ca83",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.126.0.exe.part2",
-            "sha256": "f94188aa32748b1b62d163f5856a8c0511b1470f71126241187ece69a16769b3",
-            "size": 19094109
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.127.0.exe.part2",
+            "sha256": "6509c39b07b7d6c5db58c5a9aadc3107514e28311cdfe49facbd51642ba96e09",
+            "size": 19094782
           }
         ],
         "min_hub": "0.11.0"
