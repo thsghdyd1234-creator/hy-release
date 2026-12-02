@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "tools": [
     {
       "id": "ai2ps",
@@ -3153,22 +3153,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.128.0",
-        "date": "2026-12-02",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.128.0.exe",
-        "sha256": "db7cd0ec9009f46aef0758834a0131bd3641b60835c4d7731dcf5ac9884ff606",
-        "size": 66328343,
-        "notes": "YGN CAD 도곽 — 표제란 모양 고르기 · 편집 (호용 2026-12-02 '도곽 스타일 추가 — 설명이 세로로 가는 형식, 엑셀처럼 프리셋에서 구간 쪼개기, 학생 설계용 · 실시도면용 간단 · 상세')\n- 도곽 탭 '새 도곽'에 **표제란** 칩: 기본(예전 아래 띠 한 줄) · 학생 간단 · 학생 상세 · 실시 간단 · 실시 상세 (+ 내 프리셋). 띠 자리 [아래 띠 | 오른쪽 세로 띠] — 오른쪽이면 칸이 위에서 아래로 쌓여요.\n  - 학생 간단: 프로젝트 · 도면명 · 설계자 · 번호 · 장 · 축척 · 날짜 / 학생 상세: + 학교 · 학과 · 과목 · 담당 교수 · 단계 · 대지위치 · 비고.\n  - 실시 간단: 공사명 · 건축주 · 설계사무소 · 도면명 · 번호 · 축척 · 날짜 · 장 / 실시 상세: + 개정 표(번호 · 날짜 · 내용 세 줄) · 대지위치 · 건축사 인 · 구조 · 기계 · 전기 · 설계 · 작성 · 검토 · 승인 · 비고.\n- **[표제란 편집]** 창 — 엑셀 표처럼: 칸을 누르고 [위아래로 나누기] · [좌우로 나누기] · [앞 · 다음 칸과 합치기](Ctrl+누르기로 짝) · [칸 지우기], 칸 사이 선을 끌어 크기.\n  고른 칸의 들어갈 값(도면명 · 번호 · 학교 · 건축주 … · 직접 1~6 · 고정 글 · 빈 칸) · 칸 이름 · 글자 높이, 띠 크기, 실제 비율 미리보기(A3), 되돌리기(Ctrl+Z), 내 프리셋 저장.\n- 학교 · 과목 · 건축주처럼 모든 도곽에 같은 값은 도곽 탭 '공통' 칸에 그 표제란이 쓰는 것만 나와요 (도면 속성 HY_<값>). [모든 도곽에 적용]이 같이 적어요.\n- 이미 놓인 도곽: 목록 아래 **[모든 도곽 표제란 맞추기 (n장)]** · 고른 도곽 [표제란을 위에서 고른 모양으로] — 적어 둔 값 · 방위표 · 축척 막대는 그대로 옮겨요 (U 한 번).\n- 블록: 기본은 예전 HY_TB_A3 그대로, 다른 표제란은 HY_TB_A3(_P)_S<모양 코드> (모양이 같으면 같은 블록). 리습 BPLOT 1.1.4 · HLE 0.6.5 도 이 도곽을 읽어요 — 옛 판 리습 · 1.127 이하 YGN CAD 는 새 표제란 도곽을 도곽으로 못 봐요.",
+        "version": "1.129.0",
+        "date": "2026-12-03",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.129.0.exe",
+        "sha256": "cc03497ed2718b45da83a2787298ddcbef5dfd3ebe5d4887088fe6d787ed11ab",
+        "size": 66331057,
+        "notes": "YGN CAD 문 · 창 — 걸침 선택 스트레치로 문과 벽선 끝을 같이 끌어도 벽이 맞춰짐 (호용 2026-12-03 '레이어가 벽인 선에서 문을 옮기면 벽이 안 따라 붙고 잘리지도 않음 — 걸침 선택으로 문과 벽선 끝을 같이 끌었을 때')\n- 예전: 벽선 끝이 문과 같이 끌려가 옛 자리엔 구멍 흔적이 없고 새 자리는 '이미 구멍'으로 보여 아무것도 안 함(알림도 없음).\n- 이제: 문이 옮겨진 만큼 옛 구멍 모서리에서 끌려간 벽선 끝(선 · 폴리선 꼭짓점)을 먼저 제자리로 되돌린 뒤, M 으로 옮긴 것처럼 옛 자리 되살림 · 새 자리 자름. 알림 '같이 끌린 벽선 n개 되돌림'.\n  - 통째로 옮긴 선(문틀선) · 모서리가 아닌 끝 · 문과 다른 만큼 끌린 끝 · 잠긴 레이어 · 돌리거나 대칭한 문은 그대로.\n- 붙여넣기(PASTECLIP) 뒤 '문 · 창 맞춤 — 못 맞춤 수백 개'가 뜨던 것: 캐드가 잠깐 만들었다 지운 블록 정의 안의 사본을 열다 난 오류 — 건너뜀.\n- 정리 탭 '그룹 풀기'가 오류로 안 되던 것 고침.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.128.0.exe.part1",
-            "sha256": "fd5b6cebb9eb2674603b4f6613e748c415bb85dcda0bcacae1e12ca97bbc196b",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.129.0.exe.part1",
+            "sha256": "2c48c20fe20fbdcd4c69a9cab0dc4d72b465c37b1ef7f164039dd8a942244b8d",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.128.0.exe.part2",
-            "sha256": "39fd79912e94ae27bd6fd588e39bbd22811405df41239dc8033251eef0194c6a",
-            "size": 19142423
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.129.0.exe.part2",
+            "sha256": "b8204f16c884843a413cb009e7425bbafd69975a3d7eaa2b3cd098af55d8b31e",
+            "size": 19145137
           }
         ],
         "min_hub": "0.11.0"
