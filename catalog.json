@@ -3153,22 +3153,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.129.0",
+        "version": "1.130.0",
         "date": "2026-12-03",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.129.0.exe",
-        "sha256": "cc03497ed2718b45da83a2787298ddcbef5dfd3ebe5d4887088fe6d787ed11ab",
-        "size": 66331057,
-        "notes": "YGN CAD 문 · 창 — 걸침 선택 스트레치로 문과 벽선 끝을 같이 끌어도 벽이 맞춰짐 (호용 2026-12-03 '레이어가 벽인 선에서 문을 옮기면 벽이 안 따라 붙고 잘리지도 않음 — 걸침 선택으로 문과 벽선 끝을 같이 끌었을 때')\n- 예전: 벽선 끝이 문과 같이 끌려가 옛 자리엔 구멍 흔적이 없고 새 자리는 '이미 구멍'으로 보여 아무것도 안 함(알림도 없음).\n- 이제: 문이 옮겨진 만큼 옛 구멍 모서리에서 끌려간 벽선 끝(선 · 폴리선 꼭짓점)을 먼저 제자리로 되돌린 뒤, M 으로 옮긴 것처럼 옛 자리 되살림 · 새 자리 자름. 알림 '같이 끌린 벽선 n개 되돌림'.\n  - 통째로 옮긴 선(문틀선) · 모서리가 아닌 끝 · 문과 다른 만큼 끌린 끝 · 잠긴 레이어 · 돌리거나 대칭한 문은 그대로.\n- 붙여넣기(PASTECLIP) 뒤 '문 · 창 맞춤 — 못 맞춤 수백 개'가 뜨던 것: 캐드가 잠깐 만들었다 지운 블록 정의 안의 사본을 열다 난 오류 — 건너뜀.\n- 정리 탭 '그룹 풀기'가 오류로 안 되던 것 고침.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.130.0.exe",
+        "sha256": "82c6b7f8c52ee62bfba7479431f5a1370eaad05a0852c280e69c01886d8c6a16",
+        "size": 66357405,
+        "notes": "YGN CAD 해치 탭 [방사형] — 원을 따라 도는 벽돌 무늬 (호용 2026-12-03 '우리 해치 라이브러리에서 방사형으로 넣을 수 있나? 벽돌 같은거' → '캐드도 같이')\n- 캐드 해치(.pat)는 평행선 무리를 가로세로로 되풀이하는 것뿐이라 원형 광장 · 분수 둘레 같은 방사형 포장은 어떤 무늬 파일로도 못 그려서, 동심원 + 벽돌 사이 줄눈을 둘레 안에 잘라 **블록 하나**로 그려요.\n- 해치 탭 맨 위 [해치 무늬 | 방사형] · 명령 HYRADIAL: 안쪽 클릭(면적 탭과 같은 둘레 찾기 — 섬 · 틈은 해치 '넣는 방식') 또는 S 로 닫힌 선 고르기 → 가운데 점(커서를 따라 미리보기 · Enter = 영역 가운데).\n- 무늬: 엇갈림(켜마다 반 장씩 · 바깥으로 갈수록 벽돌 수가 늘어 길이가 거의 같음) · 통줄눈(줄눈이 안에서 밖으로 곧게 · 벽돌이 길어지면 개수 두 배) · 동심원. 벽돌 길이 · 줄 폭 · 가운데 원 지름 · 돌림(실제 mm), 프리셋 벽돌 200×100 · 블록 100×100 · 판석 400×200 · 타일 100×50.\n- 넣은 무늬를 고르면 탭이 그 값을 보여 주고 [고른 것에 입히기] · [가운데 옮기기] (U 한 번). 해치 레이어 · 블록 안은 0 레이어 ByBlock.\n- 해치 객체가 아니라 선 묶음이라 캐드 해치 편집 · 연관 경계는 없어요 — 둘레를 바꿨으면 다시 넣기.\n- 일러스트에는 hy Asset Library 0.17 패턴 탭 '방사형'이 같은 규칙으로 그려요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.129.0.exe.part1",
-            "sha256": "2c48c20fe20fbdcd4c69a9cab0dc4d72b465c37b1ef7f164039dd8a942244b8d",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.130.0.exe.part1",
+            "sha256": "dba958fe00ea4e59cacac1872b3f77b3c20d4d24d8769c86a3ff426f223f2407",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.129.0.exe.part2",
-            "sha256": "b8204f16c884843a413cb009e7425bbafd69975a3d7eaa2b3cd098af55d8b31e",
-            "size": 19145137
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.130.0.exe.part2",
+            "sha256": "6e1f292fb22b62c0a38d551dba266d4a1820dd308cfae0364e80f761842c541d",
+            "size": 19171485
           }
         ],
         "min_hub": "0.11.0"
