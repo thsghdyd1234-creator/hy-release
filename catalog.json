@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.130.1",
-        "date": "2026-12-03",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.130.1.exe",
-        "sha256": "21249ee39454f6e8759ec0f413bc15a48ba79f4caeff99d98de025aed46aac5b",
-        "size": 66357032,
-        "notes": "YGN CAD 해치 탭 [방사형] 다듬기 — '가운데 원 지름' 칸 이름이 잘리던 것 (뜻은 ? 사용법에), 고른 방사형 무늬를 고친 동안 실행 띠 단추를 둘로 (셋이면 왼쪽 글이 잘렸음 — 새로 넣으려면 고른 것을 풀면 돼요).",
+        "version": "1.131.0",
+        "date": "2026-12-04",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.131.0.exe",
+        "sha256": "b41aae2429deeb579f3f42a0a4ed859e0df28addbe4cb411f94432e7a8de7f42",
+        "size": 66370038,
+        "notes": "YGN CAD 아래층 실루엣 — 그림으로 맞추기 (호용 2026-12-04 '이미 도면을 그려놓은 경우에서 바닥 지정을 일일이 하기도 너무 귀찮고 비효율적')\n- 이미 그린 층에 실루엣을 깔 때, 축선이 없으면 두 층 도곽 안 선 모양만 보고 가장 많이 겹치는 자리로 저절로 맞춰요 — 층 바닥 지정 · 기준점 찍기 없이.\n  (아래층 긴 선마다 윗층에서 방향 · 길이가 같은 선을 찾아 옮김 후보를 모으고, 후보를 실제로 옮겨 겹치는 길이를 잼.)\n- 틀린 자리에 깔지 않게: 겹친 선이 두 방향 이상 · 짧은 쪽 그림의 20% 이상 · 다음 후보보다 1.25배 이상일 때만. 아니면 예전처럼 기준점을 물어요 (같은 칸이 줄지은 평면 등).\n- [맞추기]도 먼저 그림으로 — 이미 그 자리면 예전처럼 점 두 개.\n- [아래층 도곽 찍어서 깔기] · [다른 도곽 찍어서] — 아래층 도곽 안을 찍어 가져옴 (층을 안 정해도 · 바로 아래층이 아닌 도곽도).\n- '평면 선'은 원래도 층 바닥 지정이 필요 없어요 (그것이 필요한 것은 '바닥 외곽'뿐) — 패널 글에 적음.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.130.1.exe.part1",
-            "sha256": "b77efd33aef030179add2145d69f3db5175b7029309d74558d316ea7d1c7ac21",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.131.0.exe.part1",
+            "sha256": "e56890b7c8b129c28503f3c4982191a74836c120998c7ecf9954ed08af82a1bb",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.130.1.exe.part2",
-            "sha256": "e222770fff3e7c402912563ee9904bff1f1402f325ef87ea3a7231870d1c3835",
-            "size": 19171112
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.131.0.exe.part2",
+            "sha256": "687671c3a5a71390e4b3e4453c7d8b384b3cee7fe829588dd1874031b87cfdc5",
+            "size": 19184118
           }
         ],
         "min_hub": "0.11.0"
