@@ -1794,6 +1794,18 @@
         "vers": [
           "0.19.0"
         ]
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe9Uyh5q3yA1hmu8psJ",
+        "kind": "code",
+        "by": "git",
+        "title": "유사 BIM 양 끝 단면 — 벽을 윗층 벽선까지 비틀어 올림 (Bim API 8)",
+        "first": "2026-12-04",
+        "last": "2026-12-04",
+        "n": 1,
+        "vers": [
+          "0.21.0"
+        ]
       }
     ],
     "hy-jpush": [
@@ -2464,6 +2476,18 @@
         "vers": [
           "0.25.0"
         ]
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe9Uyh5q3yA1hmu8psJ",
+        "kind": "code",
+        "by": "git",
+        "title": "YGN CAD 층 잇기(양 끝 단면) 받기 — 면 치유 0.21 로",
+        "first": "2026-12-04",
+        "last": "2026-12-04",
+        "n": 1,
+        "vers": [
+          "0.30.0"
+        ]
       }
     ],
     "hy-nav": [
@@ -3000,6 +3024,18 @@
         "first": "2026-11-27",
         "last": "2026-11-27",
         "n": 1
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe9Uyh5q3yA1hmu8psJ",
+        "kind": "code",
+        "by": "git",
+        "title": "YGN CAD 층 잇기 — 양 끝 단면 · 층 기준점 HYDATUM · 어긋남 검사 HYFLOORCHECK",
+        "first": "2026-12-04",
+        "last": "2026-12-04",
+        "n": 1,
+        "vers": [
+          "1.132.0"
+        ]
       }
     ],
     "hy-color2mat": [
