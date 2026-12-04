@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.134.0",
+        "version": "1.135.0",
         "date": "2026-12-04",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.134.0.exe",
-        "sha256": "9f4a7717ba39a113b72664f6617887c1433e97f0a24060a79028e5baeaff5c52",
-        "size": 66406322,
-        "notes": "YGN CAD 지붕 레이어 · 벽 조각 '이어진 벽 전체' (호용 2026-12-04 '캐드에 지붕레이어를 만들어서 지붕을 인식하게 하자' · '이어진 벽 전체 옵션도 — 구멍 뚫리잖아')\n- 지붕: 레이어 역할 '지붕'(레이어 이름표 '지붕' — 처음 A-ROOF · 이름에 지붕 · ROOF 가 든 레이어도)의 닫힌 둘레를 스케치업에 평지붕 슬래브로 보내요.\n  - 윗층 도곽에 그리면 그 층 바닥 높이 · 바닥 두께로 아래층 위를 덮어요 (윗층이 좁아 아래층 위가 비던 곳). 맨 위층 지붕은 '옥상' · '지붕층' 도곽에.\n  - 닫힌 폴리선 · 원 · 끝끼리 이어 그린 선 · 호 모두, 안에 든 고리는 구멍(천창). 그 안 보이드도 비워요.\n  - HYROOF: 고른 닫힌 선을 지붕 레이어로 옮김 (Enter = 지붕 레이어로 폴리선 그리기).\n  - 층 잇기(HYWLINK): 아래층 벽이 윗층 지붕 아래면 잇지 않고 '지붕 가장자리 벽이에요' — 지붕을 안 그려 벽선이 벌어진 곳만 사선으로.\n  - 스케치업은 hy CADPaste 0.31 · hy 면 치유 0.22 이상 (아니면 지붕선은 2D 만 — 보낼 때 알림). 도면명 '지붕층 · 지붕 평면도'는 옥탑 자리.\n- 특성 [벽] 카드 벽 조각 칩 [이 벽만 | 이어진 벽 전체]: 이어진 벽 전체면 T자 · 십자에서 안 끊고 같은 줄 벽 끝까지 — 단면 · 높이 · 층 잇기가 한 번에 (조각마다 넣어 구멍이 나던 것).\n  예전 조각마다 놓은 중심선은 값을 적을 때 하나로 합치고 벽 끝까지 늘여요. 그 중심선을 끌면 이어진 벽이 다 같이 따라와요.\n- 벽 조각 찾기가 레이어를 끄고 켠 것을 바로 봐요 — 꺼진 벽 레이어 자리에서 조각이 끊기던 것 (지난 훑기를 그대로 썼음).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.135.0.exe",
+        "sha256": "b398276350762abf3b0d02393f19f4af8b82306425b1112e3e1e038855847b68",
+        "size": 66416491,
+        "notes": "YGN CAD 아래층 제자리 고치기 (UE) · 두꺼운 벽 (호용 2026-12-04 '실루엣 깔아놓은 상태에서 벽 끌기나 단면 수정 — 왔다갔다하면 피로도가 장난이 아니거든 · 현재 층이 잠기고 아랫층이 수정가능하게 · 단축키로' · '수조 800 내력벽이 3D 에서 바닥만 — 3_wall 레이어가 기준이 되어도 괜찮은데')\n- 아래층 고치기 (UE · HYUE · 층 · 면적 [층] 실루엣 칸 [아래층 고치기 (UE)]): 지금 보는 그림 그대로 아래층을 고쳐요.\n  - 화면이 아래층 같은 자리로 건너가고, 윗층은 하늘색 실루엣(잠김 · 출력 안 함)으로 덮여요 — 색만 바뀌고 보던 그림 그대로.\n  - 아래층 선은 진짜 아래층 도곽 것이라 벽 끌기 · 벽 단면 · 문 넣기 · 맞춤 · 스케치업 실시간이 모두 그대로 돌아요. 윗층의 아래층 실루엣은 고친 대로 따라와요.\n  - 다 고쳤으면 UE 한 번 더 (또는 [윗층으로 (UE)]) — 윗층 실루엣을 지우고 윗층의 같은 자리로 (아래층에서 옮겨 본 자리를 따라감).\n  - UE 는 화면 가운데가 든 도곽의 아래층으로 (도곽이 없으면 클릭). 고치는 중에 저장해도 다시 열면 [윗층으로]로 지울 수 있어요.\n  - 실루엣은 잠긴 레이어라 클릭으로 골라지지 않아요 — UE 나 패널 단추로.\n- 두꺼운 벽: 3D 설정 '두꺼운 벽 최대'(처음 1000 · 내보내기 창 · 3D 미리보기 창) — 벽 레이어로 둘러싼 긴 띠는 폭 550 을 넘어도 평균 두께가 이것까지 스케치업에서 벽으로 세워요 (hy 면 치유 0.23).\n  - 짧은 칸(900 × 2400 창고 · 800 × 3000 샤프트 · 1000 × 1000 덕트)은 예전처럼 바닥. 0 = 끔.\n  - 인식 보기 '두꺼운 곳' · 단면도 · [벽] 카드 벽 찾기도 같은 기준.\n- 캐드 단축키 목록: UE · HYUE · HYWLINK · HYDATUM · HYROOF · HYFLOORCHECK (빠져 있던 넷도).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.134.0.exe.part1",
-            "sha256": "6a06a02db0bb9679e19e112e4c028e68ada944625aff0946e5a9860b8b53673b",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.135.0.exe.part1",
+            "sha256": "d34d62d71789ab23c8b4195934c361328f74ec7b0d1df0ec429a7d09884b039c",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.134.0.exe.part2",
-            "sha256": "22371cbf0f0b898a8a49f0a301a7e2755a181895adea6c52506ede49b657b475",
-            "size": 19220402
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.135.0.exe.part2",
+            "sha256": "d11d343af9ca2c248da6f14c11ba6a32a23c69d229d3d20fa4132afde0b30dfc",
+            "size": 19230571
           }
         ],
         "min_hub": "0.11.0"
