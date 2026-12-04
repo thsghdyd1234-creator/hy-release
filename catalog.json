@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.136.0",
+        "version": "1.137.0",
         "date": "2026-12-04",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.136.0.exe",
-        "sha256": "131b23f50456aebd30e17fa18370c7d3a4e944347a0378b5be4932c37c9b9704",
-        "size": 66415944,
-        "notes": "YGN CAD\n- XX(보이드)를 다시 하면 앞서 그린 보이드 X 선이 사라지던 것 고침 (호용 2026-12-04) — 둘레를 찾는 동안 VOID 레이어를 잠깐 얼렸다 녹이는데, 녹인 뒤 다시 그리지 않아 REGEN 전까지 안 보였어요. 아래층 실루엣 · 윗층 실루엣도 같이 다시 그림.\n- 보이드 글자 끄기: XX 에서 L(글자 켬/끔) · 층 · 면적 [층]의 '보이드 글자 보이기'. 끄면 글자는 얼린 'VOID-글자' 레이어에 들어가요 — 글자가 보이드 기록(둘레 · 넓이)이라 지우면 바닥 면적 · 스케치업에서 빠지므로, 지우지 말고 이걸로 숨기세요. (S 는 이미 '경계선 고르기'라 L 로)",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.137.0.exe",
+        "sha256": "925f092e5209e461214888764d62e3ebd0a6b9f2a937b4b90976791b9e45a613",
+        "size": 66419138,
+        "notes": "YGN CAD 벽 끌기 · 층 잇기 (호용 2026-12-04 '이런 형상에서 벽 끌기를 하면 벽이 통째로 사라져버려 캐드에서도 스케치업에서도 · ue 상태에서도 벽 끌기가 되어야 해 · 아랫층 윗층 벽끌기 관계에서는 윗 벽과 상호작용을 잘 해야')\n- 벽 끌기(HYWM · [벽] 카드)가 벽면 · 모서리에 붙은 기둥(2_CON 처럼 벽 레이어가 아닌 닫힌 폴리선 · 원)을 벽선으로 잡던 것 고침:\n  - 기둥 모서리가 안쪽 면 끝을 붙잡아 안쪽 면만 돌아가 바깥 면과 엇갈렸어요 (2층 비스듬한 벽 — 벽 띠가 깨져 스케치업에서 벽이 통째로 사라짐).\n  - '이 벽만'이 기둥마다 끊겨 기둥 사이만 늘어났어요 (1층 왼쪽 벽 — UE 에서 끌기가 안 되던 것).\n  - 이제 벽 레이어가 아닌 닫힌 모양은 그대로 두고 벽면 · 끊는 곳 · 이어진 점 어디에도 안 써요. 벽 레이어 기둥(이름에 COL · 기둥) · '벽 속 다른 레이어 선도 같이'를 켜면 예전 그대로.\n- 층 잇기 따라가기: 윗층 벽에 이은 벽(HYWLINK)은 윗층 벽선 · 사선 시작 높이를 기억해, 아래층 벽(끌기 · 휨 · 중심선 옮기기 · 캐드 명령)이나 윗층 벽을 옮기면 명령 끝에 단면을 다시 맞춰 늘 윗층 벽에 닿아요 (UE 에서 아래층을 끌 때도). 사선 시작 높이는 단면 칸에서 바꾼 값 그대로. 이 판 전에 이은 벽은 한 번 다시 이어야 따라와요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.136.0.exe.part1",
-            "sha256": "c13ae07a3b0b7d0d969eae50e693452a8ca523b4d892ad93be647d8739f7ed1a",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.137.0.exe.part1",
+            "sha256": "ea1eb664089e3bca3408e2720b65898d343faec672a098e17da6d7a743d00100",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.136.0.exe.part2",
-            "sha256": "2c9324bc5bb10148e916b7085d24d187a1838f7c5fd541a797f2c6dc54f512d5",
-            "size": 19230024
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.137.0.exe.part2",
+            "sha256": "c363e8df35abfc118d04beaa1dcf76604feae3b299691bbd164cc3217a0a0ba9",
+            "size": 19233218
           }
         ],
         "min_hub": "0.11.0"
