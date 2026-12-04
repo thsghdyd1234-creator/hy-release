@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.132.0",
+        "version": "1.133.0",
         "date": "2026-12-04",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.132.0.exe",
-        "sha256": "4e3a0c0fc9bad668947cad4622a26a87bd2a99a8a68de94c45f6c97e9e67492b",
-        "size": 66395355,
-        "notes": "YGN CAD 층 잇기 — 1층 벽을 돌아간 2층 벽까지 비틀어 올림 (호용 2026-12-04 'ygn 캐드에서 스케치업 내보내기 할때 저런 부분을 바로 반영' · '1층과 2층 기준 맞추는 로직이 더 중요해지겠네')\n- 벽 보기 단면 칸 · 특성 [벽] 카드 [윗층 벽에 잇기] · 명령 HYWLINK: 아래층 벽 조각을 고르고 윗층 도곽에서 이어질 벽선을 고르면, 두 층을 쌓는 자리로 윗층 벽을 겹쳐 **양 끝 단면**(끝마다 다른 단면)을 적어요 (U 한 번).\n  - 끝마다 아래층 옆 벽 줄을 따라 올라가서 옆 벽은 평면 · 수직 그대로. 윗층 옆 벽이 조금(1 ~ 200 mm) 비켜 있으면 아래층 줄로 맞추고 알려요.\n  - 높이 = 두 층 바닥 사이 ([층] 층고 · 바닥 두께). 곧은 벽만 (곡면 벽은 아직).\n  - 스케치업으로 보내면 hy CADPaste 0.30 · hy 면 치유 0.21 이 비틀린 면(곧은 줄 띠 · 부드럽게)으로 — 3D 탭 · HY3D 미리보기도 그 모양. 옛 스케치업이면 그 벽은 수직 + 알림.\n  - 단면도는 자른 자리의 단면, 벽 휨은 가운데 단면, [다른 벽에도]는 층을 이은 벽에서 막음.\n- 층 기준점 HYDATUM: 층마다 같은 자리(기둥 가운데 · 축선 교점)를 찍어 도곽에 적으면 스케치업 쌓기 · 층 잇기가 그 점끼리 맞춤 (실루엣 · 도곽 가운데보다 먼저). X = 지우기.\n- 층 어긋남 검사 HYFLOORCHECK: 층마다 무엇으로 맞췄는지(기준점 · 실루엣 · 도곽 가운데만 — 주의) · 아래층 벽과 거의 같은 줄인데 조금 비킨 윗층 벽 선(빨간 선).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.133.0.exe",
+        "sha256": "7712b06548c83b3e0f55784f4c951b11f1db9a5af32bc13c937cfb85f50ec09b",
+        "size": 66399369,
+        "notes": "YGN CAD 층 잇기 — 사선 시작 높이 (호용 2026-12-04 '층고 몇부터 사선으로 꺾일 건지 설정 — 0 레벨부터 사선이 되지 않는 경우도')\n- HYWLINK · [윗층 벽에 잇기]가 윗층 벽선을 고른 뒤 사선 시작 높이를 물어요 (벽 밑에서 · 0 = 밑부터, Enter = 지난 값). 그 높이까지 수직, 그 위로 윗층 벽까지 비틀어 올려요.\n- 이미 이은 벽은 단면 칸 '사선 시작 높이'로 바꿔요 — 윗면 자리는 그대로 (U 한 번).\n- 스케치업(hy CADPaste 0.30 · hy 면 치유 0.21)은 그대로 받아요 — 시작 높이에서 꺾인 면으로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.132.0.exe.part1",
-            "sha256": "36e02148fb396d78d4e2c59266f07a805cddb456ad440f7d9df7a3dcd25841c6",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.133.0.exe.part1",
+            "sha256": "154cca2a2b4b37ed4896d0d3583800ff0eca391fbd00bb4aa6eeacc6f7217ae2",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.132.0.exe.part2",
-            "sha256": "526d42df9ce8c333db436f5a151c153122a290c34bd4c010bc50d36d96e9653a",
-            "size": 19209435
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.133.0.exe.part2",
+            "sha256": "25136334ce798261e3d7d35f477ad98e916b1483fde071921a2e7159344294ee",
+            "size": 19213449
           }
         ],
         "min_hub": "0.11.0"
