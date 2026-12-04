@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.133.0",
+        "version": "1.134.0",
         "date": "2026-12-04",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.133.0.exe",
-        "sha256": "7712b06548c83b3e0f55784f4c951b11f1db9a5af32bc13c937cfb85f50ec09b",
-        "size": 66399369,
-        "notes": "YGN CAD 층 잇기 — 사선 시작 높이 (호용 2026-12-04 '층고 몇부터 사선으로 꺾일 건지 설정 — 0 레벨부터 사선이 되지 않는 경우도')\n- HYWLINK · [윗층 벽에 잇기]가 윗층 벽선을 고른 뒤 사선 시작 높이를 물어요 (벽 밑에서 · 0 = 밑부터, Enter = 지난 값). 그 높이까지 수직, 그 위로 윗층 벽까지 비틀어 올려요.\n- 이미 이은 벽은 단면 칸 '사선 시작 높이'로 바꿔요 — 윗면 자리는 그대로 (U 한 번).\n- 스케치업(hy CADPaste 0.30 · hy 면 치유 0.21)은 그대로 받아요 — 시작 높이에서 꺾인 면으로.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.134.0.exe",
+        "sha256": "9f4a7717ba39a113b72664f6617887c1433e97f0a24060a79028e5baeaff5c52",
+        "size": 66406322,
+        "notes": "YGN CAD 지붕 레이어 · 벽 조각 '이어진 벽 전체' (호용 2026-12-04 '캐드에 지붕레이어를 만들어서 지붕을 인식하게 하자' · '이어진 벽 전체 옵션도 — 구멍 뚫리잖아')\n- 지붕: 레이어 역할 '지붕'(레이어 이름표 '지붕' — 처음 A-ROOF · 이름에 지붕 · ROOF 가 든 레이어도)의 닫힌 둘레를 스케치업에 평지붕 슬래브로 보내요.\n  - 윗층 도곽에 그리면 그 층 바닥 높이 · 바닥 두께로 아래층 위를 덮어요 (윗층이 좁아 아래층 위가 비던 곳). 맨 위층 지붕은 '옥상' · '지붕층' 도곽에.\n  - 닫힌 폴리선 · 원 · 끝끼리 이어 그린 선 · 호 모두, 안에 든 고리는 구멍(천창). 그 안 보이드도 비워요.\n  - HYROOF: 고른 닫힌 선을 지붕 레이어로 옮김 (Enter = 지붕 레이어로 폴리선 그리기).\n  - 층 잇기(HYWLINK): 아래층 벽이 윗층 지붕 아래면 잇지 않고 '지붕 가장자리 벽이에요' — 지붕을 안 그려 벽선이 벌어진 곳만 사선으로.\n  - 스케치업은 hy CADPaste 0.31 · hy 면 치유 0.22 이상 (아니면 지붕선은 2D 만 — 보낼 때 알림). 도면명 '지붕층 · 지붕 평면도'는 옥탑 자리.\n- 특성 [벽] 카드 벽 조각 칩 [이 벽만 | 이어진 벽 전체]: 이어진 벽 전체면 T자 · 십자에서 안 끊고 같은 줄 벽 끝까지 — 단면 · 높이 · 층 잇기가 한 번에 (조각마다 넣어 구멍이 나던 것).\n  예전 조각마다 놓은 중심선은 값을 적을 때 하나로 합치고 벽 끝까지 늘여요. 그 중심선을 끌면 이어진 벽이 다 같이 따라와요.\n- 벽 조각 찾기가 레이어를 끄고 켠 것을 바로 봐요 — 꺼진 벽 레이어 자리에서 조각이 끊기던 것 (지난 훑기를 그대로 썼음).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.133.0.exe.part1",
-            "sha256": "154cca2a2b4b37ed4896d0d3583800ff0eca391fbd00bb4aa6eeacc6f7217ae2",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.134.0.exe.part1",
+            "sha256": "6a06a02db0bb9679e19e112e4c028e68ada944625aff0946e5a9860b8b53673b",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.133.0.exe.part2",
-            "sha256": "25136334ce798261e3d7d35f477ad98e916b1483fde071921a2e7159344294ee",
-            "size": 19213449
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.134.0.exe.part2",
+            "sha256": "22371cbf0f0b898a8a49f0a301a7e2755a181895adea6c52506ede49b657b475",
+            "size": 19220402
           }
         ],
         "min_hub": "0.11.0"
