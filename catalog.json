@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.142.0",
+        "version": "1.143.0",
         "date": "2026-12-05",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.142.0.exe",
-        "sha256": "f4d4504864475906781d3f08e44ac73518c798e62d87e1f0185dcb2a1356bef3",
-        "size": 66526983,
-        "notes": "YGN CAD 지붕 — 닫히지 않은 지붕선도 벽선이 끝을 막으면 지붕 (호용 2026-12-05 '내가 지붕층을 직접 그린 경우 닫힌 폴리선이 아니라도 다른 벽선 레이어가 그 끝을 막고 있다면 스케치업에서 지붕이 생성되게')\n- 지붕 레이어의 열린 선 · 폴리선 · 호가 이어 봐도 안 닫히면, 두 끝을 벽 · 창 · 문 · 기둥 역할 선에 붙이고 그 사이를 벽선을 따라 가장 짧게 이어 닫음.\n  - 끝이 벽 속으로 조금 넘었으면 처음 만나는 벽선에서 자르고, 조금 못 미쳤으면 가장 가까운 벽선 위로 (지붕선 길이의 10% · 도면 크기의 2% 까지).\n  - 가장 짧은 길이 건물을 품으면(지붕선이 건물 세 면을 감쌈) 지붕선 옆 면(지붕선 + 벽선)으로.\n  - 벽선 길이 지붕선의 1.5배를 넘거나(문 틈으로 방 안을 돌아 나옴) 벽선이 끊겨 있으면 예전처럼 버림 — 창 · 문 자리는 개구부 경계선(창 · 문 역할)이 있어야 이어짐.\n- 스케치업 보내기 · 3D 미리보기 · 층 잇기(지붕 아래 벽) · 지붕 자동(이미 그린 지붕)이 같이 씀.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.143.0.exe",
+        "sha256": "9b2f6a832c1babd7cbf41e2c3570717d31da851e8489b916311d13bfaf608606",
+        "size": 66528176,
+        "notes": "YGN CAD 스케치업 보내기 — 도곽째 옮긴 층의 보이드가 빠지던 것 (호용 2026-12-05 '내보내기를 하고나서 xx 를 통해 보이드를 주면 반영이 되는데 내보내기 전에 xx 로 보이드를 생성한 공간은 반영되지 않아')\n- 보이드 둘레는 잴 때 자리에 남고, 글자가 옮겨졌으면 '도면째 옮김인지'를 도곽으로만 짐작했음 — 도곽째 조금 옮기면(UE 로 층 맞추기 등 · 옛 자리가 아직 같은 도곽 안) '자리 모름'으로 빠지고,\n  글자가 옛 둘레 안에 남을 만큼 조금 옮기면 옛 자리로 보냈음.\n- 이제 보낼 때 옛 둘레 · 옮긴 둘레 중 지금 그림 선 위에 놓인 쪽으로 (꼭짓점 60% 이상이 선 위 · 2 mm 안). 그림으로도 모르면 예전처럼.\n- 스케치업 보내기 · 실시간 · 3D 미리보기가 같이.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.142.0.exe.part1",
-            "sha256": "f833341590d99e1aa609c884b2b434ba51b17faa347b8c2c63d58e8ed0823de5",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.143.0.exe.part1",
+            "sha256": "619212ab967f0de84dda02379d8b1ff4f778bbf67e5f6c2ab2e80843305e8dcd",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.142.0.exe.part2",
-            "sha256": "af16635b658b7ef7733cf7c84ba9f88c6b46e4057bcba46de381a134f8f5ff6a",
-            "size": 19341063
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.143.0.exe.part2",
+            "sha256": "38b67822b0da65787007ef50c91816b45a2db0012866455cc5ed9f43781d5e09",
+            "size": 19342256
           }
         ],
         "min_hub": "0.11.0"
