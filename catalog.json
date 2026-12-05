@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.148.0",
+        "version": "1.149.0",
         "date": "2026-12-06",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.148.0.exe",
-        "sha256": "96173c9de60d6395537fa1f8f9cfd7de98683d063008c5233dee94d8a0ffe923",
-        "size": 66537627,
-        "notes": "YGN CAD 창 넣기 — 꺾인 벽(폴리선)을 따라 꺾인 창 (호용 2026-12-06 '이런 식의 창문도 따라 그리기 해야 해')\n- 창 넣기(HYWIN · 패널 [창 넣기])에서 벽선이 폴리선이면, 창 끝을 고른 마디 밖(꺾인 곳 너머)으로 끌면 폴리선을 따라 꺾인 창이 돼요 — 미리보기도 그대로 꺾임.\n  고른 마디 안에서 끝내면 예전처럼 곧은 창(블록 · 기록 그대로).\n- 맞은편 면은 폴리선을 두께만큼 띄운 선(꺾인 곳은 연귀)으로 봐서, 바깥 · 안쪽 꼭짓점 모두 두 면 사이에 창 · 문틀선 · 개구부 경계가 딱 맞고, 꺾인 곳을 넘는 벽선(두 면 폴리선)도 잘라 냄.\n- 닫힌 폴리선(방 둘레)도 — 폴리선 시작점(이음매)을 넘는 창도 돼요. 벽 둘레를 닫힌 폴리선 하나로 그린 벽은 따라가지 않음(곧은 창).\n- 꺾인 창은 곡선 벽 창과 같은 블록(hyW_P…)이라 지우기 · 옮기기(MOVE · 벽 되살리기)만 되고 폭 · 밀기는 아직 안 돼요. 스케치업으로는 꺾인 곳마다 칸이 나뉜 창(유가네 WN·02 1.6.0).\n- 선(LINE) 여러 개로 그린 꺾인 벽은 아직 따라가지 않음 — 폴리선으로 이어 주세요 (PJ).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.149.0.exe",
+        "sha256": "4a59d941e40d7a0d588ed075762bd53070b545c9855b21e5524eb68a2b63b348",
+        "size": 66541449,
+        "notes": "YGN CAD 면적 · 보이드 둘레에 아래층 실루엣이 끼지 않게 (호용 2026-12-06 'xx 보이드를 할 때 밑에 층이 깔려 있으면 밑에층은 보이드 경계에 영향을 주어선 안 돼')\n- XX · [보이드] · [층 바닥] · AA 등 둘레를 찾은 뒤, 둘레의 변이 아래층 실루엣(· 아래층 고치기 중 윗층 실루엣) 선 위에만 있고 이 층 그림에는 없으면 그 둘레는 버리고 실루엣을 뺀 그림으로 다시 찾아요 (캐드 명령 없이 — 화면 다시 그리기와 상관없음). 다시 못 찾으면 처음 것 그대로 + 기록.\n- 경계 찾기 동안 실루엣을 비키는 것: 실루엣 자리(윗층 도곽)를 못 찾을 때도 비킴 (1.148 까지는 그냥 두었음).\n- 기록 logs\\cad_palette.log '경계 찾기: 아래층 실루엣 선 n개가 둘레를 정해 실루엣 없이 다시'.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.148.0.exe.part1",
-            "sha256": "d6ac3f580b774b57390355980339183ce52c66db4266661a7d563e085df228a4",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.149.0.exe.part1",
+            "sha256": "7ad1f077057cebb80bdb941961b43b8953f9462607285808051b152f3ed834f6",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.148.0.exe.part2",
-            "sha256": "8c7f12c3caec3a710ba8c6f05383ab33795f647905a1d9fcc53ac313887bc054",
-            "size": 19351707
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.149.0.exe.part2",
+            "sha256": "e7d72cfd5754d9caf53c274e8ba381f65e8f47a830443d8c00091f3149fea93a",
+            "size": 19355529
           }
         ],
         "min_hub": "0.11.0"
