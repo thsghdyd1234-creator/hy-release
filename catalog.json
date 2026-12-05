@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.151.0",
+        "version": "1.152.0",
         "date": "2026-12-06",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.151.0.exe",
-        "sha256": "72cba25326aa2031fe1f5ed406246570611fd198b5f448a58fd7d7235b2e1259",
-        "size": 66557883,
-        "notes": "- 스케치업이 둘 이상 켜져 있으면 [내보내기] 때 받을 스케치업을 고름 (호용 '내보내기 누르면 내보낼 스케치업 파일 선택하라고 ui가 뜨는거지')\n  · 내보내기 창 · 3D 미리보기 창은 창 위에, 패널 3D 탭은 탭 맨 위에 — 켜진 모델마다 이름 · 경로 · 보낼 도곽이 이미 놓인 수 · 지난번 보낸 곳 (Enter · 두 번 누르기 = 보내기, Esc = 취소)\n  · 처음 골라 둔 줄: 지난번 이 도면을 보낸 모델 → 보낼 도곽이 놓인 모델 → 마지막으로 맨 앞이었던 창. 취소하면 아무것도 안 내보냄\n  · 하나만 켜져 있으면 묻지 않고 그 창\n- 고른 모델은 도면에 기억 — 고친 것(실시간) · 3D 미리보기도 그 모델로만. 그 모델을 닫으면 다른 스케치업으로 넘기지 않고 다시 열 때 받음 (한 번 알림)\n- 스케치업 쪽은 hy CADPaste 0.34 이상이어야 고른 창으로만 감 (옛 판은 예전 규칙 — 고르기 칸에 알림)",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.152.0.exe",
+        "sha256": "d6b743bf6e993d3e2ac77bdee48cf4cd7bbf141b29db49bf7de7621f444f21dd",
+        "size": 66563433,
+        "notes": "- UE = 윗층 겹쳐 보기 (호용 '3층에서 ue 하면 4층이 나와야 하는거 아냐? — 아랫층과 윗층 깔기 및 이동이 원활해야')\n  · 지금 보는 층 위에 바로 윗층을 하늘색(잠김)으로 겹침 — 화면은 그대로, 한 번 더 UE = 끄기. 1.135 ~ 1.151 은 UE 가 아래층으로 화면을 옮겨 갔음 (3층에서 누르면 2층으로)\n  · 다른 층을 보며 UE = 그 층 위로 옮겨 겹침 · 맨 위층이면 알림\n  · 아래층은 지금처럼 [층]의 '아래층 실루엣' (계속 깔림)\n- 층 건너가기 UU(윗층) · DD(아래층) — 보는 자리 · 크기 그대로 같은 자리로, 윗층 겹쳐 보기를 켜 두었으면 건너간 층 위로 따라옴. 다른 명령 중('UU · 'DD)이면 화면만\n  · [층] 머리 단추 [▲ 윗층] [▼ 아래층] [윗층 겹쳐 보기], 띠 [끄기 (UE)] · 실루엣 칸 [아래층에서 고치기](아래층으로 건너가 이 층을 겹침)\n- 보이드: 섬(기둥 · 계단 구멍 …)이 있어도 X 를 그림 — 섬 안을 지나는 부분만 잘라 냄 (호용 '보이드 실선 생성이 안 되는 버그 (보통은 됨)' — 1.113 ~ 1.151 은 섬이 하나라도 잡히면 X 없이 글자만)\n  · 다시 재기로 둘레가 바뀌면 잘린 X 조각도 지우고 다시",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.151.0.exe.part1",
-            "sha256": "85e70404a545c044cedf94b9060ea33f32fa3ee37d38c7eafe8ff464521ae85a",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.152.0.exe.part1",
+            "sha256": "62c1894b052cd8707da88822a41e09e24d2ca7b083ddec39aa113a6ff7119c0c",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.151.0.exe.part2",
-            "sha256": "3d6ba99d9db4c35ca7a7c126424358b5ee67df410dd29f713a60c9921ed19769",
-            "size": 19371963
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.152.0.exe.part2",
+            "sha256": "351ef593c553e26f16eb94184efed60e1909977d56d012ded8b461d1a5bce151",
+            "size": 19377513
           }
         ],
         "min_hub": "0.11.0"
