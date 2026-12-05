@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "tools": [
     {
       "id": "ai2ps",
@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.145.0",
-        "date": "2026-12-05",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.145.0.exe",
-        "sha256": "d2499b1e31adb27015e6234a756103fa80dd2175415a3398f953f65133e77b47",
-        "size": 66531215,
-        "notes": "YGN CAD HYRE — 잠금을 풀었는데도 흐린 까닭을 찾아 알림 (호용 2026-12-05 '흐린 레이어는 잠금이 풀린 상태에서도 흐리다는게 문제였어' — 1.140 의 다시 그리기는 기록상 돌았는데 그대로였음)\n- 잠금 흐림을 다시 그려도 남는다면 잠금 흐림 기억이 아님. HYRE 가 이제 그 까닭을 명령줄 · 기록에 적음:\n  - 블록 · 외부 참조가 놓인 레이어가 잠김 — 안의 선 레이어가 풀려 있어도 블록 레이어를 따라 흐림(캐드가 원래 그럼) → 그 레이어도 풀지 물음.\n  - 투명도가 있는 레이어 · 투명도를 따로 준 객체 · 외부 참조 흐림(XDWGFADECTL) · 블록 제자리 편집(REFEDIT) 중.\n  - 흐린 객체를 골라 두고 HYRE 하면 그 객체의 레이어 · 잠금 · 투명도를 적음.\n- HYRE 는 지금 뷰포트만이 아니라 모든 뷰포트를 다시 그림(REGENALL).",
+        "version": "1.146.0",
+        "date": "2026-12-06",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.146.0.exe",
+        "sha256": "4b01b07496e0338bac3f8189ec6349e44e4849643a6c47ddc44eb422f0e93f93",
+        "size": 66532824,
+        "notes": "YGN CAD — 잠금을 풀었는데도 흐린(투명한) 채로 남는 객체를 하나씩 다시 그림 (호용 2026-12-05 '확실한건 투명도가 안돌아오는거긴 한데')\n- 캐드는 잠긴 레이어 객체를 흐리게 그린 그림을 객체마다 기억해 두고, 리습 · 레이어 대화상자 · API 로 잠금을 풀면 그 기억을 안 고칠 때가 있음 — REGEN 으로도 안 돌아옴(1.140 ~ 1.145 는 흐림 변수 바꾸기 + REGEN 만이라 그대로였음).\n- 이제 잠금이 바뀐 레이어의 객체(모형 · 배치)와 그 레이어 객체가 든 블록의 참조를 하나씩 '다시 그리기' 표시한 뒤 다시 그림. 레이어 잠금이 바뀔 때 저절로, 손으로는 HYRE(잠기지 않은 모든 레이어 — 30만 개까지).\n- 값은 안 바꾸지만 객체를 고침으로 열기 때문에 도면이 '바뀜'으로 표시될 수 있음. 그동안 문 · 창 · 벽 연결 맞춤은 쉼.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.145.0.exe.part1",
-            "sha256": "0fe5975d523fdc40fffd0434e590a3f1b6e1f3c44383e2299f1c0113cd3aeec6",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.146.0.exe.part1",
+            "sha256": "2ba9f6e66eee9a0b2d812e1a2244b84cf09beeb2d1b1a918ca3f38a19c7a7ac3",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.145.0.exe.part2",
-            "sha256": "3e0a5972fab2ae9b6fcf67e32c7c5d90424f38815771eb140b968abb72bb217b",
-            "size": 19345295
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.146.0.exe.part2",
+            "sha256": "c5988823c22ea2b91fa8a083a51e3d9bb06714872afa6d4390c5b33a78389ec7",
+            "size": 19346904
           }
         ],
         "min_hub": "0.11.0"
