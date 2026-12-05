@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.146.0",
+        "version": "1.147.0",
         "date": "2026-12-06",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.146.0.exe",
-        "sha256": "4b01b07496e0338bac3f8189ec6349e44e4849643a6c47ddc44eb422f0e93f93",
-        "size": 66532824,
-        "notes": "YGN CAD — 잠금을 풀었는데도 흐린(투명한) 채로 남는 객체를 하나씩 다시 그림 (호용 2026-12-05 '확실한건 투명도가 안돌아오는거긴 한데')\n- 캐드는 잠긴 레이어 객체를 흐리게 그린 그림을 객체마다 기억해 두고, 리습 · 레이어 대화상자 · API 로 잠금을 풀면 그 기억을 안 고칠 때가 있음 — REGEN 으로도 안 돌아옴(1.140 ~ 1.145 는 흐림 변수 바꾸기 + REGEN 만이라 그대로였음).\n- 이제 잠금이 바뀐 레이어의 객체(모형 · 배치)와 그 레이어 객체가 든 블록의 참조를 하나씩 '다시 그리기' 표시한 뒤 다시 그림. 레이어 잠금이 바뀔 때 저절로, 손으로는 HYRE(잠기지 않은 모든 레이어 — 30만 개까지).\n- 값은 안 바꾸지만 객체를 고침으로 열기 때문에 도면이 '바뀜'으로 표시될 수 있음. 그동안 문 · 창 · 벽 연결 맞춤은 쉼.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.147.0.exe",
+        "sha256": "dca3cac5ed39112a96760370f1b74e4661e57eb9b34901a766a769860eeddadd",
+        "size": 66534561,
+        "notes": "YGN CAD UE — 다른 명령 중에도 'UE 로 윗층 · 아래층 같은 자리로 건너감 (호용 2026-12-06 '아랫층 깔린 상태에서 벽 단면 끌기 하려면 줌 땡겨서 2층 도곽으로 가야 하잖아 — 실행중인 상태에서 ue하면 윗층 나오게')\n- UE · HYUE 를 투명 명령으로 — 벽 끌기 · 층 잇기(HYWLINK) 같은 명령이 점을 묻는 중에 'UE(또는 UE)를 치면 하던 명령은 그대로 두고 화면만 건너감.\n- 보는 자리가 윗층 도곽 안이면 아래층 같은 자리로, 아래층(고치는 중이면 하늘색 윗층 실루엣 밑)이면 윗층 같은 자리로 — 보는 크기 그대로, 한 번 더 치면 되돌아감.\n- 명령 중에는 도면을 안 바꿈(윗층 실루엣을 만들거나 지우지 않음). 명령 밖에서 UE 는 예전 그대로(아래층 고치기 켜고 끔).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.146.0.exe.part1",
-            "sha256": "2ba9f6e66eee9a0b2d812e1a2244b84cf09beeb2d1b1a918ca3f38a19c7a7ac3",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.147.0.exe.part1",
+            "sha256": "ded312354737cdc1568b2e8c3a0d2b1dd4f655f34b394ad95ab579574f2020ba",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.146.0.exe.part2",
-            "sha256": "c5988823c22ea2b91fa8a083a51e3d9bb06714872afa6d4390c5b33a78389ec7",
-            "size": 19346904
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.147.0.exe.part2",
+            "sha256": "ba8d5e76b1ebede30b158589a11d917de7d9e1fb6e484e7330fac4668a3c1cc7",
+            "size": 19348641
           }
         ],
         "min_hub": "0.11.0"
