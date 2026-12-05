@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.147.0",
+        "version": "1.148.0",
         "date": "2026-12-06",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.147.0.exe",
-        "sha256": "dca3cac5ed39112a96760370f1b74e4661e57eb9b34901a766a769860eeddadd",
-        "size": 66534561,
-        "notes": "YGN CAD UE — 다른 명령 중에도 'UE 로 윗층 · 아래층 같은 자리로 건너감 (호용 2026-12-06 '아랫층 깔린 상태에서 벽 단면 끌기 하려면 줌 땡겨서 2층 도곽으로 가야 하잖아 — 실행중인 상태에서 ue하면 윗층 나오게')\n- UE · HYUE 를 투명 명령으로 — 벽 끌기 · 층 잇기(HYWLINK) 같은 명령이 점을 묻는 중에 'UE(또는 UE)를 치면 하던 명령은 그대로 두고 화면만 건너감.\n- 보는 자리가 윗층 도곽 안이면 아래층 같은 자리로, 아래층(고치는 중이면 하늘색 윗층 실루엣 밑)이면 윗층 같은 자리로 — 보는 크기 그대로, 한 번 더 치면 되돌아감.\n- 명령 중에는 도면을 안 바꿈(윗층 실루엣을 만들거나 지우지 않음). 명령 밖에서 UE 는 예전 그대로(아래층 고치기 켜고 끔).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.148.0.exe",
+        "sha256": "96173c9de60d6395537fa1f8f9cfd7de98683d063008c5233dee94d8a0ffe923",
+        "size": 66537627,
+        "notes": "YGN CAD 창 넣기 — 꺾인 벽(폴리선)을 따라 꺾인 창 (호용 2026-12-06 '이런 식의 창문도 따라 그리기 해야 해')\n- 창 넣기(HYWIN · 패널 [창 넣기])에서 벽선이 폴리선이면, 창 끝을 고른 마디 밖(꺾인 곳 너머)으로 끌면 폴리선을 따라 꺾인 창이 돼요 — 미리보기도 그대로 꺾임.\n  고른 마디 안에서 끝내면 예전처럼 곧은 창(블록 · 기록 그대로).\n- 맞은편 면은 폴리선을 두께만큼 띄운 선(꺾인 곳은 연귀)으로 봐서, 바깥 · 안쪽 꼭짓점 모두 두 면 사이에 창 · 문틀선 · 개구부 경계가 딱 맞고, 꺾인 곳을 넘는 벽선(두 면 폴리선)도 잘라 냄.\n- 닫힌 폴리선(방 둘레)도 — 폴리선 시작점(이음매)을 넘는 창도 돼요. 벽 둘레를 닫힌 폴리선 하나로 그린 벽은 따라가지 않음(곧은 창).\n- 꺾인 창은 곡선 벽 창과 같은 블록(hyW_P…)이라 지우기 · 옮기기(MOVE · 벽 되살리기)만 되고 폭 · 밀기는 아직 안 돼요. 스케치업으로는 꺾인 곳마다 칸이 나뉜 창(유가네 WN·02 1.6.0).\n- 선(LINE) 여러 개로 그린 꺾인 벽은 아직 따라가지 않음 — 폴리선으로 이어 주세요 (PJ).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.147.0.exe.part1",
-            "sha256": "ded312354737cdc1568b2e8c3a0d2b1dd4f655f34b394ad95ab579574f2020ba",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.148.0.exe.part1",
+            "sha256": "d6ac3f580b774b57390355980339183ce52c66db4266661a7d563e085df228a4",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.147.0.exe.part2",
-            "sha256": "ba8d5e76b1ebede30b158589a11d917de7d9e1fb6e484e7330fac4668a3c1cc7",
-            "size": 19348641
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.148.0.exe.part2",
+            "sha256": "8c7f12c3caec3a710ba8c6f05383ab33795f647905a1d9fcc53ac313887bc054",
+            "size": 19351707
           }
         ],
         "min_hub": "0.11.0"
