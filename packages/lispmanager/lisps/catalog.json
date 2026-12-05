@@ -1045,12 +1045,12 @@
       "warning": "",
       "stable": null,
       "test": {
-        "version": "1.1.0",
-        "date": "2026-10-27",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/ulall/ulall-1.1.0.zip",
-        "sha256": "1a492118041fdb9a6b1d47f8e81bff5ef6c60a706724d4b49b71c4c1b6e2dbf3",
-        "size": 12809,
-        "notes": "- 명령을 쓰지 않고 레이어마다 잠금을 풂 — CMDECHO 를 1로 바꿔 놓지 않음\n- 몇 개를 풀었는지 알림 (잠긴 레이어가 없으면 그렇다고 알림)",
+        "version": "1.2.0",
+        "date": "2026-12-06",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/ulall/ulall-1.2.0.zip",
+        "sha256": "104a152ba1c1056ffa64db0ad255ab10a91866d927476d5e6908ecde2411c267",
+        "size": 13433,
+        "notes": "- 잠금을 캐드 명령(-LAYER 잠금 해제)으로 풂 — ActiveX 로 풀면 잠금은 풀려도 잠긴 레이어 흐림이 화면에 남았음 (호용 — 재생성해도 그대로, 레이어 창에서 풀면 돌아옴)\n- CMDECHO 는 끝나면(ESC 여도) 원래 값으로",
         "file": "레이어 잠금 전체 해제 ULALL.lsp",
         "image": "ULALL.gif",
         "extra_files": []
@@ -1476,7 +1476,7 @@
       "history": []
     }
   ],
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "categories": [
     "받은 도면 정리",
     "벽·문·계단",
