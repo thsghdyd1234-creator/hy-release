@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.149.0",
+        "version": "1.150.0",
         "date": "2026-12-06",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.149.0.exe",
-        "sha256": "4a59d941e40d7a0d588ed075762bd53070b545c9855b21e5524eb68a2b63b348",
-        "size": 66541449,
-        "notes": "YGN CAD 면적 · 보이드 둘레에 아래층 실루엣이 끼지 않게 (호용 2026-12-06 'xx 보이드를 할 때 밑에 층이 깔려 있으면 밑에층은 보이드 경계에 영향을 주어선 안 돼')\n- XX · [보이드] · [층 바닥] · AA 등 둘레를 찾은 뒤, 둘레의 변이 아래층 실루엣(· 아래층 고치기 중 윗층 실루엣) 선 위에만 있고 이 층 그림에는 없으면 그 둘레는 버리고 실루엣을 뺀 그림으로 다시 찾아요 (캐드 명령 없이 — 화면 다시 그리기와 상관없음). 다시 못 찾으면 처음 것 그대로 + 기록.\n- 경계 찾기 동안 실루엣을 비키는 것: 실루엣 자리(윗층 도곽)를 못 찾을 때도 비킴 (1.148 까지는 그냥 두었음).\n- 기록 logs\\cad_palette.log '경계 찾기: 아래층 실루엣 선 n개가 둘레를 정해 실루엣 없이 다시'.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.150.0.exe",
+        "sha256": "01e0f140280448c5bd1e6c93f090308021db2b0bfc07bc595be7eecfccdef781",
+        "size": 66542495,
+        "notes": "YGN CAD 지붕선 끝이 조금 벌어져 있어도 지붕으로 읽어요 (호용 2026-12-06 '벽과 지붕이 만나서 닫힌 경계를 형성하고 있는데 인식을 못하고 있어')\n- 선 · 호로 그린 지붕 둘레의 끝끼리 몇 mm 떨어져 있으면(화면으로는 닫혀 보임) 이어 그린 고리로 보지 않아, 스케치업 지붕 슬래브가 안 생기거나 벽선 사이 가는 띠만 생겼음 (모델링용 도면 3F — 둥근 지붕 끝 2.8 · 4.2 mm, 사다리꼴 지붕 2.4 ~ 12.9 mm).\n- 이제 벌어진 거리가 두 선 중 짧은 쪽 길이의 1% 안이면 이어요 — 가까운 짝부터, 이어서 닫히면 지붕 고리. 그래도 못 닫힌 것은 예전처럼 벽선을 따라 닫음.\n- 스케치업 보내기 · 실시간 · 3D 미리보기 · 지붕 자동(HYROOFA)의 그린 지붕 · 층 잇기(아래층 벽이 지붕 아래인지)에 같이.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.149.0.exe.part1",
-            "sha256": "7ad1f077057cebb80bdb941961b43b8953f9462607285808051b152f3ed834f6",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.150.0.exe.part1",
+            "sha256": "5352065444582253fdde8b995d71a482702536bc7aae848d66a50d8ce91773be",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.149.0.exe.part2",
-            "sha256": "e7d72cfd5754d9caf53c274e8ba381f65e8f47a830443d8c00091f3149fea93a",
-            "size": 19355529
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.150.0.exe.part2",
+            "sha256": "82e9eab2726ea1b4fe5b35cc64d4a791082226c2504e10e40d6644e596c45f1c",
+            "size": 19356575
           }
         ],
         "min_hub": "0.11.0"
