@@ -165,12 +165,12 @@
       "warning": "YGN CAD(리습매니저 캐드 플러그인)를 넣은 캐드에서는 패널 그리기 › 벽 [중심선 고르기]가 GHS 와 같은 뼈대 판정 · 같은 기록으로 벽을 만듭니다 (서로 만든 중심선을 다시 고를 수 있음). GHL 로 연결한 중심선은 이 리습이, YGN CAD 로 연결한 중심선은 YGN CAD 가 맡습니다. 기존 벽선과 맞물림(1.9.0)은 리습 GH · GHS 에만 있습니다 — YGN CAD [중심선 고르기] · 벽 그리기는 아직 예전 그대로이고, GHL 연결 벽 · 호 벽선 · 잠긴 레이어의 선은 맞물리지 않습니다. 맞물림을 끄려면 명령줄에 (setenv \"HyGhJoin\" \"0\") — 다시 켜려면 \"1\".",
       "stable": null,
       "test": {
-        "version": "1.12.0",
-        "date": "2026-11-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/gh/gh-1.12.0.zip",
-        "sha256": "d701a2b00dccf8ce76b85d441d290e989e2654897da2241957267495b8c6da18",
-        "size": 112269,
-        "notes": "GH · GHS 에서 타원도 (호용 2026-11-28 'gh 타원은 안먹네')\n- 고르기 거르개에 타원이 없어 아예 골라지지 않았습니다 — 이제 닫힌 타원 · 타원 호 모두 중심선으로 (스플라인처럼 호로 이어 셈, 원래 타원은 그대로).\n- GHL 연결된 벽도 중심선이 타원이면 연결을 풀지 않음.",
+        "version": "1.12.1",
+        "date": "2026-12-05",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/gh/gh-1.12.1.zip",
+        "sha256": "199933c328817804c3db052c9c170a574615226f896239a22698e29c29a3f6d4",
+        "size": 112343,
+        "notes": "- 도면층 색상표에 15_ROOF(지붕 · 색 9)를 더함 — YGN CAD · CTBTABLE 과 같은 표 (벽 그리기 동작은 그대로)",
         "file": "이중선 벽체 결합 GH.lsp",
         "image": "GH.gif",
         "extra_files": []
