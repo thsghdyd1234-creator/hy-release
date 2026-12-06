@@ -3160,22 +3160,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.153.0",
+        "version": "1.154.0",
         "date": "2026-12-06",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.153.0.exe",
-        "sha256": "c84f19e3e0668c3b9534a84273de52a5fff8e99340cd29b9f0494a5f06be1192",
-        "size": 66588152,
-        "notes": "- 입면 작업판 EV (호용 '단축키로 벽 지정 입면 보여줌 거기서 캐드 드로잉 기능으로 수정가능하게' · 'ㄱ자로 꺾인 부분')\n  · EV → 평면 벽 면 클릭 → 이어진 벽을 편 입면이 도면 오른쪽 빈 곳에 진짜 선으로 (층마다 쌓기 = 스케치업 · 단면도와 같은 층 높이)\n  · ㄱ자 모서리는 따라가 한 장으로 펴고(빨간 점선 = 모서리), T자 · 갈림에서 멈춤 · 문 틈 · 칸막이 자리는 건너뜀 · O = 클릭한 면 한 줄만\n  · 보는 쪽 = 맞은편 벽선이 없는 쪽 (바깥 면을 누르면 밖에서, 안쪽 면을 누르면 방 안에서) · 왼쪽 → 오른쪽이 보는 사람 기준\n  · 개구부 네모(레이어 YGN-입면)를 STRETCH · MOVE 로 고친 뒤 EV 다시 = 평면 구멍을 다시 자르고(HYOPN 과 같은 길) · 창대 · 높이 반영, 판은 지움 — U 한 번에 되돌림\n  · EVX = 반영하지 않고 판만 지움 · 벽 외곽 · 층 선 · 글은 잠긴 레이어 YGN-입면-틀 (출력 안 함)\n  · 판을 연 사이 평면에서 벽을 옮겼으면 그 벽 위에서 판에서 바꾼 만큼만 · 모서리를 넘긴 것 · 판에서 지운 것은 알림만\n  · 아직 안 되는 것 (다음 판): 새로 그린 닫힌 선 → 사다리꼴 · 원 개구부, 벽 윗선 경사, 끝 단면 띠(기울기), 곡선 벽 펼친 입면, 패널 입면 보기",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.154.0.exe",
+        "sha256": "8e559485790ada47cce0fdf8b6e191ae09ae44c9405d3635d8ec6ef8568128cd",
+        "size": 66601364,
+        "notes": "- 입면 작업판 EV 2단계 — 새 창 · 사다리꼴 · 원 개구부 (호용 '사다리꼴이나 원 개구부부터 · REC 로 창문 자유롭게 그릴 수 있게')\n  · 판 위에 REC(사각형) · 원 · 닫힌 폴리선을 그리고 EV = 그 벽에 새 창 — 아무 레이어로 그려도 됨, 자리 · 폭 = 가로 범위, 창대 · 높이 = 세로 범위, 층 = 놓인 층 띠\n  · 네모가 아니면 모양 창: 원(타원) · 사다리꼴 · 삼각 · 다각형 · 아치(호가 든 폴리선) — 평면은 가장 넓은 폭으로 벽을 자르고, 기호는 창틀 안에 작은 입면 모양(유리선 대신)이라 네모 창과 다름\n  · 있는 창 네모를 사다리꼴 · 원 …으로 고치면(꼭짓점 끌기 · 새로 그려 바꾸기 아님) 그 창이 모양 창으로, 모양 창을 다시 네모로 고치면 네모 창으로 (일람표 이름 원형 · 사다리꼴 … ↔ n칸)\n  · 모양은 창 상자 비율로 적어서 폭 · 높이를 다른 길로 바꿔도 따라감 (XDATA HY_OPENING_SHAPE)\n  · 모서리를 넘은 것 · 층 띠 밖 · 벽 위로 넘은 것 · 너무 작은 것은 안 넣고 알림 · 문은 네모만\n  · 스케치업 내보내기: 모양 창에 'shape' 칸 {\"k\":\"c\"} | {\"k\":\"p\",\"pts\":[[u,v],…]} (u = 창 방향 0 → 1, v = 창대 0 → 위 1) — 스케치업 쪽이 그 모양 구멍을 만드는 것은 hy CADPaste · 면 치유에서\n  · 아직: 벽 윗선 · 끝 단면(기울기) · 곡선 벽 펼친 입면 · 패널 입면 보기",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.153.0.exe.part1",
-            "sha256": "e53e196df90c2c23ef6ef85d235ec1914b337a43dd2b8a0626cc5991b9104213",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.154.0.exe.part1",
+            "sha256": "0ee47b1a65974427f02e6583ba33b562d5cbc603a11e32c2491155e158ad2d6f",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.153.0.exe.part2",
-            "sha256": "0b1156c522fadc894ce02f739af656bb1b359401d3e33830a3e12c421835236a",
-            "size": 19402232
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.154.0.exe.part2",
+            "sha256": "4768912520b427ba49490d80856c4fbe736fc536d8c10de7feaa69809efe20ed",
+            "size": 19415444
           }
         ],
         "min_hub": "0.11.0"
