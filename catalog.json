@@ -3188,22 +3188,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.156.0",
+        "version": "1.157.0",
         "date": "2026-12-07",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.156.0.exe",
-        "sha256": "f14a3bba1cae286b8410fcfe89c74fb36ebec23e26852dc27c7f826489bf8ca3",
-        "size": 66605100,
-        "notes": "- 지붕층 도곽의 아래층 실루엣은 외곽만 (호용 '지붕층을 그리고 싶을 때 도곽에서 지붕층을 선택하면 그 밑에층의 외곽선만 따와야 해')\n  · 도곽의 층이 옥탑 · 지붕층(층 칸 '옥탑 · 지붕층' 또는 도면명 '지붕층 · 옥상 · 옥탑')이면 '평면 선'으로 정해 두었어도 아래층 바닥 외곽만 깜\n  · 외곽 = 아래층에 [층 바닥]으로 정한 둘레, 없으면 아래층 벽 · 창 · 문 역할 선을 닫은 외곽 (지붕 자동 HYROOFA 와 같은 셈) — 보통 층의 '바닥 외곽'도 [층 바닥]이 없으면 벽으로 닫은 외곽을 씀\n  · 이미 깔아 둔 지붕층 실루엣은 다음 따라가기 · [다시 그리기] 때 외곽으로 바뀜 · [선으로 풀기]도 외곽을 면적 외곽선 레이어로\n  · 층 · 면적 탭 [층] 실루엣 칸: 지붕층이면 꼴 고르기 없이 [아래층 외곽 깔기] · 줄 글 '지붕층 — 바닥 외곽 / 벽으로 닫은 외곽'\n  · 층 고르기 목록의 옥탑 줄 이름이 '옥탑 · 지붕층'",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.157.0.exe",
+        "sha256": "21d30c00aa0cc61644ac7dd7d0d1980229f9a02356407a4d8e5dee9d94c59980",
+        "size": 66623563,
+        "notes": "- 스케치업 보내기에서 벽 미세 오차를 맞춤 (호용 '벽두께 200.01 이런 비슷한 숫자 나와서 푸쉬풀 제대로 안될 때가 있는데 … 미세오차같은거 보정')\n  · 마주 보는 벽 면 두 줄의 두께가 정수 mm 에서 0.5 mm 안이면 한쪽 줄(짧은 쪽)을 옮겨 딱 그 두께로 — 200.01 → 200, 199.996 → 200 (기운 벽도)\n  · 0.5 mm 안으로 벌어진 끝점 · 꼭짓점은 한 점으로 · 0.05° 안으로 틀어진 벽 · 창 · 문 선은 곧게 (축이나 긴 선 방향으로)\n  · 벽 면을 옮기면 그 면에 닿은 창 · 문 선 끝도 같이 감 · 방 폭처럼 벽이 아닌 사이는 안 건드림\n  · 캐드 도면은 안 고침 — 스케치업으로 보내는 그림만 (보내기 · 실시간 · 3D 미리보기 모두). 맞출 것이 없는 도면은 보내는 글이 예전과 같음\n  · 내보내기 창 스케치업 칸 '벽 미세 오차 맞추기' 스위치 (처음 켬) · 맞춘 것은 기록(logs\\cad_palette.log)에 한 줄\n  · 이미 보낸 도곽은 다음 실시간 · 보내기 때 한 번 다시 만들어짐 (그림이 바뀜)",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.156.0.exe.part1",
-            "sha256": "a1be1a69fee8e8943b4a23e93f7ddd5a33ad89e368fd6ce8c6d417db26dedf38",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.157.0.exe.part1",
+            "sha256": "ade9965e2ad0fd700fc4a77303f4fded3f31252d9814955e27640e1a076750af",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.156.0.exe.part2",
-            "sha256": "f89f9802fc9d26026ec17ebba7c26d412c1d9176384cf70da4c6cbc986cb4649",
-            "size": 19419180
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.157.0.exe.part2",
+            "sha256": "5fbeded066938bd768ddbedf340216e951db0b28a458a621ae5d652df9b3c890",
+            "size": 19437643
           }
         ],
         "min_hub": "0.11.0"
