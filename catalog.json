@@ -853,6 +853,34 @@
       "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-face-split/icon.png"
     },
     {
+      "id": "hy-faceview",
+      "stable": null,
+      "test": {
+        "version": "0.1.0",
+        "date": "2026-12-06",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-faceview/hy-faceview-0.1.0.rbz",
+        "sha256": "df05410322131a6ed07531f4400b3620c90ec13c1b4c322603ad5fe8e0ab820d",
+        "size": 11930,
+        "notes": "- 첫 등록\n- 면 정면 보기 — 면에 마우스를 대면 주황으로 하이라이트, 클릭하면 그 면을 정면으로 하는 평행투영 (입면 벽에 선 긋기용)\n- 보던 쪽이 정면 (뒷면을 보고 있었으면 뒤집어서), 벽 · 경사면은 위 = Z (입면처럼 바로 섬), 바닥 · 천장은 위 = Y (평면도처럼)\n- 면에 맞춰 확대 · 그 면이 든 그룹 안으로 들어감 (거기서 그어야 선이 면을 가름) · 그리기 축을 면에 맞춤 (면 = 바닥 → 허공을 찍어도 면 평면에 떨어짐, 원점 = 면 왼쪽 아래)\n- 끝나면 선 도구로. 도구에서 빈 곳 클릭 · FVB · 우클릭 '이전 보기로' = 처음 보기 · 축 · 편집 위치로 (여러 면을 연달아 봐도 처음 상태로)\n- 도구 우클릭 옵션: 그룹 안으로 · 축 맞추기 · 면에 맞춰 확대 · 선 도구로 (스케치업 기본값에 기억)\n- 툴바 한 칸 · 메뉴 확장 › hy FaceView · 면을 하나 고르고 우클릭 'hy 면 정면 보기' · hy CMD FV · FVB · MOSAIC hy.faceview\n- 진단 HY::FaceView.selfcheck — 돌린 그룹 안 벽을 실제로 정면으로 봐 보고 되돌림 (카메라 방향 · 위 · 축)\n- 아직 실제 스케치업에서 확인 전: 그룹 편집 중 Axes#set 이 월드/로컬 어느 좌표를 받는지 (넣고 읽어 보고 틀리면 로컬로 다시 넣음 — 상태줄 '축 실패'면 알려 주세요) · 하이라이트 자리(편집 중 그룹 안)"
+      },
+      "history": [],
+      "name": "hy FaceView",
+      "type": "ruby",
+      "host": {
+        "app": "SketchUp",
+        "versions": "2022+"
+      },
+      "summary": "면 정면 보기 — 면에 마우스를 대고 클릭하면 그 면을 정면으로 평행투영, 선 긋기 쉽게",
+      "description": "입면 벽에 선을 그으려면 3D 공간이라 스냅이 잘 안 잡히고 허공에 선이 그려진다. hy FaceView 는 면에 마우스를 대면(주황 하이라이트) 클릭 한 번에 그 면을 정면으로 하는 평행투영으로 바꾼다 — 보던 쪽이 정면, 벽 · 경사면은 위 = Z(입면처럼), 바닥 · 천장은 위 = Y(평면도처럼), 면에 맞춰 확대. 그 면이 든 그룹 안으로 들어가고(거기서 그어야 선이 면을 가름), 그리기 축을 면에 맞춰(원점 = 면 왼쪽 아래) 허공을 찍어도 면 평면에 떨어지게 한 뒤 선 도구로 넘긴다. 도구에서 빈 곳 클릭 · FVB · 우클릭 '이전 보기로' = 처음 보기 · 축 · 편집 위치로(여러 면을 연달아 봐도 처음 상태로). 도구 우클릭 옵션: 그룹 안으로 · 축 맞추기 · 면에 맞춰 확대 · 선 도구로. 툴바 'hy FaceView' 한 칸, 메뉴 확장 › hy FaceView, 면 하나를 고르고 우클릭 'hy 면 정면 보기', hy CMD 별칭 FV · FVB, MOSAIC 등록(hy.faceview). 진단 HY::FaceView.selfcheck.",
+      "category": "draw",
+      "install": {
+        "loader": "hy_faceview.rb"
+      },
+      "user_data": [],
+      "requires": [],
+      "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-faceview/icon.png"
+    },
+    {
       "id": "hy-fade",
       "stable": {
         "version": "0.1.1",
