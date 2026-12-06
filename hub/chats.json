@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "tools": {
     "hy-autoselect": [
       {
@@ -1970,6 +1970,18 @@
         "vers": [
           "0.8.0",
           "0.9.0"
+        ]
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe8tvL2y2MdhG9hcEh6",
+        "kind": "code",
+        "by": "git",
+        "title": "처음 등록 · 껐다 켜도 설정 기억 — 설정 파일에 바로 저장",
+        "first": "2026-12-07",
+        "last": "2026-12-07",
+        "n": 1,
+        "vers": [
+          "0.9.1"
         ]
       }
     ],
