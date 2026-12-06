@@ -3188,22 +3188,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.154.1",
-        "date": "2026-12-06",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.154.1.exe",
-        "sha256": "e2667d9a2aa5d926903a8dc99acbd129a3a875a5ddfe32216282e93f8052449c",
-        "size": 66601095,
-        "notes": "- 벽 옮기기(HYWM · [벽] 카드 끌기) 끄는 중에 거리를 치면 정확히 그 거리만큼 옮김 (호용 '치수를 입력하면 그 치수만큼만 벽이 끌어지도록 — 지금은 그게 안 돼')\n  · 지그에 기준점이 없어서 캐드가 친 숫자를 마지막 점(LASTPOINT)에서 잰 점으로 받았음 → 엉뚱한 거리로 옮겨지거나, 커서가 벽에 비스듬하면 수직 성분만큼만 옮겨졌음\n  · 이제 기준점 = 클릭한 벽면 (고무줄 선) — 직접 거리 · 동적 입력으로 친 거리를 커서 쪽(벽 수직 방향 부호)으로 그대로 씀, 직교 · 극좌표 추적이 켜져 있어도\n  · 거리 대신 점을 쳐서 넣으면(좌표) 예전처럼 벽에 수직으로 잰 거리",
+        "version": "1.155.0",
+        "date": "2026-12-07",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.155.0.exe",
+        "sha256": "d7d3ec17f7746af9fc3809eb85b054f2aa0d82f0fb0e1e6bbfc4067a2b3cb7f2",
+        "size": 66601799,
+        "notes": "- 층 잇기(HYWLINK · [윗층 벽에 잇기])가 윗층 선 하나도 목표로 받음 (호용 '벽과 벽을 잇는다기 보다는 벽 끝선이 두께를 유지하면서 어디까지 기우냐')\n  · 윗층에서 벽이 아닌 선(지붕 끝 단선 · 다른 레이어 · 맞은편 벽선이 없는 선)을 고르면 그 선이 목표 — 그 선 쪽 벽면이 윗층 높이에서 선에 닿고, 다른 면은 두께 그대로(선에 곧게 잰 두께) 따라 기욺\n  · 폴리선은 고른 곳의 곧은 마디 (호 마디는 안 됨) · 비스듬한 선이면 벽이 비틀려 올라감 · 사선 시작 높이 · 옆 벽 줄 따라가기는 벽을 이을 때와 같음\n  · 목표선을 고른 때는 윗층 지붕 아래 벽이어도 막지 않음 (그 선까지 기울이는 것), 아래층 벽 · 목표선을 옮기면 따라가기도 같이 (기록 lks)\n- 고침: 윗층에서 벽이 아닌 선을 고르면 도곽 안인데도 '윗층 벽선이 도곽 밖이에요'라고 나왔던 것 — 찾지 못한 벽의 자리(0,0)로 도곽을 찾았음",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.154.1.exe.part1",
-            "sha256": "19c13f2b9149869bef7757c8741c9935b5ce1db3e07262b354e81d949791f9af",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.155.0.exe.part1",
+            "sha256": "90b1f35c53135d4e28664bcc6c598a887d7a4770579245b7dcde3a83df28f27b",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.154.1.exe.part2",
-            "sha256": "c7f34bac29c81ce2ab02227e56c237a050c94194d1c6bb1105494e16a88c45ae",
-            "size": 19415175
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.155.0.exe.part2",
+            "sha256": "d7bcdc6a14c9553daea544e57d99d97125e57237a563b7449534aa092cd5d38d",
+            "size": 19415879
           }
         ],
         "min_hub": "0.11.0"
