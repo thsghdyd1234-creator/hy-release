@@ -2358,12 +2358,12 @@
       "id": "hy-settings",
       "stable": null,
       "test": {
-        "version": "0.3.0",
-        "date": "2026-12-01",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-settings/hy-settings-0.3.0.rbz",
-        "sha256": "4714ab2a892f8ee4fbf4f4ee35164fc90772da82696b8bcb7288f187738dce72",
-        "size": 37040,
-        "notes": "- 첫 등록\n- 단축키 탭: SharedPreferences.json 단축키 목록(기본 도구 · 기타 기본 · 메뉴/확장 구분) · 'hy 기본으로 고르기'(기본 도구만 남기고 나머지 기본 단축키 빼기) · 줄마다 빼기 · 단축키 넣기\n- 단축키는 예약 → 스케치업 창을 모두 닫으면 도우미(wscript, 창 없음)가 그 칸만 고침 · 고치기 전 파일 백업 · 고친 파일 JSON 검사 · 결과는 다음에 켤 때 상태줄과 탭에\n- 조합키 자리는 파일과 지금 단축키를 맞대어 알아낸 것만 씀 (모르는 조합키는 넣지 않음)\n- 단위 프로필 자동 적용 · 툴바 켜기/끄기 기억 · 확장 설치/끄기/제거 · MOSAIC · hy CMD 설정창 열기 · 종료 진단 (0.1 ~ 0.2, 등록 전 판)\n- 아직: 실제 스케치업에서 단축키 적용 확인 전 (조합키 자리 · 도우미가 끝까지 기다리는지 · 기본 단축키를 빼도 다시 안 생기는지)"
+        "version": "0.4.0",
+        "date": "2026-12-06",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-settings/hy-settings-0.4.0.rbz",
+        "sha256": "be455398a1a8ebad480b2e8648373530345304e20a9fd9932816d75955f0b593",
+        "size": 43456,
+        "notes": "- 툴바 빠른 창: 스케치업 '보기 › 도구 모음'처럼 루비 툴바를 바로 켜고 끄는 작은 창 (hy CMD TB · TBS, MOSAIC '툴바 켜기/끄기')\n  - 툴바마다 스위치 + 그 툴바의 아이콘 줄, 이름 찾기, 루비 / 기본 툴바 탭\n  - 모두 켜기 · 모두 끄기 (루비 툴바만), '다음에 켤 때도 이대로' 체크 (설정 탭의 시작할 때 복원과 같음)\n  - 툴바의 × 로 닫거나 다른 곳에서 바꾼 것도 창이 따라감\n- 메뉴 확장 › hy Settings 가 하위 메뉴로: 설정 열기 · 툴바 켜기/끄기 · 루비 툴바(툴바마다 체크 항목 — 누르면 켜고 끔)\n- 켜고 끈 상태는 설정 탭 툴바 기록과 같은 곳에 남음"
       },
       "history": [],
       "name": "hy Settings",
@@ -2372,8 +2372,8 @@
         "app": "SketchUp",
         "versions": "2022+"
       },
-      "summary": "스케치업 설정 패널 — 단위 고정 · 툴바 켜기/끄기 기억 · 확장 설치/끄기/제거 · 단축키 정리 · MOSAIC · hy CMD 설정창",
-      "description": "껐다 켜면 단위 · 툴바가 풀리는 문제를 잡는 설정 패널. 단위: 지금 모델 단위를 프로필로 떠 두고 새 모델 · 연 파일에 자동 적용. 툴바: 기본 · 루비 툴바를 체크로 켜고 끄며 그 상태를 기억해 다음에 켤 때 되살림(위치는 루비로 못 정해 켜기/끄기만). 확장: 목록 · 끄기/켜기 · RBZ/RB 설치 · 제거(지우지 않고 Plugins\\_hy_removed 로 옮김). 단축키: SharedPreferences.json 의 단축키를 보여 주고 'hy 기본'(기본 도구만 남기고 사진 맞추기 I · 뒷선 K · 검색 같은 기타 기본 단축키 빼기, 메뉴 경로로 된 직접 만든 것 · 확장 단축키는 남김)을 고르거나 줄마다 빼기 · 넣기 — 스케치업은 끌 때 단축키 파일을 다시 쓰므로 '예약'만 하고, 스케치업 창을 모두 닫으면 창 없는 도우미(wscript)가 고침(백업 남김), 다음에 켤 때부터 적용. 조합키(Shift · Ctrl · Alt) 자리는 파일과 지금 단축키를 맞대어 알아낸 것만 씀. 연동: MOSAIC 설정 · hy CMD 별칭 패널 열기, 다른 루비는 HY::SETTINGS_PANELS 로 붙임. 진단: 지난 종료가 정상이었는지 · 환경설정 파일 쓰기 가능/시각. 툴바 'hy Settings' 한 칸, 메뉴 확장 › hy Settings, hy CMD 별칭 SET · HSET, MOSAIC 등록(hy.settings).",
+      "summary": "스케치업 설정 패널 — 단위 고정 · 툴바 기억 · 루비 툴바 빠른 창 · 확장 관리 · 단축키 정리 · MOSAIC · hy CMD 설정창",
+      "description": "껐다 켜면 단위 · 툴바가 풀리는 문제를 잡는 설정 패널. 단위: 지금 모델 단위를 프로필로 떠 두고 새 모델 · 연 파일에 자동 적용. 툴바: 기본 · 루비 툴바를 체크로 켜고 끄며 그 상태를 기억해 다음에 켤 때 되살림(위치는 루비로 못 정해 켜기/끄기만). 확장: 목록 · 끄기/켜기 · RBZ/RB 설치 · 제거(지우지 않고 Plugins\\_hy_removed 로 옮김). 단축키: SharedPreferences.json 의 단축키를 보여 주고 'hy 기본'(기본 도구만 남기고 사진 맞추기 I · 뒷선 K · 검색 같은 기타 기본 단축키 빼기, 메뉴 경로로 된 직접 만든 것 · 확장 단축키는 남김)을 고르거나 줄마다 빼기 · 넣기 — 스케치업은 끌 때 단축키 파일을 다시 쓰므로 '예약'만 하고, 스케치업 창을 모두 닫으면 창 없는 도우미(wscript)가 고침(백업 남김), 다음에 켤 때부터 적용. 조합키(Shift · Ctrl · Alt) 자리는 파일과 지금 단축키를 맞대어 알아낸 것만 씀. 연동: MOSAIC 설정 · hy CMD 별칭 패널 열기, 다른 루비는 HY::SETTINGS_PANELS 로 붙임. 진단: 지난 종료가 정상이었는지 · 환경설정 파일 쓰기 가능/시각. 툴바 빠른 창(0.4~): '보기 › 도구 모음'처럼 루비 툴바를 바로 켜고 끄는 작은 창 — 툴바마다 스위치 + 아이콘 줄 · 이름 찾기 · 모두 켜기/끄기 · 다음에 켤 때도 이대로, 메뉴 확장 › hy Settings › 루비 툴바(체크 항목) · hy CMD TB · TBS · MOSAIC(hy.settings.toolbars). 툴바 'hy Settings' 한 칸, 메뉴 확장 › hy Settings › 설정 열기, hy CMD 별칭 SET · HSET, MOSAIC 등록(hy.settings).",
       "category": "manage",
       "install": {
         "loader": "hy_settings.rb"
