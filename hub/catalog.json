@@ -884,12 +884,12 @@
       "id": "hy-faceview",
       "stable": null,
       "test": {
-        "version": "0.2.0",
-        "date": "2026-12-06",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-faceview/hy-faceview-0.2.0.rbz",
-        "sha256": "3eedef45f39112a14543deba8b03ad08dc988e665166c0d27e43c2331b9f1440",
-        "size": 15202,
-        "notes": "- 앞 가림 모드 — 정면으로 본 면 앞(카메라 쪽)에 있는 것을 치움: 끔 · 단면 · 숨기기\n  - 단면: 면 바로 앞(10 mm)에 단면 평면 'hy FaceView' 를 켜서 앞쪽을 잘라 냄 (켜 있던 단면은 되돌릴 때 다시 켬)\n  - 숨기기: 면 앞에 통째로 있고 정면에서 면과 겹치는 그룹 · 선 · 면을 잠깐 숨김 (모델 맨 위부터 면이 든 그룹까지 단계마다 · 면을 뚫고 지나는 것 · 옆으로 벗어난 것 · 뒤의 것은 그대로)\n  - 되돌리기(FVB · 빈 곳 클릭)·다른 면을 고를 때 우리가 만든 단면 · 숨긴 것만 걷어 냄 (원래 숨겨 둔 것은 그대로) — 작업 하나라 Ctrl+Z 한 번\n- 바꾸기 쉽게: 도구에서 Tab (끔 → 단면 → 숨기기) · 우클릭 '앞 가림' · hy CMD FVM · 메뉴 '앞 가림 바꾸기' — 정면 보기 중이면 그 자리에서 바로 바뀜, 고른 모드는 기억\n- 실제 스케치업에서 아직 확인 못 한 것: 단면 평면 방향(법선 = 남길 쪽) · 그룹 편집 중에도 최상위 단면이 자르는지 · 컴포넌트 정의 안 숨김(같은 정의의 다른 사본도 숨음)"
+        "version": "0.2.1",
+        "date": "2026-12-07",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-faceview/hy-faceview-0.2.1.rbz",
+        "sha256": "38199ad6b1ba399e1dd041f4305f72ab7e68aea3aa9f041256a5fb49649e9c49",
+        "size": 15843,
+        "notes": "- 정면으로 볼 때 화면이 멀리 날아가던 것 고침: 눈을 모델 대각선 2배 거리에 두던 것을 보이는 높이에 맞는 거리로 (스케치업이 평행투영 높이를 눈 거리로 다시 셈해도 같은 크기). 넣은 뒤 높이가 다르면 다시 넣음.\n- '면에 맞춰 확대'를 끈 때도 지금 그 면이 보이던 크기 그대로 — 원근 카메라의 target 거리 대신 눈에서 면까지 거리로 셈.\n- 보이는 높이 한도 300 mm ~ 2 km."
       },
       "history": [],
       "name": "hy FaceView",
