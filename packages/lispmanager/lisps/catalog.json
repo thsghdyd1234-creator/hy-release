@@ -209,12 +209,12 @@
       "warning": "선(LINE)만 — 폴리선은 분해(X) 후. 벽 = 같은 레이어의 나란한 두 선 (최대 두께, 처음 300mm — 첫 질문에서 Enter 로 바꿈). 고른 것에 벽 레이어(WALL · 벽 · _CON · 칸막이 …)가 있으면 그 레이어만 다룸. WE 는 캐드 단축키 WE(쐐기)보다 먼저 불림.",
       "stable": null,
       "test": {
-        "version": "1.3.0",
+        "version": "1.3.1",
         "date": "2026-12-08",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/wj/wj-1.3.0.zip",
-        "sha256": "796982006c676a9294028c12128508503a5deb842af0bf8f47bcf6d77cb28e20",
-        "size": 28168,
-        "notes": "폴리선 벽 (호용 2026-12-08 '원이나 스플라인 지원' → 곡선 전에 PJ 로 묶은 폴리선 벽부터)\n- 폴리선(LWPOLYLINE)의 곧은 마디를 선처럼 읽고 고칩니다 — 걸치기 · 두 벽 클릭 · WQ · WE · WX 모두. 선과 폴리선이 섞여도 됨.\n- 고친 폴리선은 이어진 조각마다 폴리선으로 남습니다 (가운데가 뚫리면 둘로, 닫힌 폴리선이 뚫리면 열린 폴리선 하나). 레이어 · 색 · 선종류 그대로, 호 마디는 그대로.\n- 호 마디 · 호 · 원 · 스플라인 벽은 아직 — 다음 판 (곡선 모서리는 캐드 FILLET 으로).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/wj/wj-1.3.1.zip",
+        "sha256": "4241fa712736c1bb8cde73cc2772284e061f8b0d3b377c21f2b3e07662ca8637",
+        "size": 29338,
+        "notes": "(호용 2026-12-08 '길이가 모자란 부분은 필렛을 하던지 트림을' · '실행이 되게 버벅거려')\n- WQ · WE · WX 걸치기: 두 벽이 멀리 떨어져 있어도(두께의 3배 넘게) 두 벽 끝이 선택 창 안이면 늘여서 잇습니다. 한 벽 끝이라도 창 밖이면 예전처럼 안 이음. WJ(알아서)는 예전대로 두께의 3배까지만.\n- 빠르게: 벽 끝이 무엇에 닿았는지 볼 때 선택 창 둘레와 고른 선 끝 둘레만 봅니다 — 도면 전체 폴리선 · 원 · 블록의 크기를 묻던 것(느린 COM 호출)을 없앰.",
         "file": "벽 잇기 WJ.lsp",
         "image": "",
         "extra_files": []
