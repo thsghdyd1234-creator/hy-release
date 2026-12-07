@@ -333,6 +333,34 @@
       "category": "select-edit"
     },
     {
+      "id": "hy-axisfit",
+      "stable": null,
+      "test": {
+        "version": "0.1.0",
+        "date": "2026-12-07",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-axisfit/hy-axisfit-0.1.0.rbz",
+        "sha256": "53717c6d766537cc4d6664f030ca2d2a42f23cb409cac295a5fc3000b02993f5",
+        "size": 12745,
+        "notes": "- 첫 등록\n- 축 맞추기 — 벽 선에 마우스를 대고 단축키 · MOSAIC · hy CMD AF(AXF) 한 번 → 빨강 · 초록 그리기 축이 그 선 방향으로 (쓰던 도구는 그대로)\n- 파랑(위) 그대로 · 원점 = 커서에 가까운 선 끝, 높이는 바닥 그대로 · 빨강은 원래 빨강에서 ±45° 안으로 돌림\n- 면 위면 커서에 가까운 변(80픽셀 안 — 멀면 그대로) · 안내선도 · 세운 선은 안 맞춤\n- 빈 곳에서 부르면 원래 축 (맨 위 = 월드 축 · 그룹 편집 중 = 그 그룹 축) · hy CMD AFR · 메뉴 '원래 축으로'\n- 툴바 · 메뉴로 열면 클릭 도구 (선 강조 + 새 축 미리보기) · 선 하나 고르고 우클릭 'hy 축 맞추기 (이 선)'\n- 스케치업 단축키는 메뉴 확장 › hy AxisFit › 축 맞추기 에 걸어 씀\n- MOSAIC 0.10.0~ 이면 원을 띄운 자리의 선 (그 전 판이면 클릭 도구)\n- 실제 스케치업에서 아직 확인 전: 단축키 · hy CMD 로 부를 때 커서 → 뷰 자리(Win32 — 진단 cursor 줄) · 그룹 편집 중 Axes#set 좌표(넣고 읽어 보고 틀리면 로컬로 다시 — 상태줄에 '축(로컬)')"
+      },
+      "history": [],
+      "name": "hy AxisFit",
+      "type": "ruby",
+      "host": {
+        "app": "SketchUp",
+        "versions": "2022+"
+      },
+      "summary": "축 맞추기 — 벽 선에 마우스를 대고 단축키 · MOSAIC 한 번이면 빨강 · 초록 축이 그 선 방향으로",
+      "description": "평면을 고칠 때 벽이 기울어 있으면 사각형 · 이동이 빨강 · 초록 축에 붙어 꼬인다. hy AxisFit 은 벽 선에 마우스를 대고 단축키(메뉴 확장 › hy AxisFit › 축 맞추기에 스케치업 단축키를 걸어 씀) · MOSAIC 칸 · hy CMD AF 를 한 번 부르면 그리기 축의 빨강 · 초록을 그 선 방향으로 돌린다 — 쓰던 도구(사각형 · 이동 …)는 그대로. 파랑(위)은 그대로이고 원점은 커서에 가까운 선 끝(높이는 바닥 그대로 — 벽 윗선을 짚어도 그리는 면이 뜨지 않음), 빨강은 선 방향 · 직각 · 반대 가운데 원래 빨강에 가장 가까운 쪽(돌림 ±45° 안). 면 위면 커서에 가까운 변, 안내선도 됨. 빈 곳에서 부르면 원래 축(맨 위 = 월드 축, 그룹 편집 중 = 그 그룹 축), hy CMD AFR · 메뉴 '원래 축으로'도. 툴바 · 메뉴로 열면(커서가 화면 밖) 클릭 도구 — 선에 대면 강조 + 새 빨강 · 초록 미리보기, 클릭 = 맞춤, 빈 곳 클릭 = 원래 축. 선 하나를 고르고 우클릭 'hy 축 맞추기 (이 선)'. MOSAIC 0.10.0~ 은 원을 띄운 자리의 선을 씀(그 전 판이면 클릭 도구). 진단 HY::AxisFit.selfcheck.",
+      "category": "draw",
+      "install": {
+        "loader": "hy_axisfit.rb"
+      },
+      "user_data": [],
+      "requires": [],
+      "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-axisfit/icon.png"
+    },
+    {
       "id": "hy-bender",
       "stable": {
         "version": "0.4.0",
