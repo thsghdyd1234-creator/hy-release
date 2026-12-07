@@ -614,6 +614,10 @@ button.kw-main{cursor:pointer}
 @media (max-width:560px){.ws.dn{font-size:13px}.ws.dn th,.ws.dn td{padding:4px 6px}.ws.dn td{min-width:34px}.ws.dn thead th,.ws.dn tbody th{min-width:24px;font-size:12px}.ws.dn td.fx{font-size:12px}}
 .net,.beam{display:block;height:auto;border:1px solid var(--line);border-radius:calc(10px*var(--rk));background:var(--paper)}
 .beam{width:100%}
+.dw-l{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}.dw-l.b{stroke-width:2.6}.dw-l.d{stroke-dasharray:5 4}.dw-l.t{stroke-width:.8}.dw-l.c{stroke-width:.8;stroke-dasharray:12 3 2 3}
+.dw-s{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}.dw-s.b{stroke-width:2.4}.dw-s.d{stroke-dasharray:5 4}.dw-s.t{stroke-width:.8}.dw-s.fg{fill:var(--line)}.dw-s.fk{fill:var(--ink)}.dw-s.fw{fill:var(--paper)}
+.dw-t{font-size:11.5px;fill:var(--ink);font-family:inherit}.dw-t.b{font-weight:700;font-size:12.5px}.dw-t.sm{font-size:10.5px;fill:var(--ink2)}.dw-d{fill:none;stroke:var(--ink2);stroke-width:.8}.dw-k{fill:var(--ink)}.dw-pt{stroke:var(--ink2);stroke-width:.9}.dw-pd{fill:var(--ink2)}
+svg.draw{display:block;margin:0 auto}
 .nt-e{fill:none;stroke:var(--ink);stroke-width:1.4}.nt-e.cp{stroke:var(--red);stroke-width:2.6}.nt-e.dm{stroke-dasharray:5 4}
 .nt-h{fill:var(--ink)}.nt-h.cp{fill:var(--red)}.nt-n{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
 .nt-t,.nt-a{font-size:12px;font-weight:700;fill:var(--ink)}.nt-d{font-size:11.5px;fill:var(--mute)}
@@ -623,7 +627,7 @@ button.kw-main{cursor:pointer}
 .bm-k,.bm-d{stroke:var(--ink);stroke-width:1.1;fill:none}.bm-d{stroke:var(--mute)}
 .bm-a,.bm-w{stroke:var(--red);stroke-width:1.2;fill:none}.bm-a.p{stroke-width:1.8}.bm-h{fill:var(--red)}
 .bm-t,.bm-l{font-size:12px;font-weight:700;fill:var(--ink)}.bm-t.sm{font-size:11px;font-weight:400;fill:var(--mute)}
-.oa{display:grid;gap:10px;margin:14px 0 4px}
+.oa{display:grid;gap:10px;margin:14px 0 4px}.oa-nums{display:grid;gap:8px}
 .oa-tl{font-size:13.5px;font-weight:700}.oa-tl small{display:block;font-weight:400;color:var(--mute)}
 .oa-tx{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:calc(8px*var(--rk));background:var(--paper);color:var(--ink);font:inherit;font-size:16px;line-height:1.6;resize:vertical}
 .oa-tx:focus,.oa-i:focus{outline:2px solid var(--red);outline-offset:1px}
@@ -1562,6 +1566,20 @@ function normFig(f){ // 문제에 붙는 그림: 워크시트·표·코드 (글�
   const o={t:'beam',title,L,sup:arr(f.sup).slice(0,4).filter(x=>Array.isArray(x)&&/^(pin|roller|fixed)$/.test(x[0])&&inL(x[1])).map(x=>[x[0],+x[1],str(x[2]).slice(0,3)]),P:arr(f.P).slice(0,5).filter(x=>Array.isArray(x)&&inL(x[0])).map(x=>[+x[0],str(x[1]).slice(0,14)]),w:arr(f.w).slice(0,3).filter(x=>Array.isArray(x)&&inL(x[0])&&inL(x[1])&&+x[1]>+x[0]).map(x=>[+x[0],+x[1],str(x[2]).slice(0,14)]),dims:arr(f.dims).slice(0,6).map(Number).filter(x=>x>0)};
   return o.sup.length?o:null;
  }
+ if(f.t==='draw'){ // 도면·단면·상세도: 선·사각형·원·다각형·글자·치수선·지시선을 좌표로 받아 그려요
+  const W=+f.w, H=+f.h; if(!(W>=40&&W<=640&&H>=30&&H<=520)) return null;
+  const n=v=>Number.isFinite(+v)&&+v>=-40&&+v<=700, FL=/^(|h|x|g|k|s|w)$/, ST=/^(|b|d|t|c)$/;
+  const it=(Array.isArray(f.it)?f.it:[]).slice(0,160).map(a=>{if(!Array.isArray(a)) return null; const k=a[0];
+   if(k==='l') return [1,2,3,4].every(i=>n(a[i]))&&ST.test(a[5]||'')?['l',+a[1],+a[2],+a[3],+a[4],a[5]||'']:null;
+   if(k==='r') return [1,2].every(i=>n(a[i]))&&+a[3]>0&&+a[3]<=700&&+a[4]>0&&+a[4]<=700&&FL.test(a[5]||'')?['r',+a[1],+a[2],+a[3],+a[4],a[5]||'',ST.test(a[6]||'')?a[6]||'':'']:null;
+   if(k==='c') return n(a[1])&&n(a[2])&&+a[3]>0&&+a[3]<=300&&FL.test(a[4]||'')?['c',+a[1],+a[2],+a[3],a[4]||'']:null;
+   if(k==='p'){const ps=(Array.isArray(a[1])?a[1]:[]).slice(0,24).map(Number); return ps.length>=6&&ps.length%2===0&&ps.every(n)&&FL.test(a[2]||'')&&ST.test(a[3]||'')?['p',ps,a[2]||'',a[3]||'']:null}
+   if(k==='t') return n(a[1])&&n(a[2])&&typeof a[3]==='string'&&a[3]?['t',+a[1],+a[2],a[3].slice(0,40),/^(s|m|e)$/.test(a[4])?a[4]:'m',/^(|b|sm|v)$/.test(a[5]||'')?a[5]||'':'']:null;
+   if(k==='dim') return [1,2,3,4].every(i=>n(a[i]))?['dim',+a[1],+a[2],+a[3],+a[4],str(a[5]).slice(0,16)]:null;
+   if(k==='a') return [1,2,3,4].every(i=>n(a[i]))?['a',+a[1],+a[2],+a[3],+a[4]]:null;
+   return null}).filter(Boolean);
+  if(!it.length) return null; const o={t:'draw',title,w:W,h:H,it}; if(typeof f.cap==='string'&&f.cap) o.cap=f.cap.slice(0,200); if(typeof f.alt==='string'&&f.alt) o.alt=f.alt.slice(0,300); return o;
+ }
  if(f.t==='chart'){ // 막대·꺾은선 그래프(자료해석)
   const cats=Array.isArray(f.cats)?f.cats.slice(0,12).map(str):[];
   const series=(Array.isArray(f.series)?f.series:[]).slice(0,4).map(x=>({k:x&&x.k==='line'?'line':'bar',n:str(x&&x.n).slice(0,24),v:(Array.isArray(x&&x.v)?x.v:[]).map(Number)})).filter(x=>x.v.length===cats.length&&x.v.every(v=>Number.isFinite(v)&&v>=0));
@@ -1585,8 +1603,10 @@ function normQ(r,defExam,bank){
   const ck=Array.isArray(r.checks)?r.checks.filter(c=>typeof c==='string'&&c.trim()).map(c=>c.trim().slice(0,240)).slice(0,12):[];
   if(typeof r.model!=='string'||!r.model.trim()||!ck.length) return {err:'서술형(kind: self)은 model(모범 답안)과 checks(채점 항목)가 있어야 해요'};
   extra={kind,model:r.model.trim().slice(0,2400),checks:ck,need:Number.isInteger(+r.need)&&+r.need>=1&&+r.need<=ck.length?+r.need:ck.length};
+  const bl=(Array.isArray(r.blanks)?r.blanks:[]).slice(0,16).map(b=>b&&typeof b==='object'&&Number.isFinite(+b.a)?{label:String(b.label||'답').slice(0,40),unit:String(b.unit||'').slice(0,16),a:+b.a,tol:Number.isFinite(+b.tol)&&+b.tol>=0?+b.tol:Math.abs(+b.a)*0.005}:null).filter(Boolean);
+  if(bl.length) extra.blanks=bl; // 실제 시험처럼 '그리고 + 계산하고'가 한 문제에 섞인 꼴: 숫자는 자동 채점, 그림·서술은 스스로 표시
  } else if(kind==='fill'){ // 계산형: 숫자를 넣으면 허용 오차 안에서 자동 채점
-  const bl=(Array.isArray(r.blanks)?r.blanks:[]).slice(0,8).map(b=>b&&typeof b==='object'&&Number.isFinite(+b.a)?{label:String(b.label||'답').slice(0,40),unit:String(b.unit||'').slice(0,16),a:+b.a,tol:Number.isFinite(+b.tol)&&+b.tol>=0?+b.tol:Math.abs(+b.a)*0.005}:null).filter(Boolean);
+  const bl=(Array.isArray(r.blanks)?r.blanks:[]).slice(0,16).map(b=>b&&typeof b==='object'&&Number.isFinite(+b.a)?{label:String(b.label||'답').slice(0,40),unit:String(b.unit||'').slice(0,16),a:+b.a,tol:Number.isFinite(+b.tol)&&+b.tol>=0?+b.tol:Math.abs(+b.a)*0.005}:null).filter(Boolean);
   if(!bl.length) return {err:'계산형(kind: fill)은 blanks([{label, unit, a, tol}])가 있어야 해요'};
   extra={kind,blanks:bl};
  } else {
@@ -1603,7 +1623,8 @@ function normQ(r,defExam,bank){
  if(typeof r.passage==='string'&&r.passage.trim()) q.passage=r.passage.trim();
  if(typeof r.explanation==='string'&&r.explanation.trim()) q.explanation=r.explanation.trim();
  if(typeof r.image==='string'&&(/^data:image\//.test(r.image)||!/^[a-z]+:/i.test(r.image))) q.image=r.image;
- if(Array.isArray(r.fig)){const fs=r.fig.map(normFig).filter(Boolean).slice(0,4); if(fs.length) q.fig=fs}
+ if(Array.isArray(r.fig)){const fs=r.fig.map(normFig).filter(Boolean).slice(0,6); if(fs.length) q.fig=fs}
+ if(Array.isArray(r.afig)){const fs=r.afig.map(normFig).filter(Boolean).slice(0,4); if(fs.length) q.afig=fs} // 모범 답안에 붙는 그림(완성한 공정표 등)
  if(typeof r.text==='string'&&r.text.trim()) q.text=r.text.trim().slice(0,4000);
  return {q};
 }
@@ -2113,7 +2134,8 @@ function buildMock(ex=U.settings.exam){
  }
  if(tr.quota){
   const used=new Set(), out=[];
-  tr.subjects.forEach((s,i)=>pref(pool.filter(q=>subjOf(q,tr)===s)).slice(0,tr.quota[i]||0).forEach(q=>{used.add(q.id); out.push(q)}));
+  const real=q=>!!(q.tags&&q.tags.includes('실전형')); // 실제 시험 꼴(긴 자료·도면·묶음)로 만든 문제를 과목마다 60%쯤 먼저 채워요
+  tr.subjects.forEach((s,i)=>{const n=tr.quota[i]||0, a=pref(pool.filter(q=>subjOf(q,tr)===s)), r=a.filter(real).slice(0,Math.ceil(n*.6)), rs=new Set(r); r.concat(a.filter(q=>!rs.has(q)).slice(0,n-r.length)).forEach(q=>{used.add(q.id); out.push(q)})});
   pref(pool.filter(q=>!used.has(q.id))).slice(0,Math.max(0,tr.total-out.length)).forEach(q=>out.push(q));
   return out.sort((a,b)=>tr.subjects.indexOf(subjOf(a,tr))-tr.subjects.indexOf(subjOf(b,tr))).map(q=>q.id);
  }
@@ -2573,9 +2595,11 @@ function openHtml(q,a,graded){ // 필답형 답 칸: 계산형은 숫자 입력,
   return `<div class="oa" role="group" aria-label="답 입력">${q.blanks.map((b,i)=>{const v=(a.vals||[])[i]||'', ok=res&&res[i];
    return `<label class="oa-row${graded?(ok?' ok':' bad'):''}"><span class="oa-l">${esc(b.label)}</span><span class="oa-in"><input class="oa-i" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-oa="${i}" value="${esc(v)}" ${graded?'disabled':''} aria-label="${esc(b.label)}${b.unit?' ('+esc(b.unit)+')':''}"><span class="oa-u">${esc(b.unit)}</span></span>${graded?`<span class="oa-r">${ok?ico('check')+'맞았어요':ico('x')+'정답 '+fmtNum(b.a)+(b.unit?' '+esc(b.unit):'')}</span>`:''}</label>`}).join('')}</div>`;
  }
- const rv=a.rv||graded, tk=a.tk||[], part=q.need<q.checks.length;
- return `<div class="oa"><label class="oa-tl" for="oa-tx">내 답 <small>써 보면 견주기 쉬워요. 머릿속으로만 떠올려도 돼요.</small></label><textarea id="oa-tx" class="oa-tx" rows="3" data-oatx="1" ${graded?'readonly':''} placeholder="${part?q.need+'가지를 떠올려 보세요':'핵심 낱말부터 떠올려 보세요'}">${esc(a.tx||'')}</textarea>
-  ${rv?`<div class="oa-model"><h3>모범 답안</h3><p>${nl(q.model)}</p></div>
+ const rv=a.rv||graded, tk=a.tk||[], part=q.need<q.checks.length, B=q.blanks||[], res=rv&&B.length?fillCheck(q,a.vals||[]):null;
+ const nums=B.length?`<div class="oa-nums" role="group" aria-label="숫자 답"><p class="oa-ckh">숫자로 답하는 칸<small>모범 답안을 열면 바로 채점돼요</small></p>${B.map((b,i)=>{const v=(a.vals||[])[i]||'', ok=res&&res[i];
+   return `<label class="oa-row${rv?(ok?' ok':' bad'):''}"><span class="oa-l">${esc(b.label)}</span><span class="oa-in"><input class="oa-i" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-oa="${i}" value="${esc(v)}" ${rv?'disabled':''} aria-label="${esc(b.label)}${b.unit?' ('+esc(b.unit)+')':''}"><span class="oa-u">${esc(b.unit)}</span></span>${rv?`<span class="oa-r">${ok?ico('check')+'맞았어요':ico('x')+'정답 '+fmtNum(b.a)+(b.unit?' '+esc(b.unit):'')}</span>`:''}</label>`}).join('')}</div>`:'';
+ return `<div class="oa">${nums}<label class="oa-tl" for="oa-tx">내 답 <small>써 보면 견주기 쉬워요. 머릿속으로만 떠올려도 돼요.</small></label><textarea id="oa-tx" class="oa-tx" rows="3" data-oatx="1" ${graded?'readonly':''} placeholder="${part?q.need+'가지를 떠올려 보세요':'핵심 낱말부터 떠올려 보세요'}">${esc(a.tx||'')}</textarea>
+  ${rv?`<div class="oa-model"><h3>모범 답안</h3><p>${nl(q.model)}</p>${afigsHtml(q)}</div>
   <div class="oa-ck" role="group" aria-label="채점 항목"><p class="oa-ckh">${graded?'채점 항목':'내 답에 들어간 항목을 눌러 표시하세요'}<small>${part?`${q.checks.length}개 가운데 ${q.need}개를 쓰면 만점이에요`:q.need>1?`${q.need}개를 모두 써야 만점이에요`:'이 내용이 들어가야 해요'}</small></p>${q.checks.map((c,i)=>`<button class="oa-c" data-act="otick" data-i="${i}" aria-pressed="${!!tk[i]}" ${graded?'disabled':''}><span class="oa-box" aria-hidden="true">${tk[i]?ico('check'):''}</span><span>${nl(c)}</span></button>`).join('')}</div>`:''}</div>`;
 }
 function openActs(q,a){
@@ -2584,13 +2608,13 @@ function openActs(q,a){
  if(!a.rv) return `<p class="qhint">실제 시험은 손으로 쓰는 필답형이에요. 답을 떠올리거나 써 본 뒤에 모범 답안과 견줘요.</p><button class="btn" data-act="oreveal">모범 답안 보기</button>${skip}`;
  return `<p class="qhint">내 답에 들어간 항목을 표시했나요? 얼마나 확신했는지 누르면 채점돼요.</p><button class="btn" data-act="grade" data-u="0">${ico('check')}확실했어요</button><button class="btn line" data-act="grade" data-u="1">헷갈렸어요</button>`;
 }
-const openDetail=q=>q.kind==='fill'?`<ul class="oa-list">${q.blanks.map(b=>`<li><b>${esc(b.label)}</b> ${fmtNum(b.a)}${b.unit?' '+esc(b.unit):''}</li>`).join('')}</ul>`:`<div class="oa-model"><h3>모범 답안</h3><p>${nl(q.model)}</p></div><ul class="oa-list">${q.checks.map(c=>`<li>${nl(c)}</li>`).join('')}</ul><p class="small">채점 항목 ${q.checks.length}개 가운데 ${q.need}개를 쓰면 만점이에요.</p>`;
+const openDetail=q=>q.kind==='fill'?`<ul class="oa-list">${q.blanks.map(b=>`<li><b>${esc(b.label)}</b> ${fmtNum(b.a)}${b.unit?' '+esc(b.unit):''}</li>`).join('')}</ul>${afigsHtml(q)}`:`<div class="oa-model"><h3>모범 답안</h3><p>${nl(q.model)}</p>${afigsHtml(q)}</div>${q.blanks?`<ul class="oa-list">${q.blanks.map(b=>`<li><b>${esc(b.label)}</b> ${fmtNum(b.a)}${b.unit?' '+esc(b.unit):''}</li>`).join('')}</ul>`:''}<ul class="oa-list">${q.checks.map(c=>`<li>${nl(c)}</li>`).join('')}</ul><p class="small">채점 항목 ${q.checks.length}개 가운데 ${q.need}개를 쓰면 만점이에요.</p>`;
 function feedback(q,a,st){
  const ok=!!a.ok, last=lastAt(st), r=last&&!last[2]?last[5]:null;
  return `<section class="fb" aria-live="polite">
   <h2 class="fb-h ${ok?'':'bad'}" id="fbh" tabindex="-1"><span class="res">${ok?ico('check')+(q.kind?'다 맞았어요':'정답이에요'):ico('x')+(q.kind&&a.fr>0?'부분 점수예요':'오답이에요')}</span>${q.kind?`<span class="tag ${ok?'':'red'}">${ptsOf(a.fr,q.points)} / ${q.points}점</span>`:`<span class="tag ${ok?'':'red'}">정답 ${ANS(q)}</span>`}${a.un?`<span class="tag">${ok?'헷갈렸으니 오답노트에 담았어요':'헷갈림'}</span>`:ok?'':'<span class="tag">오답노트에 담았어요</span>'}</h2>
   ${ok?'':`<div class="reasons" role="group" aria-label="틀린 이유"><span class="lab">틀린 이유</span>${Object.entries(RSN(q.exam)).map(([k,l])=>`<button class="chip" data-act="reason" data-v="${k}" data-q="${esc(q.id)}" aria-pressed="${r===k}">${l}</button>`).join('')}</div>`}
-  ${q.v?`<div class="exp">${vCard(q.v,{q})}</div>`:`<div class="exp">${q.explanation?nl(q.explanation):'<span class="small">이 문제에는 해설이 없어요.</span>'}${q.rc&&q.rc.tr?`<p class="rctr"><b>해석</b>${esc(q.rc.tr)}</p>`:''}</div>`}
+  ${q.v?`<div class="exp">${vCard(q.v,{q})}</div>`:`<div class="exp">${q.kind==='fill'?afigsHtml(q):''}${q.explanation?nl(q.explanation):'<span class="small">이 문제에는 해설이 없어요.</span>'}${q.rc&&q.rc.tr?`<p class="rctr"><b>해석</b>${esc(q.rc.tr)}</p>`:''}</div>`}
   ${aiBlock(q)}
   ${memoBlock(q,st)}
  </section>`;
@@ -3026,9 +3050,25 @@ const codeHtml=x=>String(x).split('\n').map(l=>{const sp=l.match(/^[ \t]*/)[0]; 
 const figCode=b=>`<figure class="qfig">${b.title||b.lang?`<figcaption>${esc(b.title||'')}${b.lang?`<span class="tag">${esc(b.lang)}</span>`:''}</figcaption>`:''}<pre class="code" tabindex="0"><code>${codeHtml(b.x)}</code></pre></figure>`;
 const fxBreak=h=>h.replace(/,(?=[^\s&])/g,',<wbr>'); // 수식 보기는 쉼표 뒤에서 꺾이게
 const chHtml=c=>/^[={]/.test(c)?fxBreak(nl(c)):nl(c);
-const figHtml=b=>b.t==='sheet'?figSheet(b):b.t==='grid'?figGrid(b):b.t==='code'?figCode(b):b.t==='chart'?chartFig(b):b.t==='net'?netFig(b):b.t==='beam'?beamFig(b):'';
+function drawFig(b){ // 도면: 굵은 선 b · 점선 d · 가는 선 t · 중심선 c / 채움: 빗금 h · 엇빗금 x · 회색 g · 검정 k · 흙 s · 흰색 w
+ const f1=x=>+(+x).toFixed(1), FC={h:'url(#dw-h)',x:'url(#dw-x)',s:'url(#dw-s)'}, fill=k=>FC[k]?` style="fill:${FC[k]}"`:'', cl=(k,st)=>`dw-${k}${st?' '+st:''}`; let o='';
+ b.it.forEach(a=>{const k=a[0];
+  if(k==='l') o+=`<path class="${cl('l',a[5])}" d="M${f1(a[1])} ${f1(a[2])}L${f1(a[3])} ${f1(a[4])}"/>`;
+  else if(k==='r') o+=`<rect class="${cl('s',a[6])} f${a[5]}" x="${f1(a[1])}" y="${f1(a[2])}" width="${f1(a[3])}" height="${f1(a[4])}"${fill(a[5])}/>`;
+  else if(k==='c') o+=`<circle class="dw-s f${a[4]}" cx="${f1(a[1])}" cy="${f1(a[2])}" r="${f1(a[3])}"${fill(a[4])}/>`;
+  else if(k==='p') o+=`<polygon class="${cl('s',a[3])} f${a[2]}" points="${a[1].map(f1).join(' ')}"${fill(a[2])}/>`;
+  else if(k==='t') o+=a[5]==='v'?`<text class="dw-t" transform="translate(${f1(a[1])} ${f1(a[2])}) rotate(-90)" text-anchor="middle">${esc(a[3])}</text>`:`<text class="dw-t${a[5]?' '+a[5]:''}" x="${f1(a[1])}" y="${f1(a[2])}" text-anchor="${a[4]==='s'?'start':a[4]==='e'?'end':'middle'}">${esc(a[3])}</text>`;
+  else if(k==='dim'){const dx=a[3]-a[1], dy=a[4]-a[2], L=Math.hypot(dx,dy)||1, nx=-dy/L*4, ny=dx/L*4, mx=(a[1]+a[3])/2, my=(a[2]+a[4])/2, ver=Math.abs(dy)>Math.abs(dx);
+   o+=`<path class="dw-d" d="M${f1(a[1])} ${f1(a[2])}L${f1(a[3])} ${f1(a[4])}M${f1(a[1]-nx)} ${f1(a[2]-ny)}L${f1(a[1]+nx)} ${f1(a[2]+ny)}M${f1(a[3]-nx)} ${f1(a[4]-ny)}L${f1(a[3]+nx)} ${f1(a[4]+ny)}"/>`+(a[5]?(ver?`<text class="dw-t sm" transform="translate(${f1(mx-5)} ${f1(my)}) rotate(-90)" text-anchor="middle">${esc(a[5])}</text>`:`<text class="dw-t sm" x="${f1(mx)}" y="${f1(my-5)}" text-anchor="middle">${esc(a[5])}</text>`):'')}
+  else if(k==='a'){const dx=a[3]-a[1], dy=a[4]-a[2], L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, hx=a[3]-ux*7, hy=a[4]-uy*7; o+=`<path class="dw-l t" d="M${f1(a[1])} ${f1(a[2])}L${f1(hx)} ${f1(hy)}"/><path class="dw-k" d="M${f1(a[3])} ${f1(a[4])}L${f1(hx-uy*3)} ${f1(hy+ux*3)}L${f1(hx+uy*3)} ${f1(hy-ux*3)}Z"/>`}
+ });
+ const cap=b.title||'그림', defs='<defs><pattern id="dw-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="dw-pt" d="M0 0V7"/></pattern><pattern id="dw-x" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="dw-pt" d="M0 0V7M0 0H7"/></pattern><pattern id="dw-s" width="9" height="9" patternUnits="userSpaceOnUse"><circle class="dw-pd" cx="2" cy="2" r=".9"/><circle class="dw-pd" cx="6.5" cy="6" r=".9"/></pattern></defs>';
+ return `<figure class="qfig"><figcaption>${esc(cap)}</figcaption><div class="qfig-w" tabindex="0" role="group" aria-label="${esc(cap)}"><svg class="draw" viewBox="0 0 ${b.w} ${b.h}" style="width:100%;max-width:${Math.round(b.w*1.25)}px;min-width:${Math.min(b.w,280)}px" role="img" aria-label="${esc(b.alt||cap)}">${defs}${o}</svg></div>${b.cap?`<p class="rl-cap">${esc(b.cap)}</p>`:''}</figure>`;
+}
+const figHtml=b=>b.t==='sheet'?figSheet(b):b.t==='grid'?figGrid(b):b.t==='code'?figCode(b):b.t==='chart'?chartFig(b):b.t==='net'?netFig(b):b.t==='beam'?beamFig(b):b.t==='draw'?drawFig(b):''
+const afigsHtml=q=>(q.afig||[]).map(figHtml).join('');;
 const figsHtml=q=>(q.fig||[]).map(figHtml).join('');
-const figText=q=>(q.fig||[]).map(b=>b.t==='net'?`[${b.title||'공정표'}] ${netText(b)}`:b.t==='beam'?`[${b.title||'보'}] ${beamText(b)}`:b.t==='code'?`[${b.title||b.lang||'코드'}]\n${b.x}`:b.t==='sheet'?`[${b.title||'워크시트'}] (첫 줄은 ${b.r0||1}행, 첫 칸은 ${b.c0||'A'}열)\n${(b.rows||[]).map(r=>r.join('\t')).join('\n')}`:`[${b.title||'표'}]\n${(b.head?[b.head]:[]).concat(b.rows||[]).map(r=>r.join('\t')).join('\n')}`).join('\n');
+const figText=q=>(q.fig||[]).map(b=>b.t==='net'?`[${b.title||'공정표'}] ${netText(b)}`:b.t==='beam'?`[${b.title||'보'}] ${beamText(b)}`:b.t==='draw'?`[${b.title||'그림'}] ${b.alt||''}`:b.t==='code'?`[${b.title||b.lang||'코드'}]\n${b.x}`:b.t==='sheet'?`[${b.title||'워크시트'}] (첫 줄은 ${b.r0||1}행, 첫 칸은 ${b.c0||'A'}열)\n${(b.rows||[]).map(r=>r.join('\t')).join('\n')}`:`[${b.title||'표'}]\n${(b.head?[b.head]:[]).concat(b.rows||[]).map(r=>r.join('\t')).join('\n')}`).join('\n');
 const tableHtml=t=>`<figure class="st-fig"><figcaption>${esc(t.title)}</figcaption><div class="st-tw" tabindex="0" role="group" aria-label="${esc(t.title)} 표"><table class="st-t${t.head.length<2?' one':''}"><thead><tr><th></th>${t.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr><th scope="row">${rich(r[0])}</th>${r.slice(1).map((c,i)=>`<td data-h="${esc(t.head[i]||'')}"${c===''||c==='—'?' class="e"':''}>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
 /* ---------- 그림 자료: 지도 · 기간 막대 · 계보도 · 유물 그림 · 로드맵 ---------- */
 const MAPBOX={kr:[123.7,32.9,131.4,43.3],ea:[117.2,31.8,135.4,46.6],south:[125.4,33.0,130.2,38.9],north:[123.4,37.3,131.4,43.4],mid:[124.2,34.0,130.4,40.6],sw:[125.7,34.5,128.5,37.1],man:[120.5,37.0,133.6,46.6],front:[124.0,33.9,130.6,41.4]};
@@ -4787,7 +4827,7 @@ const ACT={
 function grade(un){
  const s=U.active; if(!s||s.mode!=='study') return;
  const id=s.qids[s.i], q=BANK.all.get(id), a=s.ans[id]; if(!q||!a||a.g) return;
- if(q.kind==='self'){if(!a.rv) return; a.fr=Math.min(1,(a.tk||[]).filter(Boolean).length/q.need)}
+ if(q.kind==='self'){if(!a.rv) return; const tk=Math.min(q.need,(a.tk||[]).filter(Boolean).length), nb=q.blanks?q.blanks.length:0; a.fr=nb?(tk+fillCheck(q,a.vals||[]).filter(Boolean).length)/(q.need+nb):tk/q.need} // 숫자 칸이 섞인 문제는 칸 하나와 채점 항목 하나를 같은 무게로
  else if(q.kind==='fill'){if(!fillOn(a)) return; const r=fillCheck(q,a.vals||[]); a.fr=r.filter(Boolean).length/r.length}
  else if(!a.ch) return;
  const wasDemo=isDemo(q.exam);
@@ -4867,7 +4907,7 @@ document.addEventListener('input',e=>{
  if(t.id==='xf-q'){xlFxFilter(); return}
  if(t.dataset.oa!=null||t.dataset.oatx){ // 필답형 답 칸: 다시 그리지 않고 값만 담아 둬요
   const s=U.active; if(!s) return; const id=s.qids[s.i], a=s.ans[id]||(s.ans[id]={ms:0}); if(a.g) return;
-  if(t.dataset.oatx) a.tx=t.value.slice(0,1200); else{(a.vals=a.vals||[])[+t.dataset.oa]=t.value.slice(0,24); const on=fillOn(a); document.querySelectorAll('.qact [data-act=grade]').forEach(b=>b.disabled=!on)}
+  if(t.dataset.oatx) a.tx=t.value.slice(0,1200); else{(a.vals=a.vals||[])[+t.dataset.oa]=t.value.slice(0,24); const on=fillOn(a), qq=BANK.all.get(id); if(qq&&qq.kind==='fill') document.querySelectorAll('.qact [data-act=grade]').forEach(b=>b.disabled=!on)}
   clearTimeout(MT); MT=setTimeout(()=>persist(['settings']),600); return}
  if(t.id==='n-search'){UI.notes.q=t.value; UI.notes.limit=30; clearTimeout(MT); MT=setTimeout(()=>render(true),250)}
  if(t.id==='w-search'){UI.words.q=t.value; UI.words.limit=50; clearTimeout(MT); MT=setTimeout(()=>render(true),250)}
@@ -4929,14 +4969,14 @@ async function boot(data){
  SAMPLE=typeof s==='function'?s:null; DL=d&&typeof d.save==='function'?d:null;
  if(SAMPLE||DL) render(true);
 }
-if(/[?&]debug\b/.test(location.search)) window.__hn={get STUDY(){return STUDY},XL,XS,XLAB,applyLook,LOOK,lookNow,presetNow,themeNow,COURSES,UI,studyPace,Cloud,IDB,getProf:()=>({PROF,ME,key:curKey()}),RC,rcOrder,rcWords,rcMock,rcPlan,rounds,estSec,VOC,vmat,vprep,vClash,vtypeFor,wstate,vTypeStats,getU:()=>U,setU:x=>{U=fixU(x);DEMO={}},applyNote,predict,subjStats,topicStats,buildPlan,buildMock,summarize,BANK,TR,trOf,EXAMS,confMatrix,rolling,strategy,focusSet,render};
+if(/[?&]debug\b/.test(location.search)) window.__hn={get STUDY(){return STUDY},figsHtml,afigsHtml,XL,XS,XLAB,applyLook,LOOK,lookNow,presetNow,themeNow,COURSES,UI,studyPace,Cloud,IDB,getProf:()=>({PROF,ME,key:curKey()}),RC,rcOrder,rcWords,rcMock,rcPlan,rounds,estSec,VOC,vmat,vprep,vClash,vtypeFor,wstate,vTypeStats,getU:()=>U,setU:x=>{U=fixU(x);DEMO={}},applyNote,predict,subjStats,topicStats,buildPlan,buildMock,summarize,BANK,TR,trOf,EXAMS,confMatrix,rolling,strategy,focusSet,render};
 try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot) window.claude.hot.snapshot(()=>({route:UI.route+(UI.arg?'/'+UI.arg:'')}))}catch(e){}
 if(window.claude&&window.claude.hot&&window.claude.hot.ready) window.claude.hot.ready(boot); else boot(window.claude&&window.claude.hot&&window.claude.hot.data||{});
 }
 </script>
 <script>
 (()=>{'use strict';
- const BUILD='20261124-1928';
+ const BUILD='20261207-2129';
  if(window.top!==window.self||!('serviceWorker' in navigator)) return;
  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
  let hiddenAt=0;
