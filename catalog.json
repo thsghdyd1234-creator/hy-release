@@ -3216,22 +3216,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.158.0",
+        "version": "1.159.0",
         "date": "2026-12-07",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.158.0.exe",
-        "sha256": "0f021e4d2ab89f2f4efc3efe135c86da3f2c843d610d7e460bb3f1668e519fd5",
-        "size": 66664030,
-        "notes": "- 면적표 창(HYAREAW · 층 · 면적 탭 [면적표 창]) — 실을 엑셀처럼 보고 고침 (호용 '대충 층에다가 면적 찍고 그걸 가시성 좋게 엑셀같은 창을 띄워서 세부적인 수정 · 실명도 거기서 · 면적 표는 실용도별로 그룹을 잡을 수 있게')\n  · 줄마다 층 · 실 이름(그 자리에서 고침 — Enter 면 아래 줄로) · 용도(고르기 · 직접 적기) · 면적 · 평 · 글자 보이기/끄기, 묶음 머리에 실 수 · 소계 · 비율\n  · 묶음 = 용도마다 / 층마다 · 찾기 칸 · 줄 누르기(Ctrl 더하기 · Shift 이어서 · 묶음 머리 = 묶음 모두 · 두 번 = 도면에서 보기)\n  · 오른쪽: 고른 실에 용도 칩 · 새 용도(다음에도 목록에) · [이름으로 채우기](화장실 · 욕실 → 화장실 · 계단 → 코어 · 로비 → 공용 … 빈 칸만) · 다시 재기 · 글자 보이기/끄기 · 지우기 · 용도마다 면적 막대 · 면적표 넣기 · 엑셀\n  · 고친 것은 한 번에 U 한 번 · 용도는 따로 된 기록(HY_AREA_USE)이라 옛 판이 실 글자를 고쳐도 남음\n- 실별 면적표 · 엑셀을 용도마다 묶음 — 면적표에 '용도' 칸 · 용도마다 소계, 엑셀에 '용도별' 시트(용도마다 소계 · 비율 — 엑셀 식). 용도를 정한 실이 없으면 예전처럼 층마다 · 면적 탭 [용도마다 묶기 | 층마다 묶기]\n- 실을 잴 때 가구는 빼고 둘레를 찾음 — 가구 레이어(FUR · 이름에 가구) · 가구 라이브러리 블록이 벽에 붙어 있어도 방 전체로 (면적 탭 '가구는 빼고 재기', 처음 켬)\n- 실 글자 만들기 끄기 (면적 탭 스위치 · HYAREA T) — 이름 · 면적 기록만 얼린 'YGN-면적기록' 레이어에 두고, 면적표 창에서 정리한 뒤 실마다 글자를 보이게 할 수 있음\n- 보이드(XX · [보이드]) 글자는 처음에 끔 — 점선 X 만 (지금 설정도 한 번 끔 · [층] '보이드 글자 보이기' · XX 의 L 로 다시 켬)",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.159.0.exe",
+        "sha256": "d4e86d8d0bdce4e861d7299c1e890a240a71b044b5c5f1ec721d1dc2aaa01dd9",
+        "size": 66668471,
+        "notes": "- 면적표 창을 엑셀 표처럼 (호용 '엑셀처럼 가독성 좋은 표') — 세로 · 가로 칸 줄, 머리 줄은 늘 위에 고정(세로 막대가 생겨도 칸이 맞음)\n  · 방향키 · Tab · Shift+Tab · Enter 로 실 이름 ↔ 용도 칸을 옮겨 다니며 바로 고침 (칸에 들어가면 글을 다 골라 둠 — 바로 치면 바뀜, ← → 는 글 끝에서만 칸을 옮김, 용도 목록은 Alt+↓ · F4)\n  · 머리(층 · 실 이름 · 용도 · 면적 · 평) 누르기 = 정렬 ▲, 한 번 더 = ▼, 세 번 = 처음 차례 — 묶음 안에서 정렬\n  · 묶음에 [묶지 않음] — 묶음 머리 없이 표 전체를 정렬 (면적표 · 엑셀의 묶음은 마지막에 고른 용도마다 · 층마다 그대로)",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.158.0.exe.part1",
-            "sha256": "392e71970d02463748e58915aecb28fb137678071654ff761646bb002d0a9fdf",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.159.0.exe.part1",
+            "sha256": "cd2539dbb8b70e956b9a102db8fecf79f25ccb78a82030cff7d4da7e39ea3dd6",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.158.0.exe.part2",
-            "sha256": "17429bd710f3cab20b36dc73919da22abdce882d988059dc1040b01ddfeb7806",
-            "size": 19478110
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.159.0.exe.part2",
+            "sha256": "aa9e3f71bcd30a6de769edeae326a9d43efcb1e132104ecc13238fb4bddcbe69",
+            "size": 19482551
           }
         ],
         "min_hub": "0.11.0"
