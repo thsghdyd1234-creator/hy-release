@@ -209,12 +209,12 @@
       "warning": "선(LINE)만 — 폴리선은 분해(X) 후. 벽 = 같은 레이어의 나란한 두 선 (최대 두께, 처음 300mm — 첫 질문에서 Enter 로 바꿈). 고른 것에 벽 레이어(WALL · 벽 · _CON · 칸막이 …)가 있으면 그 레이어만 다룸. WE 는 캐드 단축키 WE(쐐기)보다 먼저 불림.",
       "stable": null,
       "test": {
-        "version": "1.3.2",
+        "version": "1.3.3",
         "date": "2026-12-08",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/wj/wj-1.3.2.zip",
-        "sha256": "5bf725a1c2433e5a0ec178711d77d888f3fe29c477c43b24f3c1481cff2784cc",
-        "size": 29308,
-        "notes": "- 먼 틈 잇기(1.3.1)에서 '두 벽 끝이 선택 창 안' 조건을 뺐습니다 (호용 '굳이 그렇게 할 필요가 있나') — 모서리가 창에 걸치고 틈이 창 크기 안이면 벽 끝이 창 밖이어도 이음.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/wj/wj-1.3.3.zip",
+        "sha256": "7ea35410cc7a331cb0e511ac6fa28bf36a580a2f617aa450d2363e17d145478b",
+        "size": 29392,
+        "notes": "- 묻는 글에 판 번호를 같이 보여 줍니다 ('(WJ 1.3.3 · 최대 벽 두께 …)') — 캐드에 옛 WJ 가 떠 있는지 바로 알게.",
         "file": "벽 잇기 WJ.lsp",
         "image": "",
         "extra_files": []
