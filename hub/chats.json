@@ -3103,6 +3103,18 @@
           "1.134.0",
           "1.144.0"
         ]
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe88LCLNLkHS7rzAKY2",
+        "kind": "code",
+        "by": "git",
+        "title": "줄자 TT — 기준 위(거리 0)도 줄자",
+        "first": "2026-12-08",
+        "last": "2026-12-08",
+        "n": 19,
+        "vers": [
+          "1.161.1"
+        ]
       }
     ],
     "hy-color2mat": [
