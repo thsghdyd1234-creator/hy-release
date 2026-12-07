@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "tools": [
     {
       "id": "ai2ps",
@@ -3216,22 +3216,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.159.0",
-        "date": "2026-12-07",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.159.0.exe",
-        "sha256": "d4e86d8d0bdce4e861d7299c1e890a240a71b044b5c5f1ec721d1dc2aaa01dd9",
-        "size": 66668471,
-        "notes": "- 면적표 창을 엑셀 표처럼 (호용 '엑셀처럼 가독성 좋은 표') — 세로 · 가로 칸 줄, 머리 줄은 늘 위에 고정(세로 막대가 생겨도 칸이 맞음)\n  · 방향키 · Tab · Shift+Tab · Enter 로 실 이름 ↔ 용도 칸을 옮겨 다니며 바로 고침 (칸에 들어가면 글을 다 골라 둠 — 바로 치면 바뀜, ← → 는 글 끝에서만 칸을 옮김, 용도 목록은 Alt+↓ · F4)\n  · 머리(층 · 실 이름 · 용도 · 면적 · 평) 누르기 = 정렬 ▲, 한 번 더 = ▼, 세 번 = 처음 차례 — 묶음 안에서 정렬\n  · 묶음에 [묶지 않음] — 묶음 머리 없이 표 전체를 정렬 (면적표 · 엑셀의 묶음은 마지막에 고른 용도마다 · 층마다 그대로)",
+        "version": "1.160.0",
+        "date": "2026-12-08",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.160.0.exe",
+        "sha256": "eb282d5b53388074009f06ceadc7233574e326bfc45c9f42568fc78e429fd5c4",
+        "size": 66669153,
+        "notes": "- 벽 옮기기를 짧은 이름 `WD` 로도 부를 수 있어요 (HYWM 과 같은 명령 — 이어서 옮기고 Enter 로 끝). 등록 명령이라 acad.pgp 단축키 · 리습보다 먼저예요.\n- 패널 [벽] 벽 옮기기 머리 · 단추 · 리본 말풍선에 WD 표시.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.159.0.exe.part1",
-            "sha256": "cd2539dbb8b70e956b9a102db8fecf79f25ccb78a82030cff7d4da7e39ea3dd6",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.160.0.exe.part1",
+            "sha256": "056ab5da80086268c399562e296df6d4201b987be41abda3cf31d43c95b3ae58",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.159.0.exe.part2",
-            "sha256": "aa9e3f71bcd30a6de769edeae326a9d43efcb1e132104ecc13238fb4bddcbe69",
-            "size": 19482551
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.160.0.exe.part2",
+            "sha256": "ca8d8876e9a19c88bf79535ffcd3f16367240ca7feb66abf4229a2f26613a728",
+            "size": 19483233
           }
         ],
         "min_hub": "0.11.0"
