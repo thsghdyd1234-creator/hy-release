@@ -1397,12 +1397,12 @@
       "warning": "hy 허브에서 hy Layer Export 를 먼저 설치해야 함. 모형 탭 · AutoCAD 2021 이상.",
       "stable": null,
       "test": {
-        "version": "0.7.1",
+        "version": "0.7.2",
         "date": "2026-12-08",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/hle/hle-0.7.1.zip",
-        "sha256": "e7e8035b5ac54ea213c98c4417b9504144df31216ab469d56746d516237752b2",
-        "size": 26571,
-        "notes": "아주 미세하게 열린 벽도 칠함 (호용 2026-12-08 '아주 미세하게 열린건 해결 가능해?')\n- 문 · 창 자리에서 이중선 한쪽이 조금 짧으면(벽 두께의 30% 안 — 200 벽이면 60mm) 긴 쪽 끝까지 막고 칠합니다 (예전엔 두께의 5% 넘게 어긋나면 그 벽 덩어리를 통째로 건너뜀).\n- 모서리 선이 조금 덜 닿았거나 살짝 떨어진 곳(20mm 안)은 틈을 메워 다시 찾습니다 — 먼저 틈 없이 찾고, 못 찾거나 방으로 새어 나갈 때만.\n- 더 크게 어긋난 곳(ㄱ자 모서리처럼 두께만큼)은 예전처럼 막지 않고, 방으로 새는 덩어리는 칠하지 않습니다.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/hle/hle-0.7.2.zip",
+        "sha256": "324361a15a7656e1d54a74a61fbd37d41149af202c44081753e2eca6f4c569d3",
+        "size": 26633,
+        "notes": "- 벽 채우기의 최대 벽 두께: WJ 와 같이 기억된 값이 2000mm 넘으면(잘못 들어간 값) 300mm 로 봅니다.",
         "file": "HLE 레이어별 내보내기.lsp",
         "image": "",
         "extra_files": []
