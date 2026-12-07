@@ -640,6 +640,28 @@
       "history": []
     },
     {
+      "id": "fd",
+      "name": "FD (드래그 필렛)",
+      "category": "선 다듬기·외곽선",
+      "command": "FD",
+      "description": "창으로 걸친 단선 모서리를 한 번에 필렛 (어느 쪽으로 끌든 걸치기, 걸린 모서리 모두). 반지름은 FILLETRAD, R 로 바꿈.",
+      "usage": "단선 모서리 정리",
+      "warning": "선(LINE)만 — 폴리선 · 호는 아직.",
+      "stable": null,
+      "test": {
+        "version": "1.0.0",
+        "date": "2026-12-08",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/fd/fd-1.0.0.zip",
+        "sha256": "b0d9acd767c925e3081fc4a68d49e6f52ebd2d4a8935abb324e9127bf3777618",
+        "size": 4028,
+        "notes": "- 첫 등록 (호용 — 예전에 쓰던 드래그 필렛 리습을 다시 만듦. 창에 걸린 모서리 모두 · 반지름 FILLETRAD · R 로 바꿈).",
+        "file": "드래그 필렛 FD.lsp",
+        "image": "",
+        "extra_files": []
+      },
+      "history": []
+    },
+    {
       "id": "mo",
       "name": "MO (다중 폴리선 오프셋)",
       "category": "선 다듬기·외곽선",
@@ -1540,6 +1562,7 @@
     "xx",
     "rds",
     "jj",
+    "fd",
     "mo",
     "bxi",
     "pfr4",
