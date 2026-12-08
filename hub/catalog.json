@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "tools": [
     {
       "id": "ai2ps",
@@ -3216,22 +3216,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.161.1",
-        "date": "2026-12-08",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.161.1.exe",
-        "sha256": "2ff1ae1089417b8b593b74f738e46e52501ffa4e6cd0d2f6e3a908a35e1d7dc2",
-        "size": 66741571,
-        "notes": "- 줄자(TT): 선 · 원을 고른 뒤 그 선 위(거리 0)를 찍거나 0 을 쳐도 그 자리에 줄자가 생겨요 — 그 선에서 바로 참조선이 필요할 때. 예전엔 '기준과 같은 자리예요'로 다시 물었어요.",
+        "version": "1.162.0",
+        "date": "2026-12-09",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.162.0.exe",
+        "sha256": "9b64dfc01c25765c75fb8e678148643dbbd59ec0603ec9a9d6894aa25a59aab3",
+        "size": 66759632,
+        "notes": "- [층 · 면적] [층 바닥] · [건축면적]에 **외곽 자동(W)** — 이미 완성된 평면에서 건물 면적을 잴 때. 안쪽을 클릭하면 실 하나만 잡히고, 도면 전체를 VW 하면 도곽 · 위층 선까지 잡혀서.\n  - 도곽 안을 클릭하면(Enter = 화면 가운데 도곽, 도곽이 없으면 두 구석) 벽 · 창 · 문 · 기둥 레이어(연구실 색상표 2_CON · 4_WIN · 창문 블록 포함)만 읽어 외벽 바깥 면을 닫고,\n    외곽 변마다 외벽 두께를 재어 그 반만큼 안으로 옮긴 **외벽 중심선**을 실 외곽선 레이어에 그린 뒤 그 둘레로 지정해요 (법정 바닥면적 · 건축면적 기준).\n  - 커튼월 · 창 블록은 틀 선이 여러 겹이라 선 사이 350 mm 이하로 이어진 묶음 전체를 두께로 봐요. 못 잰 변은 잰 변 두께의 가운데값.\n  - O = 바깥 면으로 (VW 와 같은 값 — 둘레 × 벽 두께의 반만큼 커요). 명령줄에 바깥 면 → 중심선 넓이와 외벽 두께(300 (411 m) · 200 (17 m) …)를 알려요.\n  - 외벽에 선이 끊긴 개구부가 있으면 외곽이 닫히지 않아요 — G 로 틈을 그 폭보다 크게. 안뜰처럼 벽으로 둘러싸인 빈 곳은 채워지니 [보이드]로 빼세요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.161.1.exe.part1",
-            "sha256": "f509cfd3e577f3e7746dc416e958ca07fbb36a9635b93ddbaa8a09d0687e2e94",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.162.0.exe.part1",
+            "sha256": "13e7a4e4ba7461d457fbd7245d168276f8d4bb7d0e90804b7eb5935f47558484",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.161.1.exe.part2",
-            "sha256": "e0e81ef114d821db486a414b2cc768669ab058e928a6b33a4b62ededb14fba2d",
-            "size": 19555651
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.162.0.exe.part2",
+            "sha256": "f33ceb0aee45550ff579604245a3ba7e5a511bafae0fdee70bfe09921d308584",
+            "size": 19573712
           }
         ],
         "min_hub": "0.11.0"
