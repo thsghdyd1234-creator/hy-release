@@ -3216,22 +3216,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.162.0",
+        "version": "1.163.0",
         "date": "2026-12-09",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.162.0.exe",
-        "sha256": "9b64dfc01c25765c75fb8e678148643dbbd59ec0603ec9a9d6894aa25a59aab3",
-        "size": 66759632,
-        "notes": "- [층 · 면적] [층 바닥] · [건축면적]에 **외곽 자동(W)** — 이미 완성된 평면에서 건물 면적을 잴 때. 안쪽을 클릭하면 실 하나만 잡히고, 도면 전체를 VW 하면 도곽 · 위층 선까지 잡혀서.\n  - 도곽 안을 클릭하면(Enter = 화면 가운데 도곽, 도곽이 없으면 두 구석) 벽 · 창 · 문 · 기둥 레이어(연구실 색상표 2_CON · 4_WIN · 창문 블록 포함)만 읽어 외벽 바깥 면을 닫고,\n    외곽 변마다 외벽 두께를 재어 그 반만큼 안으로 옮긴 **외벽 중심선**을 실 외곽선 레이어에 그린 뒤 그 둘레로 지정해요 (법정 바닥면적 · 건축면적 기준).\n  - 커튼월 · 창 블록은 틀 선이 여러 겹이라 선 사이 350 mm 이하로 이어진 묶음 전체를 두께로 봐요. 못 잰 변은 잰 변 두께의 가운데값.\n  - O = 바깥 면으로 (VW 와 같은 값 — 둘레 × 벽 두께의 반만큼 커요). 명령줄에 바깥 면 → 중심선 넓이와 외벽 두께(300 (411 m) · 200 (17 m) …)를 알려요.\n  - 외벽에 선이 끊긴 개구부가 있으면 외곽이 닫히지 않아요 — G 로 틈을 그 폭보다 크게. 안뜰처럼 벽으로 둘러싸인 빈 곳은 채워지니 [보이드]로 빼세요.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.163.0.exe",
+        "sha256": "11a9f679b4af9448aa2d36b98cc4ae20f7ea6537cd4d9096d2ba4c666dbf8570",
+        "size": 66790720,
+        "notes": "- 면적 창(HYAREAW)에 **[층 · 도면]** 탭 — 탭 둘: 층 · 도면 / 실 표 (예전 면적표 창).\n  - 왼쪽: 대지 · 건축면적 · 건폐율 · 용적률 · 연면적 요약과 층마다 카드(바닥 면적 · 지정 수 · 그 층 도곽). 층을 모르는 도곽 · 지정은 아래에 알림.\n  - 오른쪽: 고른 층 도곽 그림 위에 층 바닥(청록) · 보이드(빨강, X) · 무주 공간(호박) · 코어(보라) · 실(초록)을 칠해서 간략하게. 휠 = 키우기 · 끌기 = 옮기기 · 빈 곳 두 번 = 맞춤.\n    역할 칩으로 켜고 끄기, 도곽 전체 ↔ 지정 맞춤, 도곽이 여럿이면 도곽 칩, 아래에 지정 목록(누르면 캐드에서 고름 · 두 번 = 도면에서 보기)과 이 층에 지정 넣기 단추.\n  - 패널 [층] 머리 '크게 보기' = 펼친 층으로 이 창을 엶.\n- **미리보기에서 실 이름 바꾸기** — 칠한 실(또는 실 점)을 누르면 이름 칸이 떠요. 적는 동안 같은 이름 실 수 · 합을 보여 주고 Enter 로 바꿔요 (U 로 되돌림).\n- **이름마다 묶기** — 실 표 · 면적표 · 패널 면적표 묶음에 '이름마다'. 다른 곳에 찍은 실이라도 같은 이름이면 하나하나와 소계가 나와요.\n  재기가 이름 끝 숫자를 올리므로 '다용도실1 · 다용도실2'처럼 끝 번호 · '(2)' · '-3'은 빼고 같은 이름으로 봐요. 엑셀에 '이름별' 시트 (같은 이름 실이 둘 이상일 때).\n- 실도 잰 둘레를 남겨요 (예전엔 지정만) — 층 도면에 실이 칠로 보이게. 이 판 전에 잰 실은 점으로만 (다시 재면 칠).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.162.0.exe.part1",
-            "sha256": "13e7a4e4ba7461d457fbd7245d168276f8d4bb7d0e90804b7eb5935f47558484",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.163.0.exe.part1",
+            "sha256": "c090e9557d700200004036c6126fb60b33633a58ff04512957967b7460e89675",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.162.0.exe.part2",
-            "sha256": "f33ceb0aee45550ff579604245a3ba7e5a511bafae0fdee70bfe09921d308584",
-            "size": 19573712
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.163.0.exe.part2",
+            "sha256": "c1cd85f96e145320e8d2d43bc2e9086214608a3b36fee0bb46240eb93acd153a",
+            "size": 19604800
           }
         ],
         "min_hub": "0.11.0"
