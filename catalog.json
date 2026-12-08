@@ -3216,22 +3216,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.163.0",
+        "version": "1.164.0",
         "date": "2026-12-09",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.163.0.exe",
-        "sha256": "11a9f679b4af9448aa2d36b98cc4ae20f7ea6537cd4d9096d2ba4c666dbf8570",
-        "size": 66790720,
-        "notes": "- 면적 창(HYAREAW)에 **[층 · 도면]** 탭 — 탭 둘: 층 · 도면 / 실 표 (예전 면적표 창).\n  - 왼쪽: 대지 · 건축면적 · 건폐율 · 용적률 · 연면적 요약과 층마다 카드(바닥 면적 · 지정 수 · 그 층 도곽). 층을 모르는 도곽 · 지정은 아래에 알림.\n  - 오른쪽: 고른 층 도곽 그림 위에 층 바닥(청록) · 보이드(빨강, X) · 무주 공간(호박) · 코어(보라) · 실(초록)을 칠해서 간략하게. 휠 = 키우기 · 끌기 = 옮기기 · 빈 곳 두 번 = 맞춤.\n    역할 칩으로 켜고 끄기, 도곽 전체 ↔ 지정 맞춤, 도곽이 여럿이면 도곽 칩, 아래에 지정 목록(누르면 캐드에서 고름 · 두 번 = 도면에서 보기)과 이 층에 지정 넣기 단추.\n  - 패널 [층] 머리 '크게 보기' = 펼친 층으로 이 창을 엶.\n- **미리보기에서 실 이름 바꾸기** — 칠한 실(또는 실 점)을 누르면 이름 칸이 떠요. 적는 동안 같은 이름 실 수 · 합을 보여 주고 Enter 로 바꿔요 (U 로 되돌림).\n- **이름마다 묶기** — 실 표 · 면적표 · 패널 면적표 묶음에 '이름마다'. 다른 곳에 찍은 실이라도 같은 이름이면 하나하나와 소계가 나와요.\n  재기가 이름 끝 숫자를 올리므로 '다용도실1 · 다용도실2'처럼 끝 번호 · '(2)' · '-3'은 빼고 같은 이름으로 봐요. 엑셀에 '이름별' 시트 (같은 이름 실이 둘 이상일 때).\n- 실도 잰 둘레를 남겨요 (예전엔 지정만) — 층 도면에 실이 칠로 보이게. 이 판 전에 잰 실은 점으로만 (다시 재면 칠).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.164.0.exe",
+        "sha256": "d49a83f06ad31875540cb291bea96847d56743d66fe67017bc498fe50616a106",
+        "size": 66796627,
+        "notes": "- 면적 창 [층 · 도면] 탭 왼쪽에 **내보내기** — 면적표 종류(실별 · 층별 · 건축 개요)를 골라 [캐드에 면적표 넣기](놓인 표가 있으면 '고치기')와 [엑셀로 내보내기]를 바로. 실 표 탭 · 패널 [면적]과 같은 표 · 같은 엑셀 파일.\n- 미리보기 실 이름표가 겹치지 않게 — 넓은 실부터 점 아래 · 위 · 오른쪽 · 왼쪽 중 빈 자리에, 자리가 없으면 점만(키우면 나옴, 마우스를 올리거나 고른 실은 늘 보임). 실이 빽빽한 실제 평면(지우 1층)에서 이름표가 서로 덮였음.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.163.0.exe.part1",
-            "sha256": "c090e9557d700200004036c6126fb60b33633a58ff04512957967b7460e89675",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.164.0.exe.part1",
+            "sha256": "0b8c8d0e827f11fd55afbf1f8afc2559e8f781fc11642a06810fa6ae8f830bb8",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.163.0.exe.part2",
-            "sha256": "c1cd85f96e145320e8d2d43bc2e9086214608a3b36fee0bb46240eb93acd153a",
-            "size": 19604800
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.164.0.exe.part2",
+            "sha256": "faa0367517a4b0014e8f6aff0087d6a89b9640147d267ea9c8e1739b97545eb7",
+            "size": 19610707
           }
         ],
         "min_hub": "0.11.0"
