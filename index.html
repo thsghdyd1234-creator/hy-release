@@ -186,6 +186,7 @@ p{margin:0}
 .mode span{display:block;margin-top:2px;font-size:13.5px;color:var(--mute);line-height:1.4}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:stretch}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+@media (max-width:520px){.grid4.t5>:last-child{grid-column:1/-1}}
 .strat{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
 .strat li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px;line-height:1.55}
 .strat b{white-space:nowrap}
@@ -1197,8 +1198,8 @@ const EXAMS={
   tracks:[
    {id:'600',name:'600점 목표',desc:'기본 단어',tiers:[1],minutes:10,total:40,subjects:VCATS,pass:{type:'vocab',goal:80}},
    {id:'750',name:'750점 목표',desc:'기본 + 핵심 단어',tiers:[1,2],minutes:10,total:40,subjects:VCATS,pass:{type:'vocab',goal:80}},
-   {id:'900',name:'900점 목표',desc:'전체 단어',tiers:[1,2,3],minutes:10,total:40,subjects:VCATS,pass:{type:'vocab',goal:80}},
-   {id:'hi',name:'고득점 집중',desc:'고득점 단어만',tiers:[3],minutes:10,total:40,subjects:VCATS,pass:{type:'vocab',goal:80}}]},
+   {id:'900',name:'900점 목표',desc:'전체 단어',tiers:[1,2,3,4],minutes:10,total:40,subjects:VCATS,pass:{type:'vocab',goal:80}},
+   {id:'hi',name:'고득점 집중',desc:'고득점·최상위 단어만',tiers:[3,4],minutes:10,total:40,subjects:VCATS,pass:{type:'vocab',goal:80}}]},
  rc:{id:'rc',name:'토익 RC',full:'토익 RC (Part 5·6·7)',org:'ETS 형식 · 합격노트 자체 제작',choices:4,ls:'파트',lt:'유형',rc:true,abc:true,
   mocks:[{id:'full',name:'실전 모의고사',desc:'실제 RC와 같은 100문항 구성',comp:{p5:30,p6:4,p7s:{2:4,3:3,4:3},p7d:2,p7t:3}},{id:'mini',name:'미니 모의고사',desc:'Part 5 30문항 · Part 6 지문 2개 · Part 7 지문 3개',comp:{p5:30,p6:2,p7s:{2:1,3:1,4:1}}}],
   tracks:[70,80,90].map(g=>({id:'g'+g,name:`정답률 ${g}% 목표`,desc:`RC 100문항 중 ${g}개 · 75분`,minutes:75,total:100,subjects:RCPARTS,pace:RCPACE,pass:{type:'rc',goal:g,w:RCW}}))},
@@ -1670,10 +1671,11 @@ function srcLabel(q){
 }
 
 /* ---------- TOEIC vocabulary: each word becomes a 4-choice question ---------- */
-const POSL={n:'명사',v:'동사',a:'형용사',ad:'부사',ph:'표현',pr:'전치사',cj:'접속사',lk:'연결어'};
+const POSL={n:'명사',v:'동사',a:'형용사',ad:'부사',ph:'표현',ap:'형용사구',pr:'전치사',cj:'접속사',lk:'연결어'};
 const POSG=p=>p==='pr'||p==='cj'||p==='lk'?'link':p;
-const VT={m:'뜻 고르기',w:'단어 고르기',c:'문맥 빈칸',f:'품사 고르기',k:'카드 자기 평가'};
-const TIERL={1:'기본',2:'핵심',3:'고득점'};
+const VT={m:'뜻 고르기',w:'단어 고르기',c:'문맥 빈칸',f:'품사 고르기',p:'전치사 고르기',k:'카드 자기 평가'};
+const TIERL={1:'기본',2:'핵심',3:'고득점',4:'최상위'};
+const VPREP=['in','on','at','for','to','with','of','by','from','about'];
 const VFUNC=['verb','adj','adv','link','phr'];
 const CLUSTER={hire:'w',hr:'w',office:'w',meet:'w',biz:'w',mkt:'t',sales:'t',cs:'t',order:'t',fin:'t',law:'t',prod:'m',tech:'m',travel:'p',event:'p',prop:'p',food:'p',health:'p',photo:'p'};
 const VOC={list:[],qs:[],byG:{},cats:[],credit:'',err:''};
@@ -1689,11 +1691,11 @@ function vocabInit(j){
  const cid={}; VOC.cats.forEach(c=>cid[c.name]=c.id);
  j.words.forEach((w,n)=>{
   if(!w||!w.id||!w.w||!w.ko||!w.ex||!POSL[w.pos]||!cid[w.cat]) return;
-  w.n=n; w.cid=cid[w.cat]; w.tier=[1,2,3].includes(w.tier)?w.tier:1; w._k=kos(w.ko);
+  w.n=n; w.cid=cid[w.cat]; w.tier=[1,2,3,4].includes(w.tier)?w.tier:1; w._k=kos(w.ko);
   VOC.list.push(w); (VOC.byG[POSG(w.pos)]=VOC.byG[POSG(w.pos)]||[]).push(w);
   VOC.qs.push({id:w.id,exam:'toeic',source:'vocab',subject:w.cat,topic:POSL[w.pos],stem:w.w,choices:['','','',''],answer:1,points:1,tier:w.tier,v:w});
  });
- const c=[1,2,3].map(t=>VOC.list.filter(w=>w.tier===t).length);
+ const c=[1,2,3,4].map(t=>VOC.list.filter(w=>w.tier===t).length);
  EXAMS.toeic.tracks.forEach(tr=>{tr.words=sum(tr.tiers.map(t=>c[t-1])); tr.desc=`${tr.words}단어 · 단어 테스트 ${tr.total}문항 ${tr.minutes}분`});
 }
 function vClash(a,b){
@@ -1717,10 +1719,16 @@ function vPick(w,R,far,show){
 function vmat(q,t,seed){
  const w=q.v; if(!w) return q;
  const R=rng((hash(w.id+':'+(seed||0))%2147483646)+1);
+ if(t==='p'&&w.pq==null) t='w';
  if(t==='f'&&!w.fq) t='c';
- if(t==='c'&&w.pos==='ph') t='w';
+ if(t==='c'&&(w.pos==='ph'||w.pos==='ap')) t='w';
  let choices, answer, stem;
- if(t==='f'){
+ if(t==='p'){
+  const tw=vTarget(w).split(/\s+/), ans=tw[w.pq].toLowerCase(), ban=new Set([ans].concat(w.px||[]));
+  const pick=shuffle(VPREP.filter(x=>!ban.has(x)),R).slice(0,3);
+  choices=shuffle([ans].concat(pick),R); answer=choices.indexOf(ans)+1;
+  tw[w.pq]='_____'; stem=vPlain(w.ex.replace(/\*[^*]+\*/,'*'+tw.join(' ')+'*'));
+ } else if(t==='f'){
   const tg=vTarget(w).toLowerCase(), all=[[w.w,w.pos]];
   (w.fam||[]).forEach(f=>{if(!all.some(x=>x[0].toLowerCase()===f[0].toLowerCase())) all.push([f[0],f[1]])});
   const ans=all.find(x=>x[0].toLowerCase()===tg)||all[0];
@@ -1736,7 +1744,7 @@ function vmat(q,t,seed){
  return q;
 }
 function vtypeFor(st,w,R){
- const ctx=()=>w.pos==='ph'?'w':(w.fq&&R()<.5?'f':'c');
+ const ctx=()=>w.pq!=null&&(w.pos!=='pr'||R()<.5)?(R()<.7?'p':'w'):w.pos==='ph'||w.pos==='ap'?'w':(w.fq&&R()<.5?'f':'c');
  if(st&&st.box!=null&&!st.done) return st.box>=2?ctx():st.box===1?'w':'m';
  if(!lastAt(st)) return 'm';
  const r=R(); return r<.3?'m':r<.6?'w':ctx();
@@ -1753,7 +1761,7 @@ const WSTL={new:'새 단어',learn:'복습 중',known:'외움',unsure:'헷갈림
 function vTypeStats(ex,tr){
  const qs=QS(ex), m={};
  POOL(ex,tr).forEach(q=>{const st=qs[q.id]; if(!st||!st.ty) return; for(const k in st.ty){const o=m[k]||(m[k]=[0,0]); o[0]+=st.ty[k][0]; o[1]+=st.ty[k][1]}});
- return ['m','w','c','f','k'].filter(k=>m[k]&&m[k][0]).map(k=>({k,n:m[k][0],c:m[k][1],acc:m[k][1]/m[k][0]}));
+ return ['m','w','c','f','p','k'].filter(k=>m[k]&&m[k][0]).map(k=>({k,n:m[k][0],c:m[k][1],acc:m[k][1]/m[k][0]}));
 }
 const TTS=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance==='function';
 function say(t){
@@ -1766,7 +1774,7 @@ function vCard(w,o={}){
  const fam=(w.fam||[]).map(f=>`<span><b lang="en">${esc(f[0])}</b> <span class="small">${POSL[f[1]]||''}</span> ${esc(f[2])}</span>`).join('');
  const q=o.q, forms=q&&q.vt==='f'&&q.vforms?`<dt>보기 품사</dt><dd class="forms">${q.vforms.map((f,i)=>`<span><b lang="en"${i+1===q.answer?'':' style="font-weight:400"'}>${esc(f[0])}</b> <span class="small">${POSL[f[1]]||''}${i+1===q.answer?' · 정답':''}</span></span>`).join('')}</dd>`:'';
  return `<div class="vcard">
-  <div class="vc-h"><b lang="en">${esc(w.w)}</b><span class="tag">${POSL[w.pos]}</span>${sayBtn(w.w)}<span class="tag${w.tier===3?' red':''}">${TIERL[w.tier]}</span>${w.src==='rc'?'<span class="tag">RC 지문</span>':''}${w.tsl?`<span class="small">TSL 빈도 ${w.tsl}위</span>`:''}</div>
+  <div class="vc-h"><b lang="en">${esc(w.w)}</b><span class="tag">${POSL[w.pos]}</span>${sayBtn(w.w)}<span class="tag${w.tier>=3?' red':''}">${TIERL[w.tier]}</span>${w.src==='rc'?'<span class="tag">RC 지문</span>':''}${w.tsl?`<span class="small">TSL 빈도 ${w.tsl}위</span>`:''}</div>
   <p class="vc-ko">${esc(w.ko)}</p>
   <p class="vc-ex" lang="en">${ex} ${sayBtn(vPlain(w.ex),'예문 듣기','sm')}</p>
   <p class="vc-tr">${esc(w.exko)}</p>
@@ -1775,7 +1783,7 @@ function vCard(w,o={}){
 }
 function vStem(q){
  const w=q.v, t=q.vt||'m';
- const inst={m:'이 단어의 뜻으로 알맞은 것을 고르세요.',w:'이 뜻에 맞는 영어 단어나 표현을 고르세요.',c:'빈칸에 가장 자연스러운 단어를 고르세요. 보기는 기본형이에요.',f:'빈칸에 들어갈 알맞은 형태를 고르세요. (Part 5 품사 문제)'}[t];
+ const inst={m:'이 단어의 뜻으로 알맞은 것을 고르세요.',w:'이 뜻에 맞는 영어 단어나 표현을 고르세요.',c:'빈칸에 가장 자연스러운 단어를 고르세요. 보기는 기본형이에요.',f:'빈칸에 들어갈 알맞은 형태를 고르세요. (Part 5 품사 문제)',p:'빈칸에 들어갈 알맞은 전치사를 고르세요. (Part 5 전치사 문제)'}[t];
  let body;
  if(t==='m') body=`<div class="vword"><b lang="en">${esc(w.w)}</b><span class="pos">${POSL[w.pos]}</span>${sayBtn(w.w)}</div>`;
  else if(t==='w') body=`<p class="vko">${esc(q.stem)}</p><p class="small">${POSL[w.pos]}</p>`;
@@ -1884,7 +1892,7 @@ let VFORMS=null; const RCWS={};
 function vForms(){ // 단어장 표제어·파생어와 그 활용형 → 단어
  if(VFORMS) return VFORMS; VFORMS={one:new Map(),ph:[]};
  VOC.list.forEach(w=>{
-  if(/\s/.test(w.w)){if(!/[~A-Z]/.test(w.w)) VFORMS.ph.push([w.w.toLowerCase(),{w,b:w.w,pos:w.pos,ko:koQ(w.ko)}]); return}
+  if(/\s/.test(w.w)){const b=w.pos==='ap'?w.w.replace(/^be\s+/i,''):w.w; if(!/[~A-Z]/.test(b)&&/\s/.test(b)) VFORMS.ph.push([b.toLowerCase(),{w,b,pos:w.pos,ko:koQ(w.ko)}]); return}
   [{w,b:w.w,pos:w.pos,ko:koQ(w.ko)}].concat((w.fam||[]).map(f=>({w,b:f[0],pos:f[1],ko:f[2]}))).forEach(e=>{if(/\s/.test(e.b)) return; const b=e.b.toLowerCase(); [b,b+'s',b+'es',b+'ed',b+'d',b+'ing',b.replace(/y$/,'ies'),b.replace(/y$/,'ied'),b.replace(/e$/,'ing'),b+b.slice(-1)+'ed',b+b.slice(-1)+'ing'].forEach(f=>{if(!VFORMS.one.has(f)) VFORMS.one.set(f,e)})});
  });
  return VFORMS;
@@ -1910,7 +1918,7 @@ function rcWords(pid){ // 지문에 나온 단어장 단어(핵심·고득점), 
 }
 function rcWordList(pid){
  const ws=rcWords(pid); if(!ws.length) return '';
- return `<section class="rcx"><div class="rck">이 지문의 핵심·고득점 단어 · 단어장에 있어요</div><ul class="rcwl">${ws.map(e=>`<li><b lang="en">${esc(e.b)}</b> <span class="small">${POSL[e.pos]||''}</span> ${esc(e.ko)}${e.b.toLowerCase()!==e.w.w.toLowerCase()?` <span class="small">· 단어장: <span lang="en">${esc(e.w.w)}</span></span>`:''}${e.w.tier===3?' <span class="tag red">고득점</span>':''}</li>`).join('')}</ul></section>`;
+ return `<section class="rcx"><div class="rck">이 지문의 핵심·고득점 단어 · 단어장에 있어요</div><ul class="rcwl">${ws.map(e=>`<li><b lang="en">${esc(e.b)}</b> <span class="small">${POSL[e.pos]||''}</span> ${esc(e.ko)}${e.b.toLowerCase()!==e.w.w.toLowerCase()?` <span class="small">· 단어장: <span lang="en">${esc(e.w.w)}</span></span>`:''}${e.w.tier>=3?` <span class="tag red">${TIERL[e.w.tier]}</span>`:''}</li>`).join('')}</ul></section>`;
 }
 function rcKoOK(q,s){ // 지문 해석은 이번 세트에서 그 지문 문제를 모두 채점한 뒤에 열려요
  if(!s||s.mode!=='study'||!q.rc||!q.rc.pid) return false;
@@ -2320,7 +2328,7 @@ function vPracticeV(){
   <section class="card stack"><h2 class="h2">단어 테스트</h2><p class="sub">${esc(tr.name)} 범위에서 ${mockN}단어를 섞어 ${mockMin}분 안에 풀어요. 80% 이상 맞히면 통과예요.</p><button class="btn" data-act="mock" ${mockN?'':'disabled'}>${ico('clock')}${mockN}문항 · ${mockMin}분 시작</button></section>
  </div>
  <section class="sec" aria-labelledby="t-h"><div class="sec-h"><h2 class="h2" id="t-h">유형별 연습</h2><span class="small">한 번에 20단어 · 복습 중인 단어가 먼저 나와요</span></div>
-  <div class="grid4">${tcard('m','뜻 고르기','영어 단어를 보고 알맞은 뜻 고르기',pool.length)}${tcard('w','단어 고르기','뜻을 보고 알맞은 영어 단어 고르기',pool.length)}${tcard('c','문맥 빈칸','예문 빈칸에 들어갈 단어 고르기',pool.filter(q=>q.v&&q.v.pos!=='ph').length)}${tcard('f','Part 5 품사','같은 뿌리의 형태 중 빈칸에 맞는 것 고르기',pool.filter(q=>q.v&&q.v.fq).length)}</div>
+  <div class="grid4 t5">${tcard('m','뜻 고르기','영어 단어를 보고 알맞은 뜻 고르기',pool.length)}${tcard('w','단어 고르기','뜻을 보고 알맞은 영어 단어 고르기',pool.length)}${tcard('c','문맥 빈칸','예문 빈칸에 들어갈 단어 고르기',pool.filter(q=>q.v&&q.v.pos!=='ph'&&q.v.pos!=='ap').length)}${tcard('f','Part 5 품사','같은 뿌리의 형태 중 빈칸에 맞는 것 고르기',pool.filter(q=>q.v&&q.v.fq).length)}${tcard('p','Part 5 전치사','형용사구·숙어에 맞는 전치사 고르기',pool.filter(q=>q.v&&q.v.pq!=null).length)}</div>
  </section>
  <section class="sec card" aria-labelledby="c-h"><h2 class="h2" id="c-h">주제·품사 골라 풀기</h2>
   <div class="fields" style="margin-top:16px">
@@ -2359,7 +2367,7 @@ function wordList(){
 }
 function wrow(q,st){
  const w=q.v, k=wstate(st), open=UI.words.open[q.id];
- return `<article class="wrow"><button class="whead" data-act="wopen" data-q="${esc(q.id)}" aria-expanded="${!!open}"><i class="dot ${k}" title="${WSTL[k]}"></i><span><span class="ww" lang="en">${esc(w.w)}</span> <span class="small">${POSL[w.pos]}</span><span class="wko">${esc(koQ(w.ko))}</span></span><span class="wtag">${st&&st.star?'<span class="tag red">★</span>':''}<span class="tag${w.tier===3?' red':''}">${TIERL[w.tier]}</span></span></button>
+ return `<article class="wrow"><button class="whead" data-act="wopen" data-q="${esc(q.id)}" aria-expanded="${!!open}"><i class="dot ${k}" title="${WSTL[k]}"></i><span><span class="ww" lang="en">${esc(w.w)}</span> <span class="small">${POSL[w.pos]}</span><span class="wko">${esc(koQ(w.ko))}</span></span><span class="wtag">${st&&st.star?'<span class="tag red">★</span>':''}<span class="tag${w.tier>=3?' red':''}">${TIERL[w.tier]}</span></span></button>
  ${open?`<div class="wbody">${vCard(w)}<div class="row"><button class="btn sm" data-act="nretry" data-q="${esc(q.id)}">이 단어 퀴즈</button><button class="btn line sm" data-act="star" data-q="${esc(q.id)}" aria-pressed="${!!(st&&st.star)}">${st&&st.star?'북마크 해제':'북마크'}</button><span class="small">${esc(q.subject)} · ${WSTL[k]}${st&&st.box!=null&&!st.done?' · '+md(st.due)+' 복습':''}</span></div></div>`:''}
  </article>`;
 }
@@ -2371,7 +2379,7 @@ function vWords(){
  return `<header class="rhead"><div><h1 class="title">토익 단어장</h1><p class="sub">${all.length}단어 · 주제 ${VOC.cats.length}개 · ${esc(tr.name)} 범위는 ${tr.words}단어</p></div><div class="row"><button class="btn" data-act="wquiz" ${list.length?'':'disabled'}>${ico('play','fill')}이 목록 퀴즈 · ${Math.min(30,list.length)}단어</button><button class="btn line" data-act="wcards" ${list.length?'':'disabled'}>${ico('cards')}카드로 보기</button></div></header>
  <div class="wtools">
   <div class="chips" role="group" aria-label="상태">${[['all','전체'],['new','새 단어'],['learn','복습 중'],['unsure','헷갈림'],['known','외움'],['star','북마크']].map(([k,l])=>`<button class="chip" data-act="wf" data-k="st" data-v="${k}" aria-pressed="${W.st===k}">${l} <small>${cnt[k]}</small></button>`).join('')}</div>
-  <div class="chips" role="group" aria-label="난이도">${[[0,'모든 단계'],[1,'기본'],[2,'핵심'],[3,'고득점']].map(([k,l])=>`<button class="chip" data-act="wf" data-k="tier" data-v="${k}" aria-pressed="${W.tier===k}">${l}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="난이도">${[[0,'모든 단계'],[1,'기본'],[2,'핵심'],[3,'고득점'],[4,'최상위']].map(([k,l])=>`<button class="chip" data-act="wf" data-k="tier" data-v="${k}" aria-pressed="${W.tier===k}">${l}</button>`).join('')}</div>
   <div class="row"><select id="w-cat" data-wset="cat" aria-label="주제 거르기"><option value="">주제 전체</option>${VOC.cats.map(c=>`<option ${W.cat===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select><input type="search" id="w-search" placeholder="단어·뜻 검색" value="${esc(W.q)}" aria-label="단어와 뜻 검색"></div>
   <p class="wlegend" aria-hidden="true"><span><i class="dot"></i>새 단어</span><span><i class="dot learn"></i>복습 중</span><span><i class="dot unsure"></i>헷갈림</span><span><i class="dot known"></i>외움</span></p>
  </div>
@@ -2568,7 +2576,7 @@ function vQuiz(){
  const fb=graded?feedback(q,a,st):'';
  return bar+`<div class="quiz">
   <article class="paper${q.rc?' rcq':''}" aria-labelledby="qstem">
-   <div class="qmeta"><span class="qno">${s.i+1}.</span><span class="tag">${esc(subjOf(q,tr))} › ${esc(q.topic)}</span>${q.v?`<span class="tag">${VT[q.vt]||''}</span><span class="tag${q.v.tier===3?' red':''}">${TIERL[q.v.tier]}</span>`:`${s.exam==='history'||q.kind?`<span class="tag">${q.points}점</span>`:''}${q.kind?`<span class="tag">${q.kind==='fill'?'계산':'서술'}</span>`:''}<span class="tag ${q.source==='sample'||q.source==='made'?'':'red'}">${esc(srcLabel(q))}</span>`}<button class="star" data-act="star" data-q="${esc(id)}" aria-pressed="${!!(st&&st.star)}" aria-label="북마크">${ico('star',st&&st.star?'fill':'')}</button></div>
+   <div class="qmeta"><span class="qno">${s.i+1}.</span><span class="tag">${esc(subjOf(q,tr))} › ${esc(q.topic)}</span>${q.v?`<span class="tag">${VT[q.vt]||''}</span><span class="tag${q.v.tier>=3?' red':''}">${TIERL[q.v.tier]}</span>`:`${s.exam==='history'||q.kind?`<span class="tag">${q.points}점</span>`:''}${q.kind?`<span class="tag">${q.kind==='fill'?'계산':'서술'}</span>`:''}<span class="tag ${q.source==='sample'||q.source==='made'?'':'red'}">${esc(srcLabel(q))}</span>`}<button class="star" data-act="star" data-q="${esc(id)}" aria-pressed="${!!(st&&st.star)}" aria-label="북마크">${ico('star',st&&st.star?'fill':'')}</button></div>
    ${q.rc?`<div class="rcsplit${q.rc.pid?' two':''}">${q.rc.pid?`<div class="rcl">${rcPassage(q,s,rcKoOK(q,s))}</div>`:''}<div class="rcr">${rcStem(q,s)}
    <div class="choices" role="radiogroup" aria-labelledby="qstem">${choices}</div>
    ${fb}
@@ -4786,7 +4794,7 @@ const ACT={
  vhint:b=>{UI.vh[b.dataset.q]=1; render(true)},
  vtrack:b=>{setSetting(s=>s.track.toeic=b.dataset.v); UI.custom={subs:[],tops:[],scope:'all',count:20}; render(true); toast(TR('toeic').name+' · '+TR('toeic').words+'단어로 바꿨어요')},
  vcat:b=>{const s=b.dataset.s, ex=U.settings.exam, tr=TR(ex), qs=QS(ex), now=Date.now(); const rk=q=>{const st=qs[q.id], k=wstate(st); if(k==='learn') return st.due<=now?0:3; return k==='unsure'?1:k==='new'?2:4}; const ids=POOL(ex,tr).filter(q=>q.subject===s).sort((a,b2)=>rk(a)-rk(b2)||(a.v&&b2.v?a.v.n-b2.v.n:0)).slice(0,20).map(q=>q.id); start('topic',s,shuffle(ids))},
- vtype:b=>{const t=b.dataset.t, ex=U.settings.exam, tr=TR(ex), qs=QS(ex); const rk=q=>{const k=wstate(qs[q.id]); return k==='learn'?0:k==='unsure'?1:k==='new'?2:3}; const ids=shuffle(POOL(ex,tr).filter(q=>q.v&&(t!=='f'||q.v.fq)&&(t!=='c'||q.v.pos!=='ph'))).sort((a,b2)=>rk(a)-rk(b2)).slice(0,20).map(q=>q.id); start('type',VT[t]+' 연습',shuffle(ids),U.settings.mode,t)},
+ vtype:b=>{const t=b.dataset.t, ex=U.settings.exam, tr=TR(ex), qs=QS(ex); const rk=q=>{const k=wstate(qs[q.id]); return k==='learn'?0:k==='unsure'?1:k==='new'?2:3}; const ids=shuffle(POOL(ex,tr).filter(q=>q.v&&(t!=='f'||q.v.fq)&&(t!=='p'||q.v.pq!=null)&&(t!=='c'||(q.v.pos!=='ph'&&q.v.pos!=='ap')))).sort((a,b2)=>rk(a)-rk(b2)).slice(0,20).map(q=>q.id); start('type',VT[t]+' 연습',shuffle(ids),U.settings.mode,t)},
  wf:b=>{const k=b.dataset.k; UI.words[k]=k==='tier'?+b.dataset.v:b.dataset.v; UI.words.limit=50; render(true)},
  wopen:b=>{const o=UI.words.open, id=b.dataset.q; o[id]=!o[id]; render(true)},
  wmore:()=>{UI.words.limit+=50; render(true)},
@@ -4969,14 +4977,14 @@ async function boot(data){
  SAMPLE=typeof s==='function'?s:null; DL=d&&typeof d.save==='function'?d:null;
  if(SAMPLE||DL) render(true);
 }
-if(/[?&]debug\b/.test(location.search)) window.__hn={get STUDY(){return STUDY},figsHtml,afigsHtml,XL,XS,XLAB,applyLook,LOOK,lookNow,presetNow,themeNow,COURSES,UI,studyPace,Cloud,IDB,getProf:()=>({PROF,ME,key:curKey()}),RC,rcOrder,rcWords,rcMock,rcPlan,rounds,estSec,VOC,vmat,vprep,vClash,vtypeFor,wstate,vTypeStats,getU:()=>U,setU:x=>{U=fixU(x);DEMO={}},applyNote,predict,subjStats,topicStats,buildPlan,buildMock,summarize,BANK,TR,trOf,EXAMS,confMatrix,rolling,strategy,focusSet,render};
+if(/[?&]debug\b/.test(location.search)) window.__hn={vTarget,get STUDY(){return STUDY},figsHtml,afigsHtml,XL,XS,XLAB,applyLook,LOOK,lookNow,presetNow,themeNow,COURSES,UI,studyPace,Cloud,IDB,getProf:()=>({PROF,ME,key:curKey()}),RC,rcOrder,rcWords,rcMock,rcPlan,rounds,estSec,VOC,vmat,vprep,vClash,vtypeFor,wstate,vTypeStats,getU:()=>U,setU:x=>{U=fixU(x);DEMO={}},applyNote,predict,subjStats,topicStats,buildPlan,buildMock,summarize,BANK,TR,trOf,EXAMS,confMatrix,rolling,strategy,focusSet,render};
 try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot) window.claude.hot.snapshot(()=>({route:UI.route+(UI.arg?'/'+UI.arg:'')}))}catch(e){}
 if(window.claude&&window.claude.hot&&window.claude.hot.ready) window.claude.hot.ready(boot); else boot(window.claude&&window.claude.hot&&window.claude.hot.data||{});
 }
 </script>
 <script>
 (()=>{'use strict';
- const BUILD='20261207-2152';
+ const BUILD='20261209-0527';
  if(window.top!==window.self||!('serviceWorker' in navigator)) return;
  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
  let hiddenAt=0;
