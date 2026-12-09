@@ -1502,22 +1502,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "0.7.0",
+        "version": "0.7.1",
         "date": "2026-12-09",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.0.exe",
-        "sha256": "e155aa925d55ba96fda7921e704691bb0c03a606c2865d2ffbd720c7a3f70e10",
-        "size": 83362010,
-        "notes": "- 벽 · 기둥 채우기: 캐드에서 보이드로 정한 자리는 칠하지 않습니다 (리습 HLE 0.9.0 이 넘기는 보이드 둘레 · 보이드 X 가운데) —\n  예전엔 보이드를 몰라서 벽 사이 좁은 샤프트 · 보이드가 벽처럼 칠해질 수 있었음. assemble.log 에 보이드 수와 칠하지 않은 면 수를 적음.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.1.exe",
+        "sha256": "1d39a6101c2c612d8e0dcb6cda10474579aad6f1a244da2e35e199389ef824f6",
+        "size": 83365187,
+        "notes": "(호용 2026-12-09 '기둥은 칠해져야 하는거 맞는데?' · '개구부 문 쪽에 생긴 미세한 선처럼 보이는 해치')\n- 벽 레이어(2_CON 골조 · 구조체 등)에 그린 기둥(원 · 네모)을 '기둥 해치'로 칠합니다 — 그 레이어 선만으로 닫힌 작고 뭉툭한 면\n  (짧은 변 1.5 m 이하 · 긴 변 2.5배 이하)이고 바로 옆에 같은 레이어 선이 거의 없는 것. 벽에 박힌 기둥도. 사방이 벽인 작은 실 · 샤프트는 아님.\n- 벽선이 창 · 문 사각형 옆을 그대로 지나가고 사각형이 벽선에서 살짝 어긋나 있으면 창 둘레로 실처럼 가는 해치가 생기던 것을 고침 —\n  30 mm 보다 가는 부분은 칠하지 않음.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.0.exe.part1",
-            "sha256": "266062b730677560aca54ea815d8e0fff258a7cfdfd924bfe07b47176f9d92e5",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.1.exe.part1",
+            "sha256": "7e4dd35e4fab3c216ae754dd69772386d903bfc980d7ead1023000ed5d217984",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.0.exe.part2",
-            "sha256": "86a190edab9ce1760efd534ab567c1731ae0592a92829d9706fbd4075c4ce6ca",
-            "size": 36176090
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.1.exe.part2",
+            "sha256": "3c303c40dfcefbe405bd6cb2be3ea965e9a0ce58a08c3871976b5348923cde31",
+            "size": 36179267
           }
         ],
         "min_hub": "0.11.0"
