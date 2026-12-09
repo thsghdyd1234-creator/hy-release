@@ -1502,22 +1502,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "0.6.1",
+        "version": "0.7.0",
         "date": "2026-12-09",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.1.exe",
-        "sha256": "1202234f66312ee7b12a181b027b6cb6a2696a72c5b018b13b970b846719b697",
-        "size": 83356032,
-        "notes": "- 벽 · 기둥 채우기: 사방이 벽인 작은 실(화장실 칸 · 샤프트 등 1 m 안팎)이 벽처럼 칠해지던 것을 고침. 이제 면에 들어가는 가장 큰 원의 지름이\n  이 도면의 벽 두께(마주 보는 벽선 짝 간격)의 1.5배 이하인 면만 벽으로 봄 (도면에 드문 두꺼운 벽은 길쭉할 때만). assemble.log 에 읽은 벽 두께를 적음.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.0.exe",
+        "sha256": "e155aa925d55ba96fda7921e704691bb0c03a606c2865d2ffbd720c7a3f70e10",
+        "size": 83362010,
+        "notes": "- 벽 · 기둥 채우기: 캐드에서 보이드로 정한 자리는 칠하지 않습니다 (리습 HLE 0.9.0 이 넘기는 보이드 둘레 · 보이드 X 가운데) —\n  예전엔 보이드를 몰라서 벽 사이 좁은 샤프트 · 보이드가 벽처럼 칠해질 수 있었음. assemble.log 에 보이드 수와 칠하지 않은 면 수를 적음.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.1.exe.part1",
-            "sha256": "57f43292140d23b20794ef1bbb39b63db3a9f41db5db1e0ea8f65f7050e70efc",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.0.exe.part1",
+            "sha256": "266062b730677560aca54ea815d8e0fff258a7cfdfd924bfe07b47176f9d92e5",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.1.exe.part2",
-            "sha256": "de67d6d2d82a748c5bd50e43682e96d9507cec22e605992212096d6f6b7f8650",
-            "size": 36170112
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.0.exe.part2",
+            "sha256": "86a190edab9ce1760efd534ab567c1731ae0592a92829d9706fbd4075c4ce6ca",
+            "size": 36176090
           }
         ],
         "min_hub": "0.11.0"
