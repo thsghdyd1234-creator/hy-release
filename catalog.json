@@ -1502,22 +1502,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "0.5.2",
-        "date": "2026-11-02",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.5.2.exe",
-        "sha256": "f6f0c5ca7e809842793326bd877ff1670c1ee9b33acca27ae79985565027b81f",
-        "size": 81623888,
-        "notes": "- 내보낼 때 레이어 수만큼 PDF 창이 열리던 것 고침 (호용 '레이어 갯수만큼 pdf 창 열려버려서'):\n  캐드는 DWG To PDF.pc3 의 PDF 옵션 '뷰어에 결과 표시'(처음엔 켜짐)대로 PDF 를 뽑을 때마다 PDF 창을 여는데,\n  이 옵션은 PC3 파일에만 있어 리습으로는 못 끈다. 이제 설정 창에서 [내보내기]를 누를 때 캐드 플로터 폴더의 DWG To PDF.pc3 를\n  그대로 복사하되 '뷰어에 결과 표시' · '도면층 정보 포함'만 끈 사본 hy Layer Export.pc3 를 같은 폴더에 만들고(이미 같으면 안 건드림),\n  HLE 리습 0.6.2 가 그것으로 뽑는다. 원본 DWG To PDF.pc3 는 읽기만 함. 2026 의 JSON PC3 · 그 전의 압축 PC3 둘 다\n- 못 만들면(원본이 없음 · 폴더에 못 씀) 예전처럼 DWG To PDF.pc3 로 뽑고 캐드 명령줄에 까닭 한 줄 — 작업 폴더 pc3.log 에도\n- assemble.log 맨 위에 뽑은 장치 · 용지\n- 캐드 플롯 창 장치 목록에 'hy Layer Export.pc3' 가 하나 더 보인다 (허브에서 이 툴을 지워도 남음 — 필요 없으면 플로터 폴더에서 지우면 됨)",
+        "version": "0.6.0",
+        "date": "2026-12-09",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.0.exe",
+        "sha256": "d118bdb268057e368b559ab9ee581a1da9569a44338c51b98ddeb829d98b7531",
+        "size": 83354263,
+        "notes": "벽 · 기둥 채우기를 옵션으로, 일러스트 · 포토샵 안에서만 (호용 2026-12-09 '해치는 옵션으로 놓고 일러스트 안에서만 들어가져야' ·\n'계산하는 과정에서 벽체에 해치 안 들어간 거' · '계속 내부점 지정만 뜨고 다른 키는 아예 먹지도 않아')\n- 설정 창 아래 줄 '벽 · 기둥 채우기' 체크 (기억, 처음 켬) — 벽 · 기둥 따로 켜고 끄기 · 색. HLE 리습 0.8.0 이 레이어 역할(벽 · 기둥 · 창 · 문)을 넘길 때만 보임.\n- 캐드에는 아무것도 만들지 않음: 이 프로그램이 뽑은 벽 · 기둥 레이어 PDF 의 선으로 면을 계산해 '벽 해치' · '기둥 해치' 레이어(채운 면)를 맨 아래에 넣음.\n  0.7.x 리습은 캐드에 잠깐 해치를 만들었는데, 경계 찾기가 캐드 판에 따라 '내부점 지정' 질문에 빠져 캐드가 멈췄음.\n- 면 계산: 벽선 + 기둥 둘레 + 창 · 문 레이어 선 + 영역 테두리를 교차점에서 나눠 면으로 — 얇은 면(최대 벽 두께 × 1.1 이하)만 벽.\n  기둥에서 끝나는 벽 · 영역 밖으로 나간 벽 · 사선 벽도 칠함 (예전엔 경계를 못 찾아 빠졌음). 문 · 창 자리 열린 끝은 막고(두께의 30% 안 어긋남),\n  창 · 문 레이어 선이 있으면 그것으로도 막음. 20mm 안 덜 닿은 선 끝은 이음. 방 · 외곽만 그린 닫힌 선은 칠하지 않음.\n- 계산에 쓸 벽 · 기둥 · 창 · 문 레이어는 표에서 체크를 꺼도 뽑아서 쓰고 넣지는 않음.\n- 기록은 작업 폴더 assemble.log '벽 · 기둥 채우기' 줄.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.5.2.exe.part1",
-            "sha256": "72713b1d85f0921609197db2fb62b2cdbc5b58a6d4696d7290c4aafde283ea73",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.0.exe.part1",
+            "sha256": "4128a6f3264ae5589f7b657eba67144946aa185f427d32ba887bb039fd53642f",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.5.2.exe.part2",
-            "sha256": "ce90bb96aa7bd108fd08908ce472743f98e3701ab6119b4c7155cd6c51928bac",
-            "size": 34437968
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.0.exe.part2",
+            "sha256": "3ff2aa898feccd023747e542b3998bf2828557a3512418771c354a6861809bcd",
+            "size": 36168343
           }
         ],
         "min_hub": "0.11.0"
