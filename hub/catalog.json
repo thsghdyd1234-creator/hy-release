@@ -1502,22 +1502,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "0.6.0",
+        "version": "0.6.1",
         "date": "2026-12-09",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.0.exe",
-        "sha256": "d118bdb268057e368b559ab9ee581a1da9569a44338c51b98ddeb829d98b7531",
-        "size": 83354263,
-        "notes": "벽 · 기둥 채우기를 옵션으로, 일러스트 · 포토샵 안에서만 (호용 2026-12-09 '해치는 옵션으로 놓고 일러스트 안에서만 들어가져야' ·\n'계산하는 과정에서 벽체에 해치 안 들어간 거' · '계속 내부점 지정만 뜨고 다른 키는 아예 먹지도 않아')\n- 설정 창 아래 줄 '벽 · 기둥 채우기' 체크 (기억, 처음 켬) — 벽 · 기둥 따로 켜고 끄기 · 색. HLE 리습 0.8.0 이 레이어 역할(벽 · 기둥 · 창 · 문)을 넘길 때만 보임.\n- 캐드에는 아무것도 만들지 않음: 이 프로그램이 뽑은 벽 · 기둥 레이어 PDF 의 선으로 면을 계산해 '벽 해치' · '기둥 해치' 레이어(채운 면)를 맨 아래에 넣음.\n  0.7.x 리습은 캐드에 잠깐 해치를 만들었는데, 경계 찾기가 캐드 판에 따라 '내부점 지정' 질문에 빠져 캐드가 멈췄음.\n- 면 계산: 벽선 + 기둥 둘레 + 창 · 문 레이어 선 + 영역 테두리를 교차점에서 나눠 면으로 — 얇은 면(최대 벽 두께 × 1.1 이하)만 벽.\n  기둥에서 끝나는 벽 · 영역 밖으로 나간 벽 · 사선 벽도 칠함 (예전엔 경계를 못 찾아 빠졌음). 문 · 창 자리 열린 끝은 막고(두께의 30% 안 어긋남),\n  창 · 문 레이어 선이 있으면 그것으로도 막음. 20mm 안 덜 닿은 선 끝은 이음. 방 · 외곽만 그린 닫힌 선은 칠하지 않음.\n- 계산에 쓸 벽 · 기둥 · 창 · 문 레이어는 표에서 체크를 꺼도 뽑아서 쓰고 넣지는 않음.\n- 기록은 작업 폴더 assemble.log '벽 · 기둥 채우기' 줄.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.1.exe",
+        "sha256": "1202234f66312ee7b12a181b027b6cb6a2696a72c5b018b13b970b846719b697",
+        "size": 83356032,
+        "notes": "- 벽 · 기둥 채우기: 사방이 벽인 작은 실(화장실 칸 · 샤프트 등 1 m 안팎)이 벽처럼 칠해지던 것을 고침. 이제 면에 들어가는 가장 큰 원의 지름이\n  이 도면의 벽 두께(마주 보는 벽선 짝 간격)의 1.5배 이하인 면만 벽으로 봄 (도면에 드문 두꺼운 벽은 길쭉할 때만). assemble.log 에 읽은 벽 두께를 적음.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.0.exe.part1",
-            "sha256": "4128a6f3264ae5589f7b657eba67144946aa185f427d32ba887bb039fd53642f",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.1.exe.part1",
+            "sha256": "57f43292140d23b20794ef1bbb39b63db3a9f41db5db1e0ea8f65f7050e70efc",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.0.exe.part2",
-            "sha256": "3ff2aa898feccd023747e542b3998bf2828557a3512418771c354a6861809bcd",
-            "size": 36168343
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.6.1.exe.part2",
+            "sha256": "de67d6d2d82a748c5bd50e43682e96d9507cec22e605992212096d6f6b7f8650",
+            "size": 36170112
           }
         ],
         "min_hub": "0.11.0"
