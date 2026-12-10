@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.174.0",
+        "version": "1.175.0",
         "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.174.0.exe",
-        "sha256": "636cde85f0846379db16ed6b230345fa2e75a66ce54d9565d5125420be662b27",
-        "size": 66946356,
-        "notes": "- **Claude 면적 산정** (호용 2026-12-11 '층 도곽 지정하면 면적 산정해서 ygn 캐드로 내보낼 수 있어? aa 안 찍고 열려 있더라도 너가 판단 · 잘못된 부분은 내가 수동으로'): Claude 창에서 층 · 도곽을 범위로 잡고 '면적 산정해 줘' — Claude 가 실마다 안쪽 점 · 이름 · 용도를 정하고(도구 propose_areas), 둘레는 캐드가 그 점에서 찾음(면적 탭과 같은 틈 메움 경계 찾기 · 가구 · 실루엣 빼고).\n- 찾은 둘레가 옆 실 점까지 품으면(문 자리처럼 열린 곳으로 샘) 버리고 Claude 가 준 틈(gap_mm) → Claude 가 그린 둘레(ring) 순. 같은 방에 점이 둘이면 하나만, 이미 면적 글자가 든 실은 건너뜀.\n- 미리보기 = 캐드 화면 주황 둘레 · 이름 · ㎡, 창 카드에 실 수 · 합계 · 뺀 실. [도면에 넣기] = 보통 YGN 면적 글자(이름 · 둘레 · 용도 — [층] · 면적표 · 법규 · 엑셀에 그대로), U 한 번. Claude 둘레로 넣은 실은 실 외곽선 레이어에 닫힌 선을 같이 그려 다시 재기가 그 선을 따름(손으로 고치면 따라감).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.175.0.exe",
+        "sha256": "088b76862df17f4a0c72157b4a8b6d5b74c784c9c3e6346319e6685eb73d3c18",
+        "size": 66949069,
+        "notes": "- **할 곳 · 읽을 곳 따로** (호용 2026-12-11 '범위와 영역을 따로 두는 게 낫지 않나'): Claude 창 위 범위 줄이 둘 — '할 곳'(그리기 · 면적 산정을 하는 곳 — 전체 · 층 · 도곽 · 영역 · 고른 객체)과 '읽을 곳'(판단에 쓰는 맥락 — 층 · 도곽 · 영역).\n- 읽을 곳을 안 고르면 예전처럼 자동(작게 고른 영역 = 그 영역이 든 도곽 · 없으면 둘레). 고르면 할 곳을 바꿔도 남고, [자동으로]로 되돌림. 할 곳 안에 든 읽을 곳은 따로 안 읽음.\n- 예: 할 곳 = 주방 영역, 읽을 곳 = 그 층 도곽 모두 / 할 곳 = 2층 도곽, 읽을 곳 = 1 · 2층.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.174.0.exe.part1",
-            "sha256": "40a60f95f87248f4fd943ece3622bded29870b57c25e95a0a8835317fa0614d9",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.175.0.exe.part1",
+            "sha256": "29435ad7451f7e907f62162447dc61cbf4dbefe93b0e5756f130549757ea0cd6",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.174.0.exe.part2",
-            "sha256": "ae8a95c1951580e5c2ca3e29df405915a2f9bf6403c785d4190f50ce4484eee7",
-            "size": 19760436
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.175.0.exe.part2",
+            "sha256": "aa72d9cb2e1e5433b8d636af66b079e5e8d7e8cb8aab0cb7bb1174b666757e9a",
+            "size": 19763149
           }
         ],
         "min_hub": "0.11.0"
