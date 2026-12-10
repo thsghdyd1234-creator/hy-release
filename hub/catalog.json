@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.166.0",
+        "version": "1.167.0",
         "date": "2026-12-10",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.166.0.exe",
-        "sha256": "07843c21b54126c98e819fb5ee5d5f1743e5d2b242c4a00f200f82571b00f18d",
-        "size": 66822223,
-        "notes": "- **줄자(TT)를 그리기 순서 맨 아래로**: 줄자와 겹친 선을 EXTEND · TRIM 으로 누르면 위에 있던 줄자(무한선)가 골라져 '이 객체를 연장할 수 없습니다'가 떴음(호용 2026-12-10). 이제 줄자는 늘 맨 아래 — 겹친 자리에서는 진짜 선이 골라지고, 줄자는 경계로 그대로 쓰임. TT 를 한 번 쓰면 예전에 그린 줄자도 같이 내려감.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.167.0.exe",
+        "sha256": "e626436f9cd92615fff493f30068c73aa208694961e576b1b7a1a06c39d1b61f",
+        "size": 66823787,
+        "notes": "- **문 · 창 맞춤이 조용히 멈추지 않게**: 패널로 넣은 문을 옮기거나 지워도 벽이 안 돌아오고 기록에도 아무것도 없었음(호용 2026-12-10). 조용히 끝나던 자리마다 까닭을 남김 —\n  옛 자리에서 구멍을 못 찾으면 명령줄 · 기록에 '옛 자리에서 구멍을 못 찾아 벽을 안 되살림'(후보마다 모서리에서 끝나는 벽선 수), 개구부 탭 '캐드 명령으로 고쳐도 벽 맞추기'가 꺼져 있으면 실행마다 한 번 알림.\n- 끝 알림 없이 남은 명령 깊이 · 우리 일 표시가 그 뒤 맞춤을 실행 내내 막던 것을, 지금 도는 명령이 없으면 풀고 기록에 남김.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.166.0.exe.part1",
-            "sha256": "867687c815fb2b1fd48e62c08454a31ab0dfa08c64cea979e899f162162b713e",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.167.0.exe.part1",
+            "sha256": "108a0c7d5ca3e8daadf9934b9d711ee05bbcb25b7393a0c6e84d68a0a97f9314",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.166.0.exe.part2",
-            "sha256": "af58f7391d125170ebfe25535f7f5177d45d4c861367cecc1c164f56e364b626",
-            "size": 19636303
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.167.0.exe.part2",
+            "sha256": "2b1b1a37beafbe5a6cdd25032f2de1bfb20b5729ff336b4552471b96fbbe398e",
+            "size": 19637867
           }
         ],
         "min_hub": "0.11.0"
