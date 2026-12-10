@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.171.0",
+        "version": "1.172.0",
         "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.171.0.exe",
-        "sha256": "42c25fd8dfec22f1c912219028827eab22a3b3652d07f596d0611df219080ed7",
-        "size": 66929315,
-        "notes": "- **Claude 가 가구 · 선을 직접 그림** (호용 2026-12-11 '너가 직접 그려야지'): '이 실에 카페 가구 배치해 줘'처럼 부탁하면 Claude 가 연구실 가구 라이브러리에서 가구를 찾고(앞뒤 방향은 그림으로 보고) 벽 · 문 · 창 선을 읽은 뒤 안을 그림 — 라이브러리에 없는 카운터 · 선반은 선 · 글자로.\n- 안은 먼저 캐드 화면에 **주황색 미리보기**(도면은 안 바뀜) + 대화 줄의 카드 — [도면에 넣기]를 누르면 들어가고 **U 한 번**으로 되돌림, [버리기]는 미리보기만 지움. 없는 가구 블록은 블록 탭처럼 라이브러리에서 가져오고 분류마다 고른 레이어(없으면 라이브러리 레이어)에 넣음.\n- Claude 는 낸 안을 그림으로 다시 보고, 가구끼리 겹치거나 벽선이 가구를 지나면 그 알림을 받아 고쳐 다시 냄 — 카드에 남은 '확인할 것'.\n- 새 도구: 선 · 블록 좌표 · 가구 찾기 · 가구 모습 · 안 그리기 · 그린 안 보기. 한 마디에 도구를 16번까지(10 → 16).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.172.0.exe",
+        "sha256": "0a347f08800feaa6a3e1576be601b474fbe4eef6f3f43fad25c2e57537063d71",
+        "size": 66933958,
+        "notes": "- **작게 고른 영역은 둘레도 읽음** (호용 2026-12-11 '선택영역으로 주방만큼의 네모만 잡긴했는데 주변 맥락을 읽진 않은거야'): Claude 창에서 [영역 지정] · [고른 객체]로 범위를 잡으면 범위 안과 함께 사방 둘레(긴 변 × 1.2, 8 ~ 30 m)를 읽어 첫 질문 앞에 붙임 — 범위 밖 실 이름 · 글자 · 면적 지정 실 · 문 · 창 · 블록을 범위에서 본 쪽(왼쪽 · 위 …) · 거리와 함께.\n- 범위 그림도 둘레까지 그리고 고른 범위는 파란 점선 네모로. 선 · 블록 좌표(read_geometry)는 범위 밖 3 m 까지 읽어 바로 밖 벽 · 문 · 출입구를 앎.\n- Claude 에게: 이 영역이 어느 실의 어느 부분인지 · 출입 · 동선은 둘레에서 먼저 확인하고 '가정'으로 넘기지 말 것, 가구 · 선은 범위 안에만.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.171.0.exe.part1",
-            "sha256": "f19892e2720b06074abad8c79dad0f1d1b7cdaac3881a19456a498bfae3fb59b",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.172.0.exe.part1",
+            "sha256": "3683369a69234578686e1a63b62f6340bd96f047a5c4e59ef1671fd58b8f4293",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.171.0.exe.part2",
-            "sha256": "a33818b0295e9090b635c1636be3f22b79601deb8b1b0a94eac0b31ec5668af8",
-            "size": 19743395
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.172.0.exe.part2",
+            "sha256": "69b2bf3f24817def56dfd690fee68d981e9b81d28ddd0660431e52b0dbd05f1b",
+            "size": 19748038
           }
         ],
         "min_hub": "0.11.0"
