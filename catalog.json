@@ -167,6 +167,50 @@
       "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai/icon.png"
     },
     {
+      "id": "hy-ai-studio",
+      "stable": null,
+      "test": {
+        "version": "0.1.0",
+        "date": "2026-12-10",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.1.0.exe",
+        "sha256": "c56a9eb3b32747a1cf78b0d9d87de7eda3e210de96e2f510be7ea72df8941fd0",
+        "size": 57628482,
+        "notes": "첫 판 — 프로그램 뼈대 (호용 '우선 api연결 하기 전 프로그램의 뼈대를 잡자' · '전체 프로그램부터 먼저 짜고 갈거야 ui최대한 예쁘게')\n- 모드 넷: 후보정 · 다이어그램 · 매스 스터디 · 렌더 — 원본은 모드끼리 같이 써서, 매스 스터디에서 고른 안을\n  [이어서 다듬기]로 렌더 · 후보정 탭에 넘김\n- 누르는 것이 먼저: 모드마다 칩(시간 · 날씨 · 넣기 · 재료 · 변형 아이디어 · 다이어그램 종류 · 스타일 …)을 고르면\n  프롬프트 엔진이 '바꿀 것 · 유지 · 피할 것'으로 정리하고, 표제란(확인 카드)에서 칩을 눌러 넣고 뺀 뒤 만들기.\n  아무것도 안 골랐으면 질문과 고를 답이 먼저 나옴. [보내는 내용]에서 AI 에 나갈 글 · 그림을 그대로 봄\n- 결과는 시안 띠(A안 · B안 …)로 — 원본과 밀기 · 나란히 견주기, Space 를 누르는 동안 원본, 고르기(별) · 저장 ·\n  hy PostFX 로 · 이어서 다듬기. 매스 스터디는 변형 아이디어를 장마다 하나씩 돌려 넣음\n- 데이터 다이어그램: 면적표 · 수직 조닝 · 매스 프로세스는 AI 가 아니라 건물 데이터(building.json)로 직접 그림 —\n  숫자 그대로, 고르는 대로 바로 미리보기, PNG + SVG(일러스트에서 고침). 예시 데이터로 눌러 볼 수 있음.\n  면적표는 층 × 용도 표(층 합계 · 지상/지하 소계 · 합계 · 비율 합 100) + 개요(대지 · 건축 · 연면적 · 건폐율 · 용적률)\n  미리보기 PNG 와 SVG 가 같은 자리(글자 폭을 한 가지로 잼 — 윈도우 · 리눅스에서 화소까지 같음), 면적은 데이터 자릿수 그대로,\n  층이 많거나(42층) 용도가 여덟을 넘거나 이름이 길어도 글자가 겹치지 않음\n- 엔진: 데모 엔진(연습용 — 색 · 하늘만 바꿈) · Nano Banana 3(요청 꾸러미 · 비용 어림까지, API 호출은 다음 판) ·\n  hy Aerial(깔려 있으면 장면을 넘김). 이번 달 쓴 값 · 한도, 만들기 전 비용 어림\n- 이웃 프로그램: hy Aerial 스케치업 장면(화면 · 흰 모형 · 선 · 깊이 · 매스)과 hy PostFX 가 최근에 연 D5 렌더 폴더를\n  왼쪽 목록에서 바로 엶. 받는 곳(inbox)에 장면 폴더가 오면 열고, 켜져 있을 때 --open 은 그 창으로 넘김\n- 기록: 작업마다 고른 것 · 보낸 내용 · 결과 · 비용을 남기고 다시 열어 이어서. 내 프리셋 저장\n- 화면: 허브와 같은 색 여덟 가지 · Pretendard, 창이 낮으면(노트북 배율 150%) 표제란을 줄인 모양으로\n- 윈도우: 화면 바탕 모양을 Fusion 으로 고정(윈도우 10 · 11 에서 같은 모양), 설정 · 기록 · 받는 곳의 바꿔 끼우기는 백신이 잠깐 잡아도 몇 번 다시,\n  run.bat 은 `py -3` → `python` 순서로 3.11 이상을 찾음. wine 의 윈도우 파이썬 3.12 + 윈도우 PyQt6 로 시험 · 묶음 확인 · 둘러보기를 돌려 봄",
+        "parts": [
+          {
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.1.0.exe.part1",
+            "sha256": "69ea90b698fffc4d7c9fd12c3a4cc5b4049119a4f8dcf21c6ced4092e1d86b14",
+            "size": 47185920
+          },
+          {
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.1.0.exe.part2",
+            "sha256": "68f43f4e82c82dcd6f097c58cff0df90c4c0e6fe7e54934fd239e981b92f892c",
+            "size": 10442562
+          }
+        ],
+        "min_hub": "0.11.0"
+      },
+      "history": [],
+      "name": "hy AI Studio",
+      "type": "exe",
+      "host": {
+        "app": "Windows",
+        "versions": "Windows 10 이상"
+      },
+      "summary": "AI 그림 작업대 — 후보정 · 다이어그램 · 매스 스터디 · 렌더를 칩으로 고르고, 보내는 내용을 확인한 뒤 여러 안을 만들어 견줌",
+      "description": "Nano Banana 3(Gemini API)로 건축 그림을 만드는 작업대의 뼈대. 모드 넷 — 후보정(렌더는 그대로 두고 분위기 · 점경만), 다이어그램, 매스 스터디(흰 모형에서 대안 여러 장), 렌더(스케치업 화면을 완성된 그림으로). 프롬프트를 치는 대신 칩을 고르면 프롬프트 엔진이 '바꿀 것 · 유지 · 피할 것'으로 정리해 표제란(확인 카드)에 보여 주고, [보내는 내용]에서 AI 에 나갈 글 · 그림을 그대로 확인한 뒤 만든다. 결과는 A안 · B안 … 시안 띠로 원본과 밀기 · 나란히 견주고, 고르기 · 저장 · hy PostFX 로 보내기 · 이어서 다듬기(다른 모드로 넘김). 면적표 · 수직 조닝 · 매스 프로세스는 AI 가 아니라 건물 데이터(building.json)로 직접 그려 숫자가 정확하고 PNG + SVG 로 남는다. hy Aerial 스케치업 장면과 hy PostFX 의 최근 D5 렌더 폴더를 목록에서 바로 열고, 받는 곳(inbox)으로 온 장면을 연다. 0.1.0 은 뼈대 — 데모 엔진(연습용)과 데이터 다이어그램이 끝까지 돌고, Nano Banana 3 API 호출 · LLM 대화 연결 · 스케치업/캐드에서 건물 데이터 보내기는 다음 판. API 키는 설정 파일이 아니라 이 PC 에서만 풀리는 keys.dat 에 둔다.",
+      "category": "composite",
+      "install": {
+        "entry": "hy_ai_studio.exe"
+      },
+      "user_data": [
+        "%APPDATA%\\hy\\ai_studio",
+        "%LOCALAPPDATA%\\hy\\ai_studio"
+      ],
+      "requires": [],
+      "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/icon.png"
+    },
+    {
       "id": "hy-arrow",
       "stable": {
         "version": "2.1.0",
