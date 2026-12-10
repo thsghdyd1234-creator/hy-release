@@ -170,22 +170,22 @@
       "id": "hy-ai-studio",
       "stable": null,
       "test": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "date": "2026-12-10",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.2.0.exe",
-        "sha256": "797e2f1dc714aca311fb6806d58e3935d8e8162aa1a70fc6242a37e281a0221e",
-        "size": 57730996,
-        "notes": "Nano Banana 3 API 연결 + 레이어 (호용 'nano banana 3 는 오브젝트가 레이어로 분리돼서 그림자도 변하던데' → '그런 기능을 원활하게 해서 가져가자')\n- Nano Banana 3 로 실제로 만듦 — 구글 Gemini Interactions API(gemini-nano-banana-3). 설정에 API 키를 넣으면 바로,\n  없으면 표제란에 [설정에서 키 넣기]. 쉬어 가며 세 번까지 다시 · 오류는 한 줄 한국어(키 · 결제 · 할당량 · 안전 기준 · 마스크 · 서버)\n- 레이어 창 (결과 · 원본 아래 [레이어] · Ctrl+L):\n  - 나누기: 3 ~ 6장, 나눌 것을 적으면 그 차례로 (예: 건물, 사람, 나무). 바탕은 물체를 지우고 가려졌던 뒤를 채운 것\n  - 옮기기: 물체를 눌러 끌기 · Shift 가로세로 · 방향키 1칸. 옮기면 아래 띠에 [그림자 · 빛 맞추기] —\n    옛 자리 그림자는 지우고 새 자리에 그림자 · 반사를 다시 그림. 그림자는 '○○ 그림자 · 빛' 레이어로 주인 바로 아래에 붙어 같이 움직임\n  - 상자로 떼기: 물체를 상자로 감싸면 그 물체만 새 레이어로, 빈 자리는 뒤를 채움\n  - 칠해서 바꾸기: 칠한 곳만 적은 대로 (재질 · 색 hex · 지우기), 칠한 곳 밖은 원본 화소 그대로. 고른 레이어만 고침\n  - 레이어 목록(보이기 · 이름 · 순서 · 지우기) · 되돌리기 30번 · 버튼마다 그 일의 값 · 이번 달 한도 확인\n  - PSD 저장(이름 · 순서 · 숨김 그대로, 한글 이름) · 합친 그림 · 레이어마다 PNG · 합친 그림을 새 원본으로\n  - 키가 없으면 데모 엔진(색 차이로 대충 나눔)으로 흐름을 눌러 볼 수 있음\n- 창이 좁으면 [레이어]는 ⋯ 메뉴 안으로\n- 시험: 가짜 Gemini 서버(요청 모양 · 다시 하기 · 오류 · 마스크 규칙 · 나누기 · 떼기)와 PSD 읽어 되맞추기, 둘러보기 56가지",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.3.0.exe",
+        "sha256": "c16445ca5b3f0ebbd93b9b4a5ef4e021531917c14a298f1d7b060320e29eea7c",
+        "size": 57739559,
+        "notes": "원본 바꾸기 쉽게 (호용 '이거 이미지 변경 용이하게 만들자')\n- 원본 이름 옆 [바꾸기] — 다른 그림 · 폴더 고르기, 클립보드 그림 붙여넣기, 같은 폴더 이전 · 다음, 최근 원본 8개.\n  다이어그램에서 원본이 없으면 [참조 그림 넣기].\n- 같은 폴더 이전 · 다음 그림: 이름 옆 ‹ › · PgUp/PgDn (이름의 숫자까지 따져 차례로, 끝에서 돌아감) · 몇째인지 '3/12'.\n- Ctrl+V — 캡처한 그림이나 탐색기에서 복사한 그림 파일을 바로 원본으로 (글 칸에서는 그대로 붙여넣기).\n- 창에 그림을 끌어 오면 '놓으면 원본을 바꿔요' 안내.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.2.0.exe.part1",
-            "sha256": "c0f30e050a0f33c1dbc3d43544e714b70b8f5b07496b0b8854e7082f49460238",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.3.0.exe.part1",
+            "sha256": "0485a0fe70bceb434c3c2c728d258d608a3ef5fce88fe512a4358918d2a06118",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.2.0.exe.part2",
-            "sha256": "a58cc06eadb271e636e2d270b0e13ddcbfd1806d36105dc9fd60884796e2b70c",
-            "size": 10545076
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.3.0.exe.part2",
+            "sha256": "ac11a28b5b3049e7ade593c303a8b93ee5f725e85b533c4ba7c006153071bcb3",
+            "size": 10553639
           }
         ],
         "min_hub": "0.11.0"
