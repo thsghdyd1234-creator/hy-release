@@ -3135,6 +3135,18 @@
           "1.166.0",
           "1.167.0"
         ]
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe8X7QfHfDNsTMD3R7J",
+        "kind": "code",
+        "by": "git",
+        "title": "Claude 에게 묻기 (HYAI) — 떠 있는 대화 창, 열린 도면을 Claude 가 도구로 읽고 답함 (읽기만)",
+        "first": "2026-12-10",
+        "last": "2026-12-10",
+        "n": 1,
+        "vers": [
+          "1.168.0"
+        ]
       }
     ],
     "hy-color2mat": [
