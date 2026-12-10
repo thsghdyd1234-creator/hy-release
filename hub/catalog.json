@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.168.0",
+        "version": "1.169.0",
         "date": "2026-12-10",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.168.0.exe",
-        "sha256": "8272628afa4eab85a9bba7abb8225e90bdb864d6d92a210b38ee5e804ec2faff",
-        "size": 66873449,
-        "notes": "- **Claude 에게 묻기 (HYAI · 리본 패널 ▾)**: 떠 있는 대화 창 — 패널에 붙지 않아 다른 모니터로 옮겨 둘 수 있고 크기 · 자리는 캐드가 기억. DXF 를 내보내 채팅에 올리지 않아도 열린 도면을 Claude 가 직접 읽고 답함 (호용 2026-12-10).\n  읽는 것: 도면 정보 · 도곽(층 · 축척) · 실과 면적 지정(층 · 역할 · 둘레) · 면적 요약(건폐율 · 용적률) · 문 · 창(일람표 기호) · 레이어 · 블록 · 고른 객체, 그림으로 지금 화면 · 도곽 한 장. 이 판은 읽기만 — 도면은 바뀌지 않음.\n- API 키는 hy AI Studio 와 같은 파일(이 PC · 이 사용자 DPAPI) — 한쪽에 넣으면 둘 다 씀. 모델 Sonnet 5.5 / Haiku 5.5, 이번 대화 · 이번 달 쓴 값을 원으로. 그림 보기는 설정에서 끌 수 있음.\n- 캐드가 명령 중이면 끝날 때까지 잠깐 기다렸다 읽음. 보내다 실패하면 말을 입력 칸에 되돌려 다시 보낼 수 있음.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.169.0.exe",
+        "sha256": "43a323a8f259c71488bc35e9bfdb1524eaba7f5ae45ee36d893c4d39a1d698f9",
+        "size": 66881853,
+        "notes": "- **Claude 창에 물어볼 범위**: 창 위 '범위' 줄 — [층 ▾](그 층 도곽들 · 도곽 탭에서 정한 층) · [도곽 ▾](한 장) · [영역 지정](캐드에서 두 구석 — 창은 그대로 두고 도면으로 초점만) · [고른 객체](골라 둔 것이 있는 곳) · [전체로].\n  범위를 정하면 실 · 면적 지정 · 문 · 창 · 도곽 목록을 그 범위로 걸러 읽고, 새 도구 '범위 그림'으로 그 범위만 봄 (호용 2026-12-10). 넓게 물을 땐 범위 없이 — Claude 가 도곽으로 층을 찾아 봄.\n- 다른 도면으로 바뀌면 범위는 '전체 도면'으로 돌아감.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.168.0.exe.part1",
-            "sha256": "cd2840d1cbd21be330738af02fb62c8dd11bcc35e2bfaa7f0a98dd42ebb31e84",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.169.0.exe.part1",
+            "sha256": "34a9f47b95b61f7ecab5f71b59480af48faec64045d4e65db00c3041bbf511d3",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.168.0.exe.part2",
-            "sha256": "91b49760c4802095f22b304f156962f588ac02f4043bb1a8fd2800199efac892",
-            "size": 19687529
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.169.0.exe.part2",
+            "sha256": "a8d187f0091cdb4825b840c139d35ce7e7c3dc4e0b5e478ee53648ff0c78d5d3",
+            "size": 19695933
           }
         ],
         "min_hub": "0.11.0"
