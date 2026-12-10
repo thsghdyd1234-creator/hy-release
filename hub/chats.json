@@ -3877,6 +3877,18 @@
           "0.5.0",
           "0.6.0"
         ]
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe8PVmRmMqsknnYaaL3",
+        "kind": "code",
+        "by": "git",
+        "title": "처음 등록 · 워크스페이스 ID · 보내는 내용 고치기 · 깨진 JSON 다시 받기",
+        "first": "2026-12-10",
+        "last": "2026-12-10",
+        "n": 1,
+        "vers": [
+          "0.6.1"
+        ]
       }
     ]
   }
