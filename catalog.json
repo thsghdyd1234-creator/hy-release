@@ -170,22 +170,22 @@
       "id": "hy-ai-studio",
       "stable": null,
       "test": {
-        "version": "0.7.0",
+        "version": "0.8.0",
         "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.7.0.exe",
-        "sha256": "35e6cd7e633eef9b2b3a62ceb0771a62da21622dbcc839caedf177b71c71c787",
-        "size": 57842215,
-        "notes": "- 다이어그램 생성기 '만드는 법'에 **나노 SVG** — 나노바나나 3 레이어 SVG(svg_layering)로 그려요. 묶음 · 글자가 살아 있는 SVG 와 미리보기 PNG 를 같이 받고, 저장하면 SVG 도 같이 남아요.\n  크기는 2K 까지(더 크게 골라도 2K) · 한 장 약 $0.12(어림). 질감 · 사진 같은 부분은 SVG 안에 그림으로 박힐 수 있어 보내는 글 끝에 '평평한 벡터로' 한 줄을 붙여요(보내는 내용에서 지울 수 있어요).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.8.0.exe",
+        "sha256": "8cd0f16d61a9d2e9aba01c34d95258868ab220a2b958e93f9796494b7c5789ef",
+        "size": 57850384,
+        "notes": "- **프롬프트 묶음** — 완성된 프롬프트 여럿을 한 번에 붙여 넣으면(구분선 `---` 이나 `[제목]` · `# 제목` 줄로 나뉜 글) 하나씩 떼어 **한 장에 하나씩** 그려요.\n  말로 부탁하기에 붙여 넣어도, 보내는 내용에 붙여 넣어도 돼요. Claude 를 거치지 않고(크레딧이 안 듦) 붙여 넣은 글 그대로 보내요 — 제목 줄만 떼고, 장수는 묶음 수(12개까지).\n  종류 · 스타일 칩과 구상은 안 쓰고 만드는 법 · 크기 · 비율만 따라요. 나노 SVG 면 글마다 '평평한 벡터' 줄을 붙여요. 결과마다 그 프롬프트 제목이 붙고, '새 대화'로 묶음을 내려놓아요.\n  (0.7.0 까지는 묶음 전체가 한 글로 나가 첫 프롬프트 장면 하나만 나왔어요.)",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.7.0.exe.part1",
-            "sha256": "46964c39ce5827c4509775abc68edc1b107701b40e87fa9d9f3601b1ccfe6865",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.8.0.exe.part1",
+            "sha256": "ecc896521a9da40d52499773f4e77082663315b3ca1c9b0dc820f4fb6377fa0b",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.7.0.exe.part2",
-            "sha256": "744d2df53d9409c6cf9a90fb6f5fb8645751ebcb861acaec9f64325a37b54662",
-            "size": 10656295
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.8.0.exe.part2",
+            "sha256": "d316ce228543a71897ba3a241354cde406c0fd16522d37f5796eda5650c752e1",
+            "size": 10664464
           }
         ],
         "min_hub": "0.11.0"
