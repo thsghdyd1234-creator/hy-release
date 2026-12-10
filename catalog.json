@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "tools": [
     {
       "id": "ai2ps",
@@ -170,22 +170,22 @@
       "id": "hy-ai-studio",
       "stable": null,
       "test": {
-        "version": "0.6.1",
-        "date": "2026-12-10",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.6.1.exe",
-        "sha256": "4b8d10a6a055c1877a6408d9904045a21a4cc163410b25b7a546c8378b5bda00",
-        "size": 57835550,
-        "notes": "Claude 오류 (400) 'This API key is not scoped to a workspace' 고침 (호용 — 키를 넣고 처음 보냈을 때)\n- Console 에서 범위를 '조직 전체'로 만든 키는 어느 워크스페이스로 보낼지 함께 알려 줘야 해요.\n  설정 › AI 엔진에 'Claude 워크스페이스 ID' 칸을 더했어요 — Console › 설정 › 워크스페이스의 ID(wrkspc_…)를 넣으면 보낼 때마다 같이 보내요.\n- 칸은 보통 비워 둬요. 키를 만들 때 범위를 워크스페이스(Default)로 골랐으면 필요 없어요.\n- 이 오류가 뜨면 영어 대신 무엇을 하면 되는지 한국어로 알려 줘요. ID 가 틀렸을 때도요.\n\n'보내는 내용'을 고칠 수 있어요 (호용 '이거 수정이 안 돼')\n- [보내는 내용] 창의 글을 바로 고치고 [이 글로 두기] → [만들기] 때 고친 글이 그대로 나가요 (Nano Banana · SVG 생성 모두, 시안마다 따로).\n- [처음 글로]로 되돌리고, 칩 · 말로 부탁하기를 바꾸면 고친 글은 내려놓고 알려 줘요. 기록의 '그때 보낸 내용'에 '고친 글'로 보여요.\n\nClaude 답이 JSON 으로 안 읽힐 때 ('… delimiter' 오류)\n- 구상까지 쓰면 답이 길어 중간에 잘렸어요 — 답 길이 한도를 1,800 → 4,096 토큰으로 올렸어요.\n- 그래도 깨진 답이 오면 Claude 에게 한 번만 바로잡아 달라고 다시 물어요 (그림은 다시 안 보냄 · 값은 장부에 같이).",
+        "version": "0.7.0",
+        "date": "2026-12-11",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.7.0.exe",
+        "sha256": "35e6cd7e633eef9b2b3a62ceb0771a62da21622dbcc839caedf177b71c71c787",
+        "size": 57842215,
+        "notes": "- 다이어그램 생성기 '만드는 법'에 **나노 SVG** — 나노바나나 3 레이어 SVG(svg_layering)로 그려요. 묶음 · 글자가 살아 있는 SVG 와 미리보기 PNG 를 같이 받고, 저장하면 SVG 도 같이 남아요.\n  크기는 2K 까지(더 크게 골라도 2K) · 한 장 약 $0.12(어림). 질감 · 사진 같은 부분은 SVG 안에 그림으로 박힐 수 있어 보내는 글 끝에 '평평한 벡터로' 한 줄을 붙여요(보내는 내용에서 지울 수 있어요).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.6.1.exe.part1",
-            "sha256": "391dcfaa6f0dbbd910f631aa120b8171c2077eae2cb3d29f51de7f3b48dbbf3c",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.7.0.exe.part1",
+            "sha256": "46964c39ce5827c4509775abc68edc1b107701b40e87fa9d9f3601b1ccfe6865",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.6.1.exe.part2",
-            "sha256": "e92bccf915dd57f4deb52d5ae071bbe93184afa7e25a035b59aacbbf727c1fad",
-            "size": 10649630
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.7.0.exe.part2",
+            "sha256": "744d2df53d9409c6cf9a90fb6f5fb8645751ebcb861acaec9f64325a37b54662",
+            "size": 10656295
           }
         ],
         "min_hub": "0.11.0"
