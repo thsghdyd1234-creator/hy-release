@@ -170,22 +170,22 @@
       "id": "hy-ai-studio",
       "stable": null,
       "test": {
-        "version": "0.11.0",
+        "version": "0.11.1",
         "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.0.exe",
-        "sha256": "f5414267b57023ade11b4f2c8b2f60367efd4dd525da2f7a86cd98a7a6f55ef5",
-        "size": 58034652,
-        "notes": "**그림 → SVG** (호용 '이미지 트레이싱과 벡터로 바로 생성은 엄연히 다르고 굉장한 차이' — 만든 그림을 나노바나나에게 벡터로)\n- 결과 아래 **[SVG로]**(다이어그램 · 다이어그램 생성기 — 다른 탭은 ⋯ 메뉴의 'SVG로 바꾸기…'): 그 그림을 SVG 로 바꿔 바로 옆 새 장(A-2 …)으로 붙여요. 원래 장은 그대로예요.\n  - **나노 벡터 — 다시 그리기**: 나노바나나 3가 그림을 보고 진짜 벡터(선 · 도형 · 이름 붙은 묶음 · 고칠 수 있는 글자)로 다시 그려요.\n    보통 몇 분 · 2K 한 장 약 $0.17 어림 · 다시 그리는 거라 작은 부분이 움직이거나 단순해질 수 있어요. '덧붙일 말'(예: 글자는 한국어 그대로)을 같이 보낼 수 있어요.\n  - **그림 따기**: 이 앱이 색마다 레이어로 따요 — 몇 초 · 값 없음 · 모양은 그림 그대로 · 글자는 도형.\n  - 새 장에는 그 SVG 의 실제 모습이 보이고(나노 벡터 = 나노바나나가 준 미리보기), 원래 장과 밀기 · 나란히로 견줄 수 있어요.\n\n**나노 벡터** (예전 '나노 레이어')\n- 다이어그램 생성기 '나노 SVG' 를 설정 › '나노 SVG 만드는 법' › **나노 벡터**로 고르면 그린 그림을 같은 방식으로 다시 그려 받아요 — 생각 수준 HIGH ·\n  '촘촘한 벡터 디테일 · 비트맵을 박지 말 것' 부탁을 넣었어요(구글 · ComfyUI 안내가 권하는 것). 부분 수정의 '고친 뒤 다시 SVG' 도 같아요.\n- 결과 장에는 나노바나나 미리보기(SVG 의 진짜 모습)가 보이고, 처음 그린 그림은 따로 남겨 견줘요(.raster.png).\n- 예전 설명('단순해지기 쉬움 · 레이어 SVG')을 바로잡았어요 — 평평한 그림은 진짜 경로로 다시 그려요. 사진 같은 부분만 비트맵으로 박힐 수 있어요.\n\n**SVG 세기**\n- SVG 를 만들 때마다 **벡터 경로 · 박힌 비트맵(넓이 몫) · 글자 수**를 장 설명과 알림에 보여요. 비트맵이 그림의 30% 넘게 박혀 오면 알려요\n  (그 부분은 일러스트에서 선 · 색을 못 고쳐요).\n\n고침\n- 나노바나나가 미리보기만 주고 SVG 를 안 준 경우에도 든 값을 기록해요 (예전엔 빠졌음).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.1.exe",
+        "sha256": "de3def59d587a4fdc6052f52942c6e33a7c3e451466d6771a2a9218f4b19fb0a",
+        "size": 58039335,
+        "notes": "- 나노 벡터(그림 → SVG)가 \"input token count exceeds … (131072)\" 400 오류로 멈추던 것 — svg_layering 은 입력 그림을 화소 수로 토큰을 세서 긴 변 2048 그림(약 135,000 토큰)이 한도를 넘었음.\n  보내는 그림을 180만 화소 안으로 줄여 보내고(2048 × 1152 → 약 1788 × 1006), 그래도 넘으면 오류 글의 숫자로 비율을 셈해 더 작게 한 번 더 보냄.\n- 이렇게 거절된 요청은 값을 기록하지 않음 (구글이 처리 전에 거절 — 과금 없음).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.0.exe.part1",
-            "sha256": "8d7307b33ff06df5b2839fae6fb7c75a5708def235be8969ce85dcbb73775fbd",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.1.exe.part1",
+            "sha256": "f1165d05b5c30dffafa9bd1ad32808e56d0d5c39f3c9ec9f34bcf5e3e75b4ca1",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.0.exe.part2",
-            "sha256": "7f27232e8668bdfd520ecd3e7b96145314c8f0bc30f32ef75898c9b3ca362f57",
-            "size": 10848732
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.1.exe.part2",
+            "sha256": "8c244bd9c6d4282828c17dbcc2d109423502b965d3338e13b637be812c97b900",
+            "size": 10853415
           }
         ],
         "min_hub": "0.11.0"
