@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.172.0",
+        "version": "1.173.0",
         "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.172.0.exe",
-        "sha256": "0a347f08800feaa6a3e1576be601b474fbe4eef6f3f43fad25c2e57537063d71",
-        "size": 66933958,
-        "notes": "- **작게 고른 영역은 둘레도 읽음** (호용 2026-12-11 '선택영역으로 주방만큼의 네모만 잡긴했는데 주변 맥락을 읽진 않은거야'): Claude 창에서 [영역 지정] · [고른 객체]로 범위를 잡으면 범위 안과 함께 사방 둘레(긴 변 × 1.2, 8 ~ 30 m)를 읽어 첫 질문 앞에 붙임 — 범위 밖 실 이름 · 글자 · 면적 지정 실 · 문 · 창 · 블록을 범위에서 본 쪽(왼쪽 · 위 …) · 거리와 함께.\n- 범위 그림도 둘레까지 그리고 고른 범위는 파란 점선 네모로. 선 · 블록 좌표(read_geometry)는 범위 밖 3 m 까지 읽어 바로 밖 벽 · 문 · 출입구를 앎.\n- Claude 에게: 이 영역이 어느 실의 어느 부분인지 · 출입 · 동선은 둘레에서 먼저 확인하고 '가정'으로 넘기지 말 것, 가구 · 선은 범위 안에만.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.173.0.exe",
+        "sha256": "a203a68fbcba9d9e3525d82d59cb97c3cd3e263983e40b07b8aee67d612a5b24",
+        "size": 66934806,
+        "notes": "- **맥락 = 그 층 도곽** (호용 2026-12-11 '그 층 도곽 지정, 영역 지정으로 하는 게 낫지 않나'): Claude 창에서 [영역 지정] · [고른 객체]로 잡은 범위가 모형 공간 도곽 안이면, 둘레(8 ~ 30 m) 대신 그 도곽(그 층 평면) 한 장 전체를 맥락으로 읽음 — 범위 = 그릴 곳, 도곽 = 읽을 곳. 범위 줄에 '· 도곽 A-101 1층 평면도 (1층) 안'.\n- 범위 그림도 그 도곽 한 장 + 고른 범위 파란 점선. 도곽 밖에서 고르면 예전처럼 둘레.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.172.0.exe.part1",
-            "sha256": "3683369a69234578686e1a63b62f6340bd96f047a5c4e59ef1671fd58b8f4293",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.173.0.exe.part1",
+            "sha256": "b58eb28c62fa4c932f51bb07a4e952f46b4f8fd6c79d42492a6a4d445c25c1e9",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.172.0.exe.part2",
-            "sha256": "69b2bf3f24817def56dfd690fee68d981e9b81d28ddd0660431e52b0dbd05f1b",
-            "size": 19748038
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.173.0.exe.part2",
+            "sha256": "de68c86bcdb850b702059dad1230db61dfb866e2c948ab56724e128c3e99669a",
+            "size": 19748886
           }
         ],
         "min_hub": "0.11.0"
