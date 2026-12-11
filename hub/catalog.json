@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.177.0",
+        "version": "1.178.0",
         "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.177.0.exe",
-        "sha256": "3c75e45946ab424df8a2b201b4ae204b78b7245fc43108a7b29a3449bcff15c3",
-        "size": 67125130,
-        "notes": "- **코어 판단** (호용 '코어는 너가 판단할 수 있지 않나'): 실 자동으로 찾기에서 계단실 · EV 옆에 붙어 이어진 이름 없는 칸은 안의 그림으로 이름을 정함 — 변기 · 세면기 꼴(둥근 닫힌 선 · 위생기구 블록)이 든 칸 = **화장실**, 칸을 가로지르는 X 표시 = **샤프트**(용도 코어). 짐작한 실이라 켜진 채로 들어가고, 이름 칸에서 바꿀 수 있음.\n- 탕비실 · 샤워실처럼 위생기구가 든 큰 칸(30 ~ 60㎡)은 이름은 안 정하고 그 너머 화장실까지 코어를 이어 감. 코어 밖 칸(집 주방 개수대 등)은 예전처럼 추천 이름만.\n- 문 없이 닫힌 가는 칸 · 작은 칸도 X 표시가 있고 코어 옆이면 샤프트로 읽음 (예전엔 기둥 · 가구처럼 건너뜀).\n- 보내 준 평면: 이름 없는 공간 44 → 28 — 화장실 15 · 샤프트 11.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.178.0.exe",
+        "sha256": "ce3889026d8ea859b34cc707202ed8e28df597e776bb62c056cd0238d09e13f2",
+        "size": 67130320,
+        "notes": "- 면적 [실 자동으로 찾기] 범위를 도곽으로 (호용 '도곽 지정으로 하는 편이 낫지 않겠어? 어차피 도곽에 층 정보가 들어 있잖아'): 범위 처음 값 = [도곽 고르기] — 캐드에서 도곽을 골라요 (여럿이면 층마다 한 장 · 아래층부터 · 층 이름 그대로, 미리 골라 두면 바로 읽음). [이 층] · [모든 층]은 그대로, 영역 찍기는 범위 칸에서 빼 도곽이 없을 때 쓰는 작은 단추로.\n- 큰 화면 (호용 '이 화면 자체를 큰 탭에서'): 면적 창(HYAREAW)에 [실 찾기] 탭 — 왼쪽 큰 미리보기 · 오른쪽 범위 · 목록. 패널 카드의 [크게 보기]로 열어요. 패널과 창은 같은 결과를 나눠 써요 (적은 이름 · 켬 · 경계 그대로). 캐드에서 찍는 동안(도곽 고르기 · 영역 · 경계 · 풀 곳)은 창이 숨었다가 다시 떠요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.177.0.exe.part1",
-            "sha256": "cb7049bba70cb8aaf0e996dc1e24998c64253def0e20faba6cacbcb20f5328dc",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.178.0.exe.part1",
+            "sha256": "914aad460da17228a9f7f800445047ec4a4ec0f0cb632022941d608ece45dc10",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.177.0.exe.part2",
-            "sha256": "d389fdbbec3f7a42961230784a686ef542b6c2b98dc9506ee46d54e4e81d0eeb",
-            "size": 19939210
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.178.0.exe.part2",
+            "sha256": "4b8e98071f7391439fabd3af4b00feda7c588e0777bd9d443209ab14519bc553",
+            "size": 19944400
           }
         ],
         "min_hub": "0.11.0"
