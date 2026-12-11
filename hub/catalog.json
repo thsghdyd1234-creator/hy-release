@@ -1817,12 +1817,12 @@
       "id": "hy-mark",
       "stable": null,
       "test": {
-        "version": "0.5.0",
+        "version": "0.5.1",
         "date": "2026-12-12",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-mark/hy-mark-0.5.0.zip",
-        "sha256": "e855686ea98e9b2b58639d23268cc582e1528cca12a6338a8ab68906e1e36d92",
-        "size": 82124,
-        "notes": "- 축열 모양 '띠' 추가: 축선 끝에서 축선을 따라 내려오는 굵은 칠 막대. 막대 한쪽 변이 축선에 딱 붙는다 (세로 축선은 오른쪽, 가로 축선은 아래쪽). 번호는 축선 끝 너머, 막대 가운데에 맞춰 놓인다\n- 양끝 · 방사형 · 옆 축선 기호 돌림에도 그대로 쓴다. 축선이 짧으면 막대도 짧아져 축선을 넘지 않는다"
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-mark/hy-mark-0.5.1.zip",
+        "sha256": "025c3ea1d9007d889c6e7793994be0dcb275ae28831246513407de090c804088",
+        "size": 82318,
+        "notes": "- 띠: 번호를 막대 옆에 놓는다 (세로 축선은 막대 오른쪽, 가로 축선은 막대 아래). 번호 머리를 축선 끝에 맞춘다 — 0.5.0 은 축선 끝 너머에 있었다\n- 방사형의 비스듬한 축선은 막대 옆에 번호 가운데를 둔다"
       },
       "history": [],
       "name": "hy 축열",
