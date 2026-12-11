@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.176.0",
+        "version": "1.177.0",
         "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.176.0.exe",
-        "sha256": "a22d31dfa05c0ea236ae07b34c255ae422e06b04c3e2f78943c0e7182f059364",
-        "size": 67121532,
-        "notes": "- **면적 자동 산정** (호용 2026-12-11 '면적 찾기는 거의 자동화 · 말을 주고 받지 않더라도 기능만으로 · 못 읽는 영역은 화면에 보여 주고'): YGN 패널 [층 · 면적] › 면적 보기의 '실 자동으로 찾기' — [실 찾기] 한 번이면 도곽 안 벽 · 창 · 문 선과 실 이름 글자를 읽어 실마다 둘레 · 넓이를 찾음. 문 자리 · 열린 곳은 스스로 막고(초록 · 주황 선), 이름 글자가 없는 닫힌 칸은 '이름 없음 1, 2 …'로 따로 보여 줌.\n- 범위: **이 층**(화면 가운데 도곽) · **모든 층**(층마다 대표 도곽 — 층마다 장 칩) · **영역 찍기**. 결과는 카드의 도면 미리보기 + 목록, 캐드 화면에도 같은 색 그림(도면은 안 바뀜).\n- **이름 없는 공간 손보기** (호용 '이름 정해주는 란에 가져다 대면 도면 미리보기에서 면적 하이라이트'): 줄마다 이름 칸 — 줄에 올리거나 칸에 들어가면 미리보기 · 캐드 화면에서 그 공간이 밝아지고, 작게 보이는 칸은 미리보기를 그리로 키움. 이름을 적고 Enter = 다음 이름 없는 공간으로. 추천 이름 칩(화장실 · 복도 · 창고 …), 같은 크기 칸은 '번호 올려 모두'(점포 1 → 점포 2 …) · '모두 같은 이름'. 미리보기에서 칸을 누르면 그 줄의 이름 칸으로.\n- 틀린 곳 고치기: [이름 아님](그 글자 빼기) · [경계 긋기](캐드에서 두 점) · [막은 곳 풀기] · 켬/끔 · [고친 것 지우기]. 보이드 · OPEN 이름은 찾되 꺼 둠(켜면 넣음).\n- [도면에 넣기] = 켠 실을 보통 YGN 면적 글자로(이름 · 둘레 — [층] · 면적표 · 법규 · 엑셀 그대로), U 한 번. 넣은 뒤 다시 찾으면 '이미 있는 실', 도면을 고쳐 넓이가 달라진 실은 '바뀐 실' → 그 글자의 넓이만 고침. 도면을 고치면 저절로 다시 읽음(빠른 도면만 · 아니면 알림).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.177.0.exe",
+        "sha256": "3c75e45946ab424df8a2b201b4ae204b78b7245fc43108a7b29a3449bcff15c3",
+        "size": 67125130,
+        "notes": "- **코어 판단** (호용 '코어는 너가 판단할 수 있지 않나'): 실 자동으로 찾기에서 계단실 · EV 옆에 붙어 이어진 이름 없는 칸은 안의 그림으로 이름을 정함 — 변기 · 세면기 꼴(둥근 닫힌 선 · 위생기구 블록)이 든 칸 = **화장실**, 칸을 가로지르는 X 표시 = **샤프트**(용도 코어). 짐작한 실이라 켜진 채로 들어가고, 이름 칸에서 바꿀 수 있음.\n- 탕비실 · 샤워실처럼 위생기구가 든 큰 칸(30 ~ 60㎡)은 이름은 안 정하고 그 너머 화장실까지 코어를 이어 감. 코어 밖 칸(집 주방 개수대 등)은 예전처럼 추천 이름만.\n- 문 없이 닫힌 가는 칸 · 작은 칸도 X 표시가 있고 코어 옆이면 샤프트로 읽음 (예전엔 기둥 · 가구처럼 건너뜀).\n- 보내 준 평면: 이름 없는 공간 44 → 28 — 화장실 15 · 샤프트 11.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.176.0.exe.part1",
-            "sha256": "f04d125b7fd139b68ae2a780c64123233a3251289eb3bfb824762b3add08926f",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.177.0.exe.part1",
+            "sha256": "cb7049bba70cb8aaf0e996dc1e24998c64253def0e20faba6cacbcb20f5328dc",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.176.0.exe.part2",
-            "sha256": "8400dc22aa94bbd491a95502aade2dc5fbaa4a33440f658924ec7b31d4c25859",
-            "size": 19935612
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.177.0.exe.part2",
+            "sha256": "d389fdbbec3f7a42961230784a686ef542b6c2b98dc9506ee46d54e4e81d0eeb",
+            "size": 19939210
           }
         ],
         "min_hub": "0.11.0"
