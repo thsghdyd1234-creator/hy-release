@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.181.0",
+        "version": "1.181.1",
         "date": "2026-12-12",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.181.0.exe",
-        "sha256": "c08ffb012ddaf1dbe2c44e5d3dfd631c8f354a1b2526fe3074ab2980b552bc94",
-        "size": 67156900,
-        "notes": "- 용도별 해치에 YGN 해치 라이브러리 무늬 (호용 '칠 해치가 아니어도 우리 해치 라이브러리 안에 거 쓸 수 있나'): 무늬 칸 맨 아래 [라이브러리…] → 찾기 · 분류 칩 · 썸네일 격자(해치 탭과 같은 그림)에서 고르면 그 용도의 무늬로. 크기는 해치 탭과 같은 기준(무늬 기본 실제 크기 · 종이 크기), 무늬 파일은 해치 탭처럼 캐드 지원 경로에 써 둠. 못 찾으면 칠로 넣고 알림.\n- 용도 칩 끝에 '+ 용도' (호용 '용도에 + 두고 직접 우리가 용도를 생성할 수도 있게'): 누르면 이름 칸 — Enter 로 새 용도를 목록에 (다음 도면에도 남음), 고른 실이 있으면 그 실에 바로 넣음, Esc = 그만. 아직 쓴 실이 없는 직접 만든 용도는 칩 오른쪽 클릭으로 목록에서 빼요.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.181.1.exe",
+        "sha256": "1562d12d892b1ae6e928eb0e6058d6c3a7ef36516a103e6eb8a9ad4b108953c4",
+        "size": 67159628,
+        "notes": "- 용도별 해치가 '맨 위 하나만' 들어가던 것 (호용 '지금 맨 위에거 하나만 작동하고 있는거 같아'): 표에서 줄을 하나 눌러 둔 채 [용도별 해치 넣기]를 누르면 그 실에만 넣었음. 이제 [용도별 해치 넣기] · [해치 지우기]는 늘 보이는 실 모두, 고른 실만은 그 아래 '고른 실 N개에만 넣기' · '고른 실 N개만 지우기' 줄(고른 실이 있을 때만)로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.181.0.exe.part1",
-            "sha256": "b74a814966941765eeb2f9caa59ee4ed554f34897249b2bf217209566756c283",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.181.1.exe.part1",
+            "sha256": "c39ce8badba07380f73066c98d6c38ef6521543d6b7821aedddf29708a52dd98",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.181.0.exe.part2",
-            "sha256": "23158f8284276fee9f50e52f501d052a426c1a3e5240ea848bc5c5463d77bd40",
-            "size": 19970980
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.181.1.exe.part2",
+            "sha256": "c6cfeb8a9d8e8285c5317fe44ae2ce911a0d374dfdd540886b61d496df706893",
+            "size": 19973708
           }
         ],
         "min_hub": "0.11.0"
