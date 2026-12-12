@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.179.0",
-        "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.179.0.exe",
-        "sha256": "e2c490ffc7495a167f122d8ee2c8060372d7d82c9e0f331b57bd471456886643",
-        "size": 67131498,
-        "notes": "- 면적 [실 자동으로 찾기]에 '샤프트 · 보이드 빼기' 체크 (호용 '샤프트같은 보이드 공간은 계산에서 빼기옵션도 두자 체크로 껏다 키기'): 켜면(처음 값) 이름이 샤프트 · PS · EPS · TPS · AD · DS · 승강로 · '…샤프트' · 보이드 · OPEN 인 실은 꺼진 채라 넣지 않아요 (실 면적 · 층 합계에서 빠짐), 끄면 보통 실처럼 넣어요. 다시 읽지 않고 바로 바뀌고, 패널과 면적 창이 같은 값을 써요. 이름 없는 공간에 'PS' 같은 이름을 적어도 같은 규칙. 줄마다 켜고 끈 것은 그대로 이겨요.",
+        "version": "1.180.0",
+        "date": "2026-12-12",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.180.0.exe",
+        "sha256": "7b90f757a3f9ad2bf91b7fd10fc3130c6779fbbe8b281cbfc463579e9a69b5b3",
+        "size": 67153488,
+        "notes": "- 면적 창 오른쪽에 '용도별 해치' (호용 '면적을 정한 뒤 용도 정하잖아 용도별로 일괄해치 넣게도'): 용도마다 한 줄 — 켬 · 색(누르면 색 고르기) · 무늬(칠 · 빗금 · 점 · 콘크리트 …) · 넣은 실 수. [용도별 해치 넣기]는 고른 실(없으면 보이는 실 모두)의 둘레에 해치를 넣어요 — 용도마다 레이어 하나('8_HAT-주거' 처럼 해치 레이어 이름표 + 용도, 색은 레이어 색 · 해치는 색 ByLayer), 투명도(0 · 30 · 50 · 70 %), 맨 뒤로, U 한 번에 되돌림. 다시 넣으면 그 실의 옛 용도 해치를 바꿔요(겹치지 않음). [해치 지우기]는 용도 해치만 지워요. 무늬 크기는 도면 축척에 맞춤. '용도 미정 실도 칠하기' 체크. 모양은 설정에 남아 다음에도 같아요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.179.0.exe.part1",
-            "sha256": "139bf3340750f69cc48d5569331541ae80cae1d7453645f46ab6cb9101c6d0fe",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.180.0.exe.part1",
+            "sha256": "44ed3dc0b55b1f6249248c66a0a693f2b19c6bf02e2acfd181a8b1c5258b1258",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.179.0.exe.part2",
-            "sha256": "ac2d8e41ed4ca4b0a76f8bd714dc61225ca08a78ccc76b634c33cbfb32e56da9",
-            "size": 19945578
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.180.0.exe.part2",
+            "sha256": "9337758b4d8edbd67e668687bed3624d1cfea74f27c9aea1183bd9616c9aae85",
+            "size": 19967568
           }
         ],
         "min_hub": "0.11.0"
