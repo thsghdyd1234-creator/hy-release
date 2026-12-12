@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.185.0",
+        "version": "1.186.0",
         "date": "2026-12-13",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.185.0.exe",
-        "sha256": "1925ae88822e9469ed628e5c91421b082f749888ede8a6ba21977a8bb14289b4",
-        "size": 67183725,
-        "notes": "- 스킵 플로어 FL 찍자마자 미리보기 (호용 '가구나 계단 때문에 경계가 잘 안 찍힐까 걱정'): 칸을 클릭하면 찾은 둘레를 청록으로 칠하고 넓이(㎡)를 알린 채 높이를 물어요. 둘레가 틀렸으면 Esc — 그 칸만 그만두고 다른 자리를 클릭할 수 있어요 (도면은 안 바뀜, 명령 끝은 클릭에서 Enter · Esc).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.186.0.exe",
+        "sha256": "ec7e0fef5cc15508619902934676aaa3fcbcf495480310099466960dfb29e01b",
+        "size": 67228771,
+        "notes": "- 면적 창 [면적표] 탭 (호용 '생성될 면적표를 엑셀처럼 미리보기 — 합치기 · 행 열 변환을 쉽게'): 도면에 들어갈 실별 면적표를 엑셀 칸처럼 미리 봄(열 글자 · 줄 번호 · 묶음 칸 합침). 줄 누르기 = 고르기(Ctrl 더하기 · Shift 이어서) → 캐드 도면에 하이라이트. [합치기] = 고른 줄을 표에서만 한 줄로(도면 실 이름은 그대로 — [나누기]로 풂) · [행 ↔ 열] · 선(모두 · 가로줄만 · 최소) · 줄 간격 · 한 단 줄 수(넘으면 도면에서 옆 단으로) · 표 글자 · 소수 · 평 칸 · 단위 · 쉼표 — 바꾸면 바로 보이고 [도면에 넣기]가 그대로 넣음. 설정 area.table_look.\n- 도면 하이라이트 (호용 '듀얼 모니터 — 이동 · 줌은 어지러우니 하이라이트만'): 실 표 · 면적표 탭에서 고른 실을 캐드 화면에 청록 빗금 + 둘레로 (화면은 안 옮김). 줄 두 번 누르기 = 화면 옮기기는 뺌 — [화면 옮기기] 단추만. 끄기 '고른 실을 도면에 하이라이트'.\n- 라벨 정리 (호용 '도면 글자가 너무 어지러워 — 자리를 잘 잡고 크기를 줄여야'): 실 표 오른쪽 '도면' [라벨 정리] — 실 글자를 실 안 넓은 곳에 서로 안 겹치게 다시 놓고 좁은 실은 글자를 줄임(처음 크기의 절반까지, 그래도 안 들어가면 가장 작게), 지정 글자는 실 글자를 피함 · U 한 번. '라벨에 평 줄도'를 끄면 이름 · ㎡ 두 줄.\n- 면적 창 [면적표 넣기]가 '같은 이름은 한 줄로'를 안 넘기던 것 고침.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.185.0.exe.part1",
-            "sha256": "f380a605ff7454932c67ca28a90fd8157a70b720b2b4160555d60f22d85586b1",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.186.0.exe.part1",
+            "sha256": "d27882485e3dd7f46aca8f5a27aee467463c7d5611b9e3f4080705262b222e7a",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.185.0.exe.part2",
-            "sha256": "319c1a9c2fa6b9efb8263f8c1f0b610abbefdccbba10b70f6d740d049dc85765",
-            "size": 19997805
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.186.0.exe.part2",
+            "sha256": "f5b96fef8c69d1667db3ae7ed9cd9efb4baec22a7f9400ac6e84f03197518a8e",
+            "size": 20042851
           }
         ],
         "min_hub": "0.11.0"
