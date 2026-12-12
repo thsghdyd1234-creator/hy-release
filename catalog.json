@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.184.0",
+        "version": "1.185.0",
         "date": "2026-12-13",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.184.0.exe",
-        "sha256": "80a36788ea2ffe07bc4c3729d5b73878cee00fc9a2dad2783071628fcaa77117",
-        "size": 67180386,
-        "notes": "- 스킵 플로어 (호용 '층고 5000 에서 스킵 플로어를 쓴 경우 그 부분 면적을 찍고 그 높이만큼 띄우게 · 밑은 비울지 바닥이 있는지 선택'): 명령 FL(= HYSKIP) — 그 자리 안쪽을 찍고 바로 높이를 쳐요 (2800 · +2800 · -450 · 2.8m, 캐드 글자는 읽지 않음). F 밑 바닥(처음 값) · V 비움 · S 채움, 이미 있는 스킵 플로어 안을 찍으면 고치기 · E 지우기. 도면엔 출력 안 하는 점선 둘레(레이어 YGN-스킵 플로어)와 이름표 'FL +2800'. [층] 펼친 층 '스킵 플로어' 칸에서 높이 · 밑을 고치고 지울 수 있어요.\n- 동마다 층고 (호용 '분동 층고를 다르게 — 2층 평면도에서 분동을 인식하고 시작 층고도 달라지게'): [층] 높이 칸에 동이 둘 이상이면 동마다 층고 · 바닥 두께 칸 (비우면 층과 같음). 스케치업으로 보낼 때 그 동은 제 층고로 쌓인 높이에서 시작해요.\n- 스케치업 3D: 스킵 플로어 · 층고가 다른 동을 요청 'zones' 로 보내 그 자리 바닥 · 벽 높이를 바꿔 만들어요 (hy 면 치유 0.26 · hy CADPaste 0.41 — 허브에서 같이 업데이트, 옛 판이면 알림만). 스킵 플로어 표시는 벽 · 경계 찾기 · 정리 · DWG · 스케치업 그림에서 빠져요.\n- 아직: 스킵 플로어 · 동 안 계단 · 난간 · 경사로는 높이를 안 옮겨요. 실제 캐드 · 스케치업에서 아직 확인 못 함.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.185.0.exe",
+        "sha256": "1925ae88822e9469ed628e5c91421b082f749888ede8a6ba21977a8bb14289b4",
+        "size": 67183725,
+        "notes": "- 스킵 플로어 FL 찍자마자 미리보기 (호용 '가구나 계단 때문에 경계가 잘 안 찍힐까 걱정'): 칸을 클릭하면 찾은 둘레를 청록으로 칠하고 넓이(㎡)를 알린 채 높이를 물어요. 둘레가 틀렸으면 Esc — 그 칸만 그만두고 다른 자리를 클릭할 수 있어요 (도면은 안 바뀜, 명령 끝은 클릭에서 Enter · Esc).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.184.0.exe.part1",
-            "sha256": "b2e01d2804c9179c14a601753e02b96e85d25b3fcf0ce6743a60cd6a3f7a7ca1",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.185.0.exe.part1",
+            "sha256": "f380a605ff7454932c67ca28a90fd8157a70b720b2b4160555d60f22d85586b1",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.184.0.exe.part2",
-            "sha256": "54aab6d2a0ba24d70ee88e8ce3390107dfbbffb15cecb5ba7848e1189d05225a",
-            "size": 19994466
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.185.0.exe.part2",
+            "sha256": "319c1a9c2fa6b9efb8263f8c1f0b610abbefdccbba10b70f6d740d049dc85765",
+            "size": 19997805
           }
         ],
         "min_hub": "0.11.0"
