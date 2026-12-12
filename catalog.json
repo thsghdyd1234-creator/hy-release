@@ -3260,22 +3260,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.182.0",
+        "version": "1.183.0",
         "date": "2026-12-12",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.182.0.exe",
-        "sha256": "a9b54426b400954e3784d2c67468252cd4d6dbed49940a10b5e61e1b403b2d9c",
-        "size": 67163101,
-        "notes": "- 같은 이름은 한 줄로 (호용 '면적 구획이 다르게 되어 있더라도 이름 합치기 — 쉽게' · '불필요한 실 목록을 줄이기 위함'): 면적 창 오른쪽 '면적표'의 '같은 이름은 한 줄로 (합산)'(처음 켬) — 이름마다 보기에서 같은 이름(끝 번호 빼고) 실은 머리 한 줄(실 n개 · 면적 합)로 접고 ▸ 로 펼침, 실별 면적표도 같은 묶음 안 같은 이름을 '다용도실 (3곳)' 한 줄로(층 칸 = 그 층들). 해치 · 글자 · Ctrl+A 는 접은 실까지.\n- 해치 고른 실만 단추 글을 줄임(잘려 보였음) — '고른 N개만 넣기' · '고른 N개만 지우기'.\n- 이름 하나로 합치기: 이름이 다른 실을 둘 이상 고르면 오른쪽 '고른 실' 아래에 이름 칩 — 하나 누르면(또는 적고 Enter) 모두 그 이름이 되고 이름마다 한 줄로 모임. 구획(둘레)은 그대로, U 한 번.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.183.0.exe",
+        "sha256": "a1754a12ecc187593dcbf8b3e8641fdaf10f90fa6f450f5c8ec49905152ed1bc",
+        "size": 67162623,
+        "notes": "- 스케치업 3D — 벽 · 기둥이 바닥을 파고듦 (호용 '층 바닥 중 벽이 올라가는 부분은 벽을 층 바닥까지 포함시킨 높이로 — 기둥도 바닥 높이 + 기둥 높이'): 내보내기 창 스케치업 칸 · 3D 미리보기 창에 스위치 '벽 · 기둥이 바닥을 파고듦 (외벽에 바닥 띠 없음)'(처음 켬). 켜면 바닥에서 시작하는 벽 · 기둥은 바닥 두께 밑부터 한 덩어리, 바닥 슬래브는 벽 · 기둥을 뺀 자리만 — 외벽에 층마다 생기던 바닥 띠 경계가 없어져 재질 입히기 · 렌더가 편해요. 끄면 예전(슬래브가 벽 밑을 지나감). 계산은 스케치업 hy 면 치유 0.25 · hy CADPaste 0.40 (허브에서 같이 업데이트 — 옛 판이면 예전처럼).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.182.0.exe.part1",
-            "sha256": "0158b2cd9c4a1e26275d18918f11cf1b50d22e6f234730d6cf882d7357b2e6b5",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.183.0.exe.part1",
+            "sha256": "4c060283e78289c120eede6bfea9b093fe90a58570566dc7129152c3c4eeb8f2",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.182.0.exe.part2",
-            "sha256": "3512dcab094a30fa0ae2b0d4dcf9a9cf1f38cd48ad2ed5076331adfe347fd358",
-            "size": 19977181
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.183.0.exe.part2",
+            "sha256": "caacf6b4dc3169fa7fc582f94c81020ec675f05adf0988600a9c9bf53a30a935",
+            "size": 19976703
           }
         ],
         "min_hub": "0.11.0"
