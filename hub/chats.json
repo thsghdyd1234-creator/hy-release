@@ -3766,6 +3766,18 @@
         "vers": [
           "0.1.0"
         ]
+      },
+      {
+        "url": "https://claude.ai/code/session_01XFvXe8X7QfHfDNsTMD3R7J",
+        "kind": "code",
+        "by": "git",
+        "title": "처음 등록 · hy AI Studio로 보내기 (AIS) — Aerial 안 켜고 AI Studio 받는 곳으로, 열 탭 설정",
+        "first": "2026-12-14",
+        "last": "2026-12-14",
+        "n": 1,
+        "vers": [
+          "0.2.0"
+        ]
       }
     ],
     "hy-aerial": [
@@ -3915,7 +3927,7 @@
         "title": "첫 등록 — 후보정 · 다이어그램 · 매스 스터디 · 렌더 뼈대 (데모 엔진), 데이터 다이어그램, PostFX · Aerial 연동, exe 빌드",
         "first": "2026-12-10",
         "last": "2026-12-14",
-        "n": 10,
+        "n": 11,
         "vers": [
           "0.1.0",
           "0.2.0",

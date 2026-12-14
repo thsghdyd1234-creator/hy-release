@@ -112,12 +112,12 @@
       "id": "hy-aerial-sketchup",
       "stable": null,
       "test": {
-        "version": "0.1.1",
-        "date": "2026-11-20",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-aerial-sketchup/hy-aerial-sketchup-0.1.1.rbz",
-        "sha256": "751f9419284ca92bc54699da7ddab11402f114bea8b09f69a3bb5463cd3980fe",
-        "size": 8320,
-        "notes": "- 안개 먼 끝을 눈에서 잰 거리로 (스케치업 안개는 앞 방향 투영이 아니라 눈에서 잰 거리 — 화면 끝 모서리가 바탕색으로 날아갈 수 있었음)\n- scene.json 에 땅 높이(모델 바닥) — 프로그램이 매스만 있는 모델 깊이에 땅을 깔 때 씀"
+        "version": "0.2.0",
+        "date": "2026-12-14",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-aerial-sketchup/hy-aerial-sketchup-0.2.0.rbz",
+        "sha256": "42d20b1488e8844efd16ce75033c86f20d4b6bc29954ac5084fb70c64bdd24bb",
+        "size": 9552,
+        "notes": "- [hy AI Studio로 보내기](AIS · 툴바 둘째 칸 · MOSAIC): 같은 패스를 hy AI Studio 받는 곳으로 바로 — hy Aerial 은 안 켬. AI Studio 가 켜져 있으면 그 창이 바로 열고, 꺼져 있으면 켜서 연다\n- 설정(AIRS)에 'hy AI Studio 에서 열 탭' — 보던 탭 그대로 · 매스 스터디 · 렌더 · 후보정 · 다이어그램\n- [hy Aerial로 보내기](AIR)는 그대로"
       },
       "history": [],
       "name": "hy Aerial 스케치업 확장",
@@ -126,8 +126,8 @@
         "app": "SketchUp",
         "versions": "2021 이상"
       },
-      "summary": "지금 스케치업 화면을 AI 조감도용 패스 다섯 장(화면 · 흰 모형 · 선 · 깊이 · 매스 마스크)으로 뽑아 hy Aerial 로 보내는 확장",
-      "description": "카메라 그대로 화면 · 흰 모형(재질 없이 · 그림자) · 숨은선 · 깊이(안개를 모델 앞 끝 ~ 뒤 끝에 맞춤) · 매스 마스크(고른 것 = 매스, 안 고르면 모델 전체)를 같은 크기 PNG 로 뽑고 카메라 정보와 함께 %LOCALAPPDATA%\\hy\\aerial\\inbox 에 넣는다. 스타일 · 그림자 · 숨김은 잠깐 바꿨다가 그대로 되돌리고 되돌리기 목록에도 남지 않는다. hy Aerial 이 켜져 있으면 바로 열리고, 꺼져 있으면 켠다. 툴바 hy Aerial · 확장 프로그램 메뉴 · hy CMD AIR(보내기) · AIRS(크기 · 마스크 · 깊이 설정) · AIRO(보낸 폴더) · MOSAIC. 짝 툴 hy Aerial(exe)을 설치하면 같이 들어간다.",
+      "summary": "지금 스케치업 화면을 AI 용 패스 다섯 장으로 뽑아 hy Aerial 또는 hy AI Studio 로 보내는 확장",
+      "description": "카메라 그대로 화면 · 흰 모형(재질 없이 · 그림자) · 숨은선 · 깊이(안개를 모델 앞 끝 ~ 뒤 끝에 맞춤) · 매스 마스크(고른 것 = 매스, 안 고르면 모델 전체)를 같은 크기 PNG 로 뽑고 카메라 정보와 함께 %LOCALAPPDATA%\\hy\\aerial\\inbox 에 넣는다. 스타일 · 그림자 · 숨김은 잠깐 바꿨다가 그대로 되돌리고 되돌리기 목록에도 남지 않는다. hy Aerial 이 켜져 있으면 바로 열리고, 꺼져 있으면 켠다. 0.2.0 부터 [hy AI Studio로 보내기](AIS)가 같은 패스를 hy AI Studio 받는 곳으로 바로 보낸다 — hy Aerial 은 켜지 않고, 설정에서 고른 탭(매스 스터디 · 렌더 …)으로 열린다. 툴바 두 칸 · 확장 프로그램 메뉴 · hy CMD AIR(hy Aerial 로) · AIRS(크기 · 마스크 · 깊이 설정) · AIRO(보낸 폴더) · MOSAIC. 짝 툴 hy Aerial · hy AI Studio(exe)를 설치하면 같이 들어간다.",
       "category": "composite",
       "install": {
         "loader": "hy_aerial_export.rb"
