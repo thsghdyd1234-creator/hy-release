@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "tools": [
     {
       "id": "ai2ps",
@@ -170,22 +170,22 @@
       "id": "hy-ai-studio",
       "stable": null,
       "test": {
-        "version": "0.13.0",
-        "date": "2026-12-14",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.13.0.exe",
-        "sha256": "df92b6a0578941002ea5c3aacf8f94f72d5864d2449c393d367bd837dca69ea9",
-        "size": 58048122,
-        "notes": "- 대화로 입면 추천 (매스 스터디 · 렌더) — 레퍼런스 사진이 없어도 총괄 대화에 \"입면 추천해 줘\"라고 적으면 Claude 가 원본 매스\n  (비례 · 층수 어림 · 모서리 · 긴 면 · 열린 면)를 읽고 서로 다른 입면 언어 2–3안을 까닭과 함께 내놓음. 안마다 고르기 칩이 생기고,\n  고르면 그 안이 지시에 들어감(매스 외곽은 '형태 유지' 단계를 따름 · 매스 스터디는 흰 모형 그대로). 말로 섞거나 고쳐도 됨.\n  입면 언어 레퍼런스를 켰거나 입면을 이미 말했으면 추천을 따로 꺼내지 않음.",
+        "version": "0.14.0",
+        "date": "2026-12-15",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.14.0.exe",
+        "sha256": "4d0d32be21c04b8dcf2d0c8e0c809e06bdae93f837485a3fe723573c5f391730",
+        "size": 58086995,
+        "notes": "- [그대로 보내기] — 오른쪽 '더 적기' 칸 위 스위치. 켜면 칩 · 유지 규칙 · 넣지 말 것 · Claude 정리 없이 적은 글과 원본(+ 켠 레퍼런스 그림)만\n  Nano Banana 3 에 그대로 보냄 — Google AI Studio 에 쓰던 프롬프트를 붙여 넣으면 같은 조건으로 나감. 칸이 넓어지고 6,000자까지.\n- 배치로 보내기 (설정) — 값이 절반, 결과는 보통 몇 분 ~ 길면 24시간 뒤. 기록에 '배치 기다리는 중'으로 남고, 켜 둔 동안 2분마다 ·\n  켤 때 물어봐 들어오면 장을 붙임(꺼 두어도 다음에 켤 때 받음). 기다리는 작업을 지우면 구글 쪽 배치도 취소. 만들기 단추가 'n장 배치로 보내기'로.\n  (구글 문서상 배치는 generateContent 에만 있어 그 꼴로 보냄 · 그림은 JPEG 로 줄여 20MB 안에 · 넘으면 나눠 보냄.)\n- 장마다 조금씩 다르게 (설정 · 처음 켬) — 같은 글로 여러 장이면 B안부터 '이 장은 ○○로 다르게' 한 줄을 붙임(빛 · 날씨 · 색 · 사람 ·\n  재료 · 매스 해석 · 시점 중 하나 — 원본 유지면 빛 · 색만). A안은 부탁 그대로. 장 이름에 바꾼 곳이 보임. 배치든 바로든 똑같이.\n- 키우기(업스케일) — 결과 장 ⋯ › 키우기 › 2K · 4K · 8K (값 어림 같이). Nano Banana 3 업스케일(글 없이 그림만 · 비율 그대로)로 키워\n  새 장(A-2 …)으로 붙임. 작은 그림을 8K 로 키울 때는 2K 를 거침(값 두 번). 8K 는 JPEG 로 저장. 키가 없으면 데모(그냥 늘림).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.13.0.exe.part1",
-            "sha256": "2c331b5176b824a4dfeb9768e760b421c5098dd43a5fefe660d12c64fa147f26",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.14.0.exe.part1",
+            "sha256": "4ca19d8d5c81fd113d6dd4e9f6be067cf0954b645abdda6c03f32b6aed31874e",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.13.0.exe.part2",
-            "sha256": "7e95931877dc517d61403317b406dfd4c2847a96568218a73197668300b20229",
-            "size": 10862202
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.14.0.exe.part2",
+            "sha256": "9f02d4f42fa7cd84f31956546e4aae30ba53fdcfdbb94b3864feca95eb42fc0a",
+            "size": 10901075
           }
         ],
         "min_hub": "0.11.0"
@@ -198,7 +198,7 @@
         "versions": "Windows 10 이상"
       },
       "summary": "AI 그림 작업대 — 후보정 · 다이어그램 · 매스 스터디 · 렌더를 칩으로 고르고, 보내는 내용을 확인한 뒤 여러 안을 만들어 견줌",
-      "description": "Nano Banana 3(Gemini API)로 건축 그림을 만드는 작업대의 뼈대. 모드 넷 — 후보정(렌더는 그대로 두고 분위기 · 점경만), 다이어그램, 매스 스터디(흰 모형에서 대안 여러 장), 렌더(스케치업 화면을 완성된 그림으로). 프롬프트를 치는 대신 칩을 고르면 프롬프트 엔진이 '바꿀 것 · 유지 · 피할 것'으로 정리해 표제란(확인 카드)에 보여 주고, [보내는 내용]에서 AI 에 나갈 글 · 그림을 그대로 확인한 뒤 만든다. 결과는 A안 · B안 … 시안 띠로 원본과 밀기 · 나란히 견주고, 고르기 · 저장 · hy PostFX 로 보내기 · 이어서 다듬기(다른 모드로 넘김). 면적표 · 수직 조닝 · 매스 프로세스는 AI 가 아니라 건물 데이터(building.json)로 직접 그려 숫자가 정확하고 PNG + SVG 로 남는다. hy Aerial 스케치업 장면과 hy PostFX 의 최근 D5 렌더 폴더를 목록에서 바로 열고, 받는 곳(inbox)으로 온 장면을 연다. 0.2.0 부터 Nano Banana 3 API 로 실제로 만들고, 결과 · 원본을 레이어로 나눠(물체마다 · 가려진 뒤를 채움) 끌어 옮기고 · 상자로 떼고 · 칠해서 바꾸고 · 옮긴 뒤 그림자 · 빛을 새 자리에 맞춘 뒤 PSD 로 저장한다. 0.10.0 부터 Claude 가 총괄로 — 말 · 붙여 넣은 프롬프트를 어떻게 이해했는지 · 장마다 무엇을 그릴지 먼저 보이고, 고친 부분을 어떻게 알아들었는지 확인한 뒤 그린다. 레퍼런스 창(스타일만 · 색만 · 둘 다), 나노 SVG 는 그림으로 그린 뒤 색별 레이어로 따서 그림 품질 그대로. 0.11.0 부터 만든 그림을 [SVG로] — 나노 벡터(나노바나나 3가 그림을 보고 진짜 벡터 · 글자로 다시 그림) 또는 그림 따기로 바꿔 새 장으로 붙이고, SVG 마다 벡터 경로 · 박힌 비트맵 · 글자 수를 보여 준다. 스케치업/캐드에서 건물 데이터 보내기는 다음 판. API 키는 설정 파일이 아니라 이 PC 에서만 풀리는 keys.dat 에 둔다.",
+      "description": "Nano Banana 3(Gemini API)로 건축 그림을 만드는 작업대의 뼈대. 모드 넷 — 후보정(렌더는 그대로 두고 분위기 · 점경만), 다이어그램, 매스 스터디(흰 모형에서 대안 여러 장), 렌더(스케치업 화면을 완성된 그림으로). 프롬프트를 치는 대신 칩을 고르면 프롬프트 엔진이 '바꿀 것 · 유지 · 피할 것'으로 정리해 표제란(확인 카드)에 보여 주고, [보내는 내용]에서 AI 에 나갈 글 · 그림을 그대로 확인한 뒤 만든다. 결과는 A안 · B안 … 시안 띠로 원본과 밀기 · 나란히 견주고, 고르기 · 저장 · hy PostFX 로 보내기 · 이어서 다듬기(다른 모드로 넘김). 면적표 · 수직 조닝 · 매스 프로세스는 AI 가 아니라 건물 데이터(building.json)로 직접 그려 숫자가 정확하고 PNG + SVG 로 남는다. hy Aerial 스케치업 장면과 hy PostFX 의 최근 D5 렌더 폴더를 목록에서 바로 열고, 받는 곳(inbox)으로 온 장면을 연다. 0.2.0 부터 Nano Banana 3 API 로 실제로 만들고, 결과 · 원본을 레이어로 나눠(물체마다 · 가려진 뒤를 채움) 끌어 옮기고 · 상자로 떼고 · 칠해서 바꾸고 · 옮긴 뒤 그림자 · 빛을 새 자리에 맞춘 뒤 PSD 로 저장한다. 0.10.0 부터 Claude 가 총괄로 — 말 · 붙여 넣은 프롬프트를 어떻게 이해했는지 · 장마다 무엇을 그릴지 먼저 보이고, 고친 부분을 어떻게 알아들었는지 확인한 뒤 그린다. 레퍼런스 창(스타일만 · 색만 · 둘 다), 나노 SVG 는 그림으로 그린 뒤 색별 레이어로 따서 그림 품질 그대로. 0.11.0 부터 만든 그림을 [SVG로] — 나노 벡터(나노바나나 3가 그림을 보고 진짜 벡터 · 글자로 다시 그림) 또는 그림 따기로 바꿔 새 장으로 붙이고, SVG 마다 벡터 경로 · 박힌 비트맵 · 글자 수를 보여 준다. 0.14.0 부터 [그대로 보내기](칩 · 규칙 없이 적은 글 + 원본만 — Google AI Studio 와 같게) · 배치(반값 · 늦게 옴, 장마다 조금씩 다르게) · 결과 키우기(업스케일 2K · 4K · 8K). 스케치업/캐드에서 건물 데이터 보내기는 다음 판. API 키는 설정 파일이 아니라 이 PC 에서만 풀리는 keys.dat 에 둔다.",
       "category": "composite",
       "install": {
         "entry": "hy_ai_studio.exe"
