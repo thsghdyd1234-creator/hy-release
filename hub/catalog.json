@@ -207,7 +207,9 @@
         "%APPDATA%\\hy\\ai_studio",
         "%LOCALAPPDATA%\\hy\\ai_studio"
       ],
-      "requires": [],
+      "requires": [
+        "hy-aerial-sketchup"
+      ],
       "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/icon.png"
     },
     {
