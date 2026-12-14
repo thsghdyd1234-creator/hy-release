@@ -170,22 +170,22 @@
       "id": "hy-ai-studio",
       "stable": null,
       "test": {
-        "version": "0.11.2",
-        "date": "2026-12-11",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.2.exe",
-        "sha256": "6dc8f086d2baa883855fb61a8f83ac4ff9aac6412cf5bb7178caacfd4ae744e4",
-        "size": 58040423,
-        "notes": "- 0.11.1 의 고침을 바로잡음: 1K 로 만든 그림도 \"input token count 135,589 > 131,072\" 로 거절됨 — 화소 수 탓이 아니었음\n  (문서상 그림 한 장은 1,120 토큰인데 svg_layering 은 훨씬 크게 셈). 그래서 화소를 줄이지 않고 그대로 보내고,\n  그림 칸의 입력 해상도(resolution)를 high → medium → low 로 낮춰 다시 보냄. 그래도 넘을 때만 마지막으로 화소를 줄임.\n  해상도 칸을 안 받는 서버면 칸을 빼고 보냄. 낮춰서 들어갔으면 장 설명에 '입력 medium (한도 때문에 낮춤)'.\n- 거절된 요청은 값을 기록하지 않음 (구글이 처리 전에 거절).",
+        "version": "0.12.0",
+        "date": "2026-12-14",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.12.0.exe",
+        "sha256": "cc69c3f26d197e33d9e33ba02626fbb27be584fc6f531033dfc8b647629645d3",
+        "size": 58044737,
+        "notes": "- 레퍼런스에 '입면 언어' 켜기 — 건물 사진을 올리고 켜면 매스 스터디 · 렌더에서 그 입면 언어(창 비례 · 리듬 · 멀리언 · 루버 ·\n  깊이 · 재료 분할 · 층 띠 · 모서리, 있으면 셋백 · 캔틸레버 같은 매스 꺾임)를 원본 매스에 입힘. 참고 건물 자체 · 전체 모양은 베끼지 않고,\n  매스 외곽을 얼마나 바꿀지는 '형태 유지' 단계를 따름. 매스 스터디는 흰 모형 재료 그대로(색만 켜면 그 색), 렌더는 실제 재료로.\n- Claude 가 레퍼런스를 읽을 때 스타일 · 색과 함께 입면 언어도 글로 정리(건물이 아니면 빈 칸). 예전에 읽은 그림은 입면 언어를 켤 때 한 번 더 읽음.\n- 쓰임에 '안 씀'(입면 언어만 쓸 때 — 사진의 질감 · 색이 흰 모형에 묻지 않게). 입면 언어는 다이어그램 모드에서는 꺼진 것으로 봄.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.2.exe.part1",
-            "sha256": "73c0c1b4e7c0049ae6c86e6ea2e0fd00a2dae5b102aa108383baea26e17edd4d",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.12.0.exe.part1",
+            "sha256": "e3296eb82e8b861cd522ba154f91de226b79d5689f4b1fce7ced0829f8bc244b",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.11.2.exe.part2",
-            "sha256": "02c7aad83b74d4d913baab94d39cb4698b4d6aab9e559f1e1204eb514c9f3ed0",
-            "size": 10854503
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.12.0.exe.part2",
+            "sha256": "72d578f0342667ecaaee539e23b290366bcbf9a58038125d051e8378fba0692e",
+            "size": 10858817
           }
         ],
         "min_hub": "0.11.0"
