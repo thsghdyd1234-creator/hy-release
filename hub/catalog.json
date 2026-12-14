@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.187.0",
-        "date": "2026-12-14",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.187.0.exe",
-        "sha256": "9f94e7a9a6f4c9726975481c4e7fc2a1a525fd2b3ddb8e62834a25546b3817ae",
-        "size": 67230012,
-        "notes": "- 층 건너가기 UU · DD (호용 '2층에서는 uu dd 키가 아예 안 먹는다 — 1층을 통해 2층 넘어가기는 되고'): 갈 곳을 스케치업 쌓기와 같은 자리(층 기준점 → 아래층 실루엣 → 도곽 가운데)로 찾음 — 층을 정한 도곽이면 실루엣이 없어도 바로 위 · 아래 층으로 가고, 빈 층 번호는 건너뜀. 1.186 까지는 아래층 실루엣 기록만 봐서 한쪽 방향이 '층 도곽이 없어요'로 끝나는 도면이 있었음. 맨 위 · 맨 아래 · 층 모름은 까닭을 따로 알림, 건너갈 때마다 기록(logs\\cad_palette.log '층 건너가기').\n- DD 로 내려가면 떠나온 윗층을 하늘색(잠김)으로 겹쳐 둠 (호용 '내려가면 맥락이 끊김') — 끄려면 UE, UU 로 다시 올라가면 저절로 꺼짐. 층 도곽 안에 작은 다른 도곽이 있어도 층을 아는 도곽을 먼저 봄.",
+        "version": "1.188.0",
+        "date": "2026-12-15",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.188.0.exe",
+        "sha256": "1c9f03e69f65c0c4f9c4454d25583d5984226150ed3cbc841f5b5f9c57348229",
+        "size": 67231734,
+        "notes": "- 다른 층 그림은 늘 잠김 (호용 '이렇게 되면 기본적으로 윗층이나 아랫층은 잠금을 전제하는 게 더 낫지 않나 — 안 잠겨 있는데?'): 아래층 실루엣 · 겹친 윗층 레이어(YGN-아래층)가 풀려 있으면 UU · DD · UE · 실루엣을 그릴 때 다시 잠금. 정리 탭 '레이어 모두 켜기 · 풀기'와 HYRE '블록이 놓인 잠긴 레이어도 풀까요'는 이 레이어를 풀지 않음 (예전엔 여기서 풀려 실루엣이 골라지고 그립이 잡혔음).\n- [층]의 [아래층에서 고치기] 뺌 (호용 '아래층에서 고치는 건 이젠 uudd가 더 편하지 않나') — 아래층을 고칠 때는 DD(▼ 아래층)로 건너감, 떠나온 윗층은 잠긴 하늘색으로 겹쳐 둠. UE · [끄기 (UE)]는 그대로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.187.0.exe.part1",
-            "sha256": "a894fd6373d40787bb28c5b26a2abbecd1f594a725c15f816253320df22f112d",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.188.0.exe.part1",
+            "sha256": "f681232b28faa8c0eaf3279e6e00b596d3b5de84daa2f8b18912ca373dbb456d",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.187.0.exe.part2",
-            "sha256": "a4d1ffe8bf80f8dbd0716ee2fece2d8e96916cc8f06caca111d3f438bd00e8d1",
-            "size": 20044092
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.188.0.exe.part2",
+            "sha256": "639f81cd655091e29333b74b1ec9fb7a457bc2e0e49d41953cc68beda1ec689b",
+            "size": 20045814
           }
         ],
         "min_hub": "0.11.0"
