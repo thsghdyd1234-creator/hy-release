@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.188.0",
+        "version": "1.189.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.188.0.exe",
-        "sha256": "1c9f03e69f65c0c4f9c4454d25583d5984226150ed3cbc841f5b5f9c57348229",
-        "size": 67231734,
-        "notes": "- 다른 층 그림은 늘 잠김 (호용 '이렇게 되면 기본적으로 윗층이나 아랫층은 잠금을 전제하는 게 더 낫지 않나 — 안 잠겨 있는데?'): 아래층 실루엣 · 겹친 윗층 레이어(YGN-아래층)가 풀려 있으면 UU · DD · UE · 실루엣을 그릴 때 다시 잠금. 정리 탭 '레이어 모두 켜기 · 풀기'와 HYRE '블록이 놓인 잠긴 레이어도 풀까요'는 이 레이어를 풀지 않음 (예전엔 여기서 풀려 실루엣이 골라지고 그립이 잡혔음).\n- [층]의 [아래층에서 고치기] 뺌 (호용 '아래층에서 고치는 건 이젠 uudd가 더 편하지 않나') — 아래층을 고칠 때는 DD(▼ 아래층)로 건너감, 떠나온 윗층은 잠긴 하늘색으로 겹쳐 둠. UE · [끄기 (UE)]는 그대로.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.189.0.exe",
+        "sha256": "c7931c8f0b61bf2ad923a6911dfd1298d8cb7dea930fdb57b30e7f8e8b8c6851",
+        "size": 67246050,
+        "notes": "- 아래층에서 가져오기 UC · HYUC (호용 'dd 로 내려가서 복사하고 uu 로 넘어가서 붙이는 구조도 괜찮지만 — 더 좋은 방법'): 위층 화면 그대로, 아래층 실루엣 위를 클릭하거나 창(오른쪽으로) · 걸침(왼쪽으로)으로 고르면 아래층 원본이 이 층 같은 자리에 주황으로 보이고 Enter 로 복사 (명령 하나 = U 한 번). C 기둥만(기둥 역할 레이어 · hyC_ 블록) · W 벽만 · A 모두 · U 방금 고른 것 빼기.\n- K 코어: 아래층의 지정한 코어(층 · 면적 [층]의 [코어]) · 코어 레이어 닫힌 선 안을 클릭하면 그 둘레 안을 가져옴 — 벽과 이어진 선은 둘레에서 잘라 그 안만, 둘레 안에 통째로 든 것(계단 · 블록 · 글자)은 그대로. 코어 지정이 없으면 창으로 고른 네모 안을 잘라서.\n- 맞춤은 아래층 실루엣과 같은 자리 (실루엣이 없으면 UU · DD 와 같은 층 쌓기 자리). 숨긴 · 꺼진 레이어 · 줄자 · 실루엣 · 도곽은 안 가져옴. 캐드 기본 단축 UC(UCS 관리자)는 이 명령이 먼저 받음 — UCS 관리자는 UCSMAN.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.188.0.exe.part1",
-            "sha256": "f681232b28faa8c0eaf3279e6e00b596d3b5de84daa2f8b18912ca373dbb456d",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.189.0.exe.part1",
+            "sha256": "01d62ada6b9ae4f34f5715c149a3d84e9dc6e44b19e8c09f66d7d8151b4ddc06",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.188.0.exe.part2",
-            "sha256": "639f81cd655091e29333b74b1ec9fb7a457bc2e0e49d41953cc68beda1ec689b",
-            "size": 20045814
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.189.0.exe.part2",
+            "sha256": "9e8a87ab57a1ab5e0f16eec9f3483ef60225ca21dd1fb62ad17f87451b334b85",
+            "size": 20060130
           }
         ],
         "min_hub": "0.11.0"
