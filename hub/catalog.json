@@ -170,22 +170,22 @@
       "id": "hy-ai-studio",
       "stable": null,
       "test": {
-        "version": "0.15.0",
+        "version": "0.16.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.15.0.exe",
-        "sha256": "9849e94582828950dd2ba535e1fb13548858c552070fb390e030b54b84890b3e",
-        "size": 58110689,
-        "notes": "- 새 탭 [자유 요청] — Google AI Studio 처럼. 그림을 여러 장(14장까지) 끌어다 놓거나 Ctrl+V 로 붙이고, 하고 싶은 것을 적으면\n  칩 · 유지 규칙 · Claude 정리 없이 붙인 차례(1, 2 …)대로 그림 → 글을 그대로 보냄. 비율은 처음 '자동'(붙인 그림을 따름).\n  붙인 그림은 번호가 보이고 오른쪽 클릭으로 차례 바꾸기 · 빼기, 결과는 [붙인 그림에 넣기]로 다음 요청에 같이 (AI Studio 에서 이어 묻듯).\n  붙인 그림은 작업 기록에도 남아 다시 열면 그대로.\n- 글에 적은 장수를 읽음 — '사진 8장 추려줘' · '4 variations' 면 장수를 그만큼으로(8장까지). 자유 요청 · 그대로 보내기 · 총괄 대화 모두.\n  장수 칸은 1 · 2 · 4 · 8장 (글에서 3장처럼 적으면 그 칸이 더 생김).\n- 자유도 계단 — 글에 '자유도를 바꿔 가며' 같은 말이 있으면 장마다 자유도를 낮음 → 가장 높음으로 나눠 한 줄씩 붙임\n  (첫 장은 거의 그대로, 마지막 장은 구도 · 시점만 지키고 자유롭게). 장 이름에 '자유도 3/8 · 중간'.\n  '장마다 조금씩 다르게'를 꺼도 글로 부탁한 계단은 붙임.\n- 레퍼런스 쓰임 '디자인 참조' — 그림을 같이 보내고 그 디자인(형태 · 매스 아이디어 · 입면 · 재료)까지 따르라고 적음.\n  예전 스타일 · 색 쓰임은 '내용은 따라 하지 말 것'이 붙어 '이 사진을 참조해서 디자인해줘'가 안 먹었음.\n- 그대로 보내기 — 켠 레퍼런스를 쓰임과 상관없이 모두 그림으로 같이 보냄(설명 줄 없이, AI Studio 에 붙인 것처럼).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.16.0.exe",
+        "sha256": "76b654132d723c5dfe6bcc10b3278f87ca00f6b66e2ed3015fd9bb508783744e",
+        "size": 58125544,
+        "notes": "- 화면을 둥글게 다시 — 새 화면 색 '글래스'(처음 값 · 한 번 바꿔 줌, 설정에서 되돌릴 수 있음) · '글래스 나이트'.\n  바탕 그라데이션 · 반투명 카드 · 부드러운 그림자 · 둥근 무대 판, 카드 16 · 버튼 12 · 탭 · 칩 · 만들기는 알약 모양.\n- 칩 그룹마다 맨 앞에 [선택 안 함] — 그 그룹의 지시를 하나도 안 보내요 (칩이 오히려 막을 때 한 번에 비움).\n- '보내는 방식' 한 줄 — 만들기 바로 위에 [그대로] · [반값 배치] · [장마다 다르게] · 레퍼런스 n장. 메모 칸의 그대로 보내기 스위치와\n  설정의 배치 · 장마다 다르게를 여기로 모았어요 (반값 배치는 Nano Banana 3 일 때만 켜짐).\n- 레퍼런스 쓰임을 둘로 — [분위기만] · [디자인까지], 스타일만 · 색만 · 안 씀은 [세부] 안에. 새로 넣는 레퍼런스의 처음 쓰임은\n  매스 스터디 · 렌더 탭이면 디자인까지, 그 밖은 분위기만.\n- 탭 정리 — 다이어그램과 다이어그램 생성기를 탭 하나로 (오른쪽 위 [원본 · 데이터에서 | 글로 새로 그리기]).\n- 고른 장 막대를 둥근 막대 하나로 — 고르기 · 저장 · 이어서 다듬기 · [고치기 ▾](부분 수정 · 레이어 · SVG로 · 키우기) ·\n  [보내기 ▾](hy PostFX · hy Aerial) · ⋯.\n- 위 막대 — [배치 n개 기다림](누르면 목록 · 지금 물어보기), [이번 달]을 누르면 구글 · Claude 따로 쓴 값.\n- 좁은 창에서 무대 위 [밀기 · 나란히 · 결과만] 글자가 눌려 잘리던 것 — 좁으면 숨김 (Space 로 견줌).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.15.0.exe.part1",
-            "sha256": "8cdb74838eff8c7952c06acec916c0cda191ac002175299cc391dbdb7b323238",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.16.0.exe.part1",
+            "sha256": "e442cb9369016eba8b14977b247a9a7688ad23a8d6b63026ea4db92dec74cc2e",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.15.0.exe.part2",
-            "sha256": "db6892b41e1ecdc51237b732fc731fa4e04a4e639a8986117cef5b352c681d64",
-            "size": 10924769
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai-studio/hy-ai-studio-0.16.0.exe.part2",
+            "sha256": "24c445dfde4a270a17235c76cadae8412ff2a1b73b83bc119b5a2ce452695796",
+            "size": 10939624
           }
         ],
         "min_hub": "0.11.0"
