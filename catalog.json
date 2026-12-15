@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.197.1",
+        "version": "1.198.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.1.exe",
-        "sha256": "a679ef2b3f08491802914b29888dc06c6c8100aa48583c4c4255b42e2452bb2c",
-        "size": 67360789,
-        "notes": "- 실 자동으로 찾기가 XX · [보이드]로 지정한 보이드를 알아봄 (호용 'xx로 보이드 넣었는데 보이드로 인식을 못하고 있어'):\n  - 지금까지는 '보이드' 같은 이름 글자가 있을 때만 보이드로 보고, 지정해 둔 보이드는 '이름 없음'으로 나왔음. 이제 지정한 곳은 '보이드'로 나오고 면적에서 빠짐 (손볼 곳 수에서도 빠짐).\n  - 난간 · 마감 선 안쪽까지만 지정한 보이드도 벽까지인 칸 전체를 보이드로 봄 (칸의 60% 넘게 덮을 때).\n  - 벽 없이 뚫린 큰 홀의 일부면 지정한 둘레만큼 홀 넓이에서 뺌.\n  - 보이드 글자를 꺼 두었어도 됨. 그 칸에 다른 이름을 적으면 보통 실로.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.198.0.exe",
+        "sha256": "9df1ff1da7112575ada71600d1877fff00ec52e1aaed292d4aac591b77be37c9",
+        "size": 67363328,
+        "notes": "- 면적표 용도 칸 (호용 '이름마다 아니면 층마다를 하면 용도는 안내보내져'):\n  - 이름마다 · 층마다로 묶은 면적표에도 실 이름 옆에 용도 칸 (용도를 정한 실이 있을 때). 용도마다는 예전처럼 묶음 칸이 용도.\n  - 같은 이름을 한 줄로 합칠 때 용도가 서로 다르면 다 적음.\n  - [면적표] 탭 '용도 칸' 체크로 끔. 엑셀 '면적' · '이름별' 시트에도 맨 뒤 칸에 용도.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.1.exe.part1",
-            "sha256": "0030af2e86f9dcf4546789cc47ff9c67c634abcf40f6c322671b11a1b9554538",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.198.0.exe.part1",
+            "sha256": "03b6bc1ea35c0828f45a79cd05d24f7250ec9edc0b8ca3a000a1c87de9cbd31b",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.1.exe.part2",
-            "sha256": "0af205b222998d0a345ce96c4b9195734835c133778c2575243c8b710887cc35",
-            "size": 20174869
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.198.0.exe.part2",
+            "sha256": "5b9ecc4a845f01b1d02bbe8bf37209797d1503cc6342225987e1064b25697d28",
+            "size": 20177408
           }
         ],
         "min_hub": "0.11.0"
