@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.193.0",
+        "version": "1.194.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.193.0.exe",
-        "sha256": "e272ac56657fda8007b5a227df4037632b4660116a8687357a4df928ed0ec507",
-        "size": 67316323,
-        "notes": "- 아래층 그림 끄기 · 지우기 명령 (호용 '아랫층 잠금 풀어놓은 이유가 아랫층 끄고 싶거나 아랫층 블록 삭제하는 경우도'): YGN-아래층은 1.188.0 부터 늘 잠김이라 ERASE 로 실루엣이 안 골라졌음 — 잠금은 그대로 두고 **UH** = 아래층 그림(실루엣 · 하늘색 윗층) 켜고 끄기(레이어 얼림 · 손으로 끈 것도 같이 켬 · 지금 레이어면 0 으로) · **UX** = 실루엣 지우기(잠겨 있어도 클릭으로 골라짐 · Enter = 화면 가운데 도곽의 실루엣 · A = 이 도면 모두 · 하늘색 윗층을 누르면 겹쳐 보기 끄기). 명령 하나 = U 한 번.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.194.0.exe",
+        "sha256": "ca03b611ee5f2c09c3ffb83bdf2c3e31bf55cee9ff6f5cbb15b1efc33c199bee",
+        "size": 67323749,
+        "notes": "- 코어 조합을 늘림 (호용 '계단 앞 부속실은 필요없고 ev 문 열리는 방향은 한쪽으로 · 더 많은 조합 — 계단+ev, 화장실만, 계단+ev+화장실'):\n  - **세로줄형** — 피난계단 긴 변을 따라 EV · 화장실을 한 줄로 세우고 문은 모두 한쪽(계단 반대쪽)으로. 남는 끝은 샤프트(PS · EPS)로, EV 옆이 남으면 EPS. EV 를 앞에 둔 것 · 뒤에 둔 것(EV뒤) 두 가지.\n  - 구성 **'화장실만'** — 남 · 여 화장실 묶음만: 일자형 · 등맞대기(남녀가 등을 맞대고 문은 앞뒤로) · 홀형. 패널 [코어] 구성 칩 · HYCORE T 가 계단 · EV · 화장실 → 계단 · EV → 화장실만 차례로.\n  - 조합 목록 12개까지 — 꼴(일자형 · 양면형 · 홀형 · 세로줄형 · 등맞대기)마다 가장 작은 것을 먼저 넣고 나머지는 넓이 순.\n  - 방 이름 · EV 이름은 늘 가로로 (세로줄형에서 세로로 섰음), EV 없는 홀형 홀 이름은 '홀'.\n- 화장실 기구를 연구실 가구 라이브러리 블록으로 — 대변기 B-대변기-023 · 소변기 B-소변기-004 · 세면대 B-세면대-024 (HYCORE · HYTOILET). 도면에 블록이 있으면 그것, 없으면 라이브러리에서 가져옴 · 레이어는 블록 탭 '욕실' 분류 레이어(없으면 라이브러리 넣기 레이어). 라이브러리가 없거나 크기가 이상하면 예전처럼 선으로 그림.\n- 1.193.1 포함 (층 잇기 사선 시작 높이 — 아래).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.193.0.exe.part1",
-            "sha256": "c11b997afa23a88c8474aae996e3cab3c279d6af46ff08612e2a7ff411d50e1f",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.194.0.exe.part1",
+            "sha256": "8b4ae35d46ccfe995882a95964c696b4ece1427e3f3e238267a86a6ee195accf",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.193.0.exe.part2",
-            "sha256": "bd510b2a0cc9a69adaaca51fc9cf4c5c3bd1c5f0b5015d72bd40153446403c08",
-            "size": 20130403
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.194.0.exe.part2",
+            "sha256": "b2491aa229b3090f1b69154dc44a8438954208d8ef72b10206c4041b9917f66a",
+            "size": 20137829
           }
         ],
         "min_hub": "0.11.0"
