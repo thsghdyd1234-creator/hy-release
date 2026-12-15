@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.192.0",
+        "version": "1.193.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.192.0.exe",
-        "sha256": "d03d1a11d0a0a6d4c4aba6eb873b8ffd408d6e7646189a60a60af32cb8ecef06",
-        "size": 67312495,
-        "notes": "- 패널 [그리기] › [코어] 보기 (호용 '패널에는 없군'): HYCORE 값(구성 · 피난계단 넣기 · EV 대수 · 벽 두께 · 인승 · 화장실 기구 수 · 장애인 칸)을 칸으로 고치면 조합이 넓이 작은 순으로 바로 나오고(작은 평면 · 가로 × 세로 · ㎡ · 샤프트 · 남는 곳), 고른 조합은 큰 미리보기 + 아래 띠 [코어 그리기]. 다른 길 [놓인 피난계단 둘레에] · [화장실 방 그리기](HYTOILET).\n- 고른 조합은 설정 core.pick 에 기억 — HYCORE 를 명령줄에서 쳐도 그 조합부터, N · B 로 바꾼 것도 패널에 남음 (값을 바꿔 크기가 달라지면 같은 꼴의 조합). 피난계단은 [계단] 보기 값을 보일 때마다 다시 읽음.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.193.0.exe",
+        "sha256": "e272ac56657fda8007b5a227df4037632b4660116a8687357a4df928ed0ec507",
+        "size": 67316323,
+        "notes": "- 아래층 그림 끄기 · 지우기 명령 (호용 '아랫층 잠금 풀어놓은 이유가 아랫층 끄고 싶거나 아랫층 블록 삭제하는 경우도'): YGN-아래층은 1.188.0 부터 늘 잠김이라 ERASE 로 실루엣이 안 골라졌음 — 잠금은 그대로 두고 **UH** = 아래층 그림(실루엣 · 하늘색 윗층) 켜고 끄기(레이어 얼림 · 손으로 끈 것도 같이 켬 · 지금 레이어면 0 으로) · **UX** = 실루엣 지우기(잠겨 있어도 클릭으로 골라짐 · Enter = 화면 가운데 도곽의 실루엣 · A = 이 도면 모두 · 하늘색 윗층을 누르면 겹쳐 보기 끄기). 명령 하나 = U 한 번.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.192.0.exe.part1",
-            "sha256": "7c1a299af699ff7c08526d31959f692297b7e110723bb8b29f55333e4dfcd155",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.193.0.exe.part1",
+            "sha256": "c11b997afa23a88c8474aae996e3cab3c279d6af46ff08612e2a7ff411d50e1f",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.192.0.exe.part2",
-            "sha256": "d87c08dd02645a18b79b46bcf0841b702f26fae2b6b795d4211bb5c4b1b63f8e",
-            "size": 20126575
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.193.0.exe.part2",
+            "sha256": "bd510b2a0cc9a69adaaca51fc9cf4c5c3bd1c5f0b5015d72bd40153446403c08",
+            "size": 20130403
           }
         ],
         "min_hub": "0.11.0"
