@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.197.0",
+        "version": "1.197.1",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.0.exe",
-        "sha256": "6fedb95d419005d6efe47b733c80bef2b5e51cf323daa3786313d935eb0d1450",
-        "size": 67356009,
-        "notes": "- 코어 (호용 '화장실 가구 디테일이 너무 별론데 eps가 비현실적으로 크고 대변기는 이걸로 해 그리고 저기 보면 벽이 터져있는 부분은' · '이런식으로 해야 현실적인 ps 크기를 가져갈 수 있지 않나'):\n  - **대변기 블록 B-대변기-032** (호용이 고름). 오른쪽 버튼 상자가 붙은 블록이라 변기 가운데를 칸 가운데에 맞춤.\n  - **샤프트 크기 현실적으로**: PS 한 칸 2.5㎡ · EPS 3㎡ 까지. 넘으면 그만큼만 샤프트, 나머지는 창고 (좁으면 EPS · PS 두 칸). 곡면 · 부채꼴 남는 곳도 외벽을 따라 긴 띠는 PS 한 칸씩 벽으로 나누고, 뭉툭하게 넓으면 창고.\n  - **휜 일자형** (곡면 외벽 · 부채꼴, 원 안): 일자형을 방 사이 벽에서 토막 내 호를 따라 하나씩 돌려 놓음 — 앞(복도)은 매끄럽게 이어지고 외벽 쪽 쐐기 · 활꼴만 PS 로 남음. 목록에 '휜 일자형' 으로 늘 나옴.\n  - **벽 터짐 고침**: 곡면 · 부채꼴에서 안쪽 승강장으로 열리는 문까지 밖으로 길을 늘여 외벽 쪽 남는 곳에 길이 뚫렸던 것 — 네모 둘레에 있는 문만 길을 냄.\n  - 아직: 창고에는 문이 없음 (자리만), 계단을 옆으로 눕힌 조합은 다음에.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.1.exe",
+        "sha256": "a679ef2b3f08491802914b29888dc06c6c8100aa48583c4c4255b42e2452bb2c",
+        "size": 67360789,
+        "notes": "- 실 자동으로 찾기가 XX · [보이드]로 지정한 보이드를 알아봄 (호용 'xx로 보이드 넣었는데 보이드로 인식을 못하고 있어'):\n  - 지금까지는 '보이드' 같은 이름 글자가 있을 때만 보이드로 보고, 지정해 둔 보이드는 '이름 없음'으로 나왔음. 이제 지정한 곳은 '보이드'로 나오고 면적에서 빠짐 (손볼 곳 수에서도 빠짐).\n  - 난간 · 마감 선 안쪽까지만 지정한 보이드도 벽까지인 칸 전체를 보이드로 봄 (칸의 60% 넘게 덮을 때).\n  - 벽 없이 뚫린 큰 홀의 일부면 지정한 둘레만큼 홀 넓이에서 뺌.\n  - 보이드 글자를 꺼 두었어도 됨. 그 칸에 다른 이름을 적으면 보통 실로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.0.exe.part1",
-            "sha256": "b3deeeabb88fe9fc33895ccb5a0f99533af9c4eab821c897e5d9bf5708b87640",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.1.exe.part1",
+            "sha256": "0030af2e86f9dcf4546789cc47ff9c67c634abcf40f6c322671b11a1b9554538",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.0.exe.part2",
-            "sha256": "072cd5fed9f64f830d6aeefe5668fce94c3757309d7e4163556e9dfcba32502b",
-            "size": 20170089
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.1.exe.part2",
+            "sha256": "0af205b222998d0a345ce96c4b9195734835c133778c2575243c8b710887cc35",
+            "size": 20174869
           }
         ],
         "min_hub": "0.11.0"
