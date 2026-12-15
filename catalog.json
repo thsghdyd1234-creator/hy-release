@@ -1548,22 +1548,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "0.7.1",
-        "date": "2026-12-09",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.1.exe",
-        "sha256": "1d39a6101c2c612d8e0dcb6cda10474579aad6f1a244da2e35e199389ef824f6",
-        "size": 83365187,
-        "notes": "(호용 2026-12-09 '기둥은 칠해져야 하는거 맞는데?' · '개구부 문 쪽에 생긴 미세한 선처럼 보이는 해치')\n- 벽 레이어(2_CON 골조 · 구조체 등)에 그린 기둥(원 · 네모)을 '기둥 해치'로 칠합니다 — 그 레이어 선만으로 닫힌 작고 뭉툭한 면\n  (짧은 변 1.5 m 이하 · 긴 변 2.5배 이하)이고 바로 옆에 같은 레이어 선이 거의 없는 것. 벽에 박힌 기둥도. 사방이 벽인 작은 실 · 샤프트는 아님.\n- 벽선이 창 · 문 사각형 옆을 그대로 지나가고 사각형이 벽선에서 살짝 어긋나 있으면 창 둘레로 실처럼 가는 해치가 생기던 것을 고침 —\n  30 mm 보다 가는 부분은 칠하지 않음.",
+        "version": "0.8.0",
+        "date": "2026-12-15",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.8.0.exe",
+        "sha256": "36c7db54e087d1a13772e6f3858d7bd508940a085d570de19f1310525a2760fb",
+        "size": 83378907,
+        "notes": "- 벽 · 기둥 채우기 넣기 전 확인 (호용 '일러스트는 미리보기 보여주고 원인도 바로 알 수 있어야'): 채울 면을 계산한 뒤 이상한 곳이 있으면 일러스트 · 포토샵에 넣기 전에 창을 띄워요 — 영역 그림(벽선 · 칠할 면) 위에\n  - 빨강 = 안 채워진 벽선: 옆 면이 안 칠해진 까닭 (넓어서 실로 봄 — 벽 끝이 안 막힘 · 벽선 몫이 적음 · 가는 틈 · 면이 안 닫힘)\n  - 주황 = 도면 벽 두께보다 두껍게 칠한 면 (작은 실 · 샤프트면 보이드로)\n  - 목록을 누르면 그 자리를 크게. [이대로 넣기] · [채우기 없이 넣기].\n- PDF 를 뽑은 뒤에야 셀 수 있어서 설정 창이 아니라 조립할 때 떠요. 설정 창 '벽 · 기둥 채우기' 줄에 '넣기 전 확인'(처음 켬). 확인할 곳은 assemble.log 에도.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.1.exe.part1",
-            "sha256": "7e4dd35e4fab3c216ae754dd69772386d903bfc980d7ead1023000ed5d217984",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.8.0.exe.part1",
+            "sha256": "fc00e35a02f9786655ea95f91bcbdf02ee6a5e6e5f84d8c38837c4e0f8e4e736",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.7.1.exe.part2",
-            "sha256": "3c303c40dfcefbe405bd6cb2be3ea965e9a0ce58a08c3871976b5348923cde31",
-            "size": 36179267
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.8.0.exe.part2",
+            "sha256": "fe6ee3c45c5d18bac515af53762dad2c835e7ea51b48f5203e69c4602f422574",
+            "size": 36192987
           }
         ],
         "min_hub": "0.11.0"
