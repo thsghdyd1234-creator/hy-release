@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.190.0",
+        "version": "1.191.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.190.0.exe",
-        "sha256": "15df780c67c6e35d45118c12d1fc26793f968a8619ff3572bd04603be364ff97",
-        "size": 67292993,
-        "notes": "- 코어 그리기 HYCORE (호용 '코어 자체를 그리는 기능도 그리기에 · 화장실 따로하고 묶은 버전도 · 코어를 만들고 나면 방화계단 부분을 그냥 거기에 병합' → '코어에서 중요한건 조합과 컴팩트함'): 피난계단 · EV · 화장실을 일자형 · 양면형(계단 옆에 앞 EV · 뒤 화장실) · 홀형(가운데 승강장 — 계단 · EV · 화장실을 아래 · 위 줄로 나눔, 계단은 줄 안 또는 끝에 90° 돌려) 조합으로 만들어 넓이 작은 순으로 커서에 붙임. 화장실은 깊이에 맞춰 넓게(칸이 뒤 벽) · 깊게(칸이 옆 벽) 중 고르고, 남는 곳은 깊이 600 + 벽 이상이면 PS · EPS, 아니면 벽으로 채움 (한 줄 요약에 가로 × 세로 · ㎡ · 남는 곳).\n- 키: N · B 다른 조합 · R 90° · A 각도 · F 뒤집기 · P 기준점 · E EV 수 · K 인승(승강로는 TKE 기계실 없는 승객용 표 — 8 ~ 24인승) · T 화장실 묶음/따로 · W 화장실 기구 수 · G 피난계단 넣기/빼기 · S 놓인 피난계단 둘레에. 값은 다음에도 그대로 (hycad.json core).\n- 피난계단은 계단 탭 값으로 풀어 계단 블록(값 HY_STAIR — 스케치업 SR·01)으로 놓고 계단실 벽은 코어 벽과 합침 (계단 그리기와 같은 길). S = 이미 놓인 피난계단을 고르면 계단은 그대로 두고 그 계단실이 조합의 계단 자리에 오게 코어를 둘레에 그린 뒤 계단 벽을 다시 맞춤.\n- 화장실 HYTOILET: 방 안쪽 두 구석 → 출입문 벽 클릭 → 남/여 — 장애인 칸 1600×2000(문 바깥 열림 · 손잡이 · 회전 지름 1400) · 대변기 칸 900×1500(문 600) · 소변기 750 간격 · 세면대 · 통로 1500 · 출입문을 그 방에 맞춰 (넓게/깊게 맞는 쪽, 안 들어가는 기구는 빼고 알림). 장애인 칸 크기는 법령 원문을 아직 확인 못 한 값.\n- Claude 창(HYAI) 도구 draw_toilet(영역 · 출입문 쪽 · 기구 수 → 화장실을 자세히 그린 안 — [도면에 넣기]) · core_options(HYCORE 와 같은 조합 목록 — 어느 조합이 왜 맞는지 권함).\n- 리본 그리기 ▾ 에 코어 · 화장실. 코어의 승강로 · 화장실 출입구는 벽에 뚫어 그림 — 계단실 문 · HYTOILET 화장실의 출입문 구멍은 HYDOOR 로.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.191.0.exe",
+        "sha256": "723651a8a25733c1ba2a455f90dd74d2f4d718892e321a2d1d438af9d5597f56",
+        "size": 67308202,
+        "notes": "- 정리 탭 검수를 내보내기 기준으로 (호용 '도면 검수가 ui 도 기능도 애매 — 스케치업 내보내기 했을 때 오류가 날 만한 부분이나 hle 일러스트 해치 이상하게 생길 부분' · '바닥 생성 안 됨 · 벽 안 올라옴이나 표시해서 바로 수정하게'): 검수 맨 위 [스케치업 3D | 선 (열린 끝 · 잔선)].\n  - 스케치업 3D: 도곽을 고르고 [3D 검수하기] → 켜 둔 스케치업(hy CADPaste 0.42 · 면 치유 0.27)이 보내기와 같은 계산을 돌려 3D 가 안 생기는 곳을 알려 줘요 — 바닥 안 생김 · 벽 안 올라옴 · 열린 끝 · 벽 조각 · 단면. 곳마다 까닭과 고칠 방법 한 줄, [보기] = 캐드 화면을 그 자리로 옮겨 굵게, 줄에 마우스를 올리면 그 자리만 밝게, 열린 끝은 [잇기](가장 가까운 벽선까지 선 하나 — U 한 번).\n  - 보이드 · 문 · 창 자리는 일부러 비운 곳이라 안 알려요. 도면을 고치면 '다시 검수' 알림.\n  - 예전 검수(열린 끝 · 겹친 선 · 틀어진 선)는 '선' 보기에 그대로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.190.0.exe.part1",
-            "sha256": "aed5ff378682ea3b33287e53b231953177f7581269e2a7b78cdcee2eae1c4933",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.191.0.exe.part1",
+            "sha256": "220b4886f135c7453ff692cb691c51c31b3894a97c565b83768b671e219eeeb3",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.190.0.exe.part2",
-            "sha256": "2e855b4f1296d67218e179d4681a811012c9d37dadcdf473afb3e46e5bcbe2f3",
-            "size": 20107073
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.191.0.exe.part2",
+            "sha256": "56b6ebbcd0f29df14a91b9caab968db562e11ad6188ca916a19d9d3a0a7ae11b",
+            "size": 20122282
           }
         ],
         "min_hub": "0.11.0"
