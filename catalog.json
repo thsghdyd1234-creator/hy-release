@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.198.0",
+        "version": "1.199.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.198.0.exe",
-        "sha256": "9df1ff1da7112575ada71600d1877fff00ec52e1aaed292d4aac591b77be37c9",
-        "size": 67363328,
-        "notes": "- 면적표 용도 칸 (호용 '이름마다 아니면 층마다를 하면 용도는 안내보내져'):\n  - 이름마다 · 층마다로 묶은 면적표에도 실 이름 옆에 용도 칸 (용도를 정한 실이 있을 때). 용도마다는 예전처럼 묶음 칸이 용도.\n  - 같은 이름을 한 줄로 합칠 때 용도가 서로 다르면 다 적음.\n  - [면적표] 탭 '용도 칸' 체크로 끔. 엑셀 '면적' · '이름별' 시트에도 맨 뒤 칸에 용도.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.199.0.exe",
+        "sha256": "a0f837e32a1867c54bd1cec906c1ceb79a305fc8ac10279ed2fff7552ee53c02",
+        "size": 67364988,
+        "notes": "- 실 자동으로 찾기 — 선이 있는 곳에서만 나눔 (호용 '내가 선을 그어서 정리하면 되는데 지금은 선이 없어도 구획이 되고 있는거 같으니'):\n  - 벽 없이 이어진 공간에 이름이 둘이면 벽 모서리를 이어 어림으로 나누던 것을 처음 값에서 끔. 이제 한 공간으로 두고 '나눌 곳에 선을 그으세요'로 알림. 예전처럼 나누려면 '선이 없어도 나누기' 체크.\n  - 그은 선은 벽 레이어가 아니어도 됨 (5_ETC · 0 레이어 포함). 벽에서 30 cm 안으로 모자라거나 벽면에 딱 맞춘 선도 닫힌 것으로 봄. 중심선 · 치수 · 해치 · 줄자 레이어 선은 예전처럼 안 봄.\n  - 문 자리 · 벽 끝 작은 틈 · 밖으로 열린 곳은 그대로 스스로 막음.\n- 문 건너편 벽이 모서리에 조금(10 cm)만 남은 문으로 방이 새던 것을 고침 — 조리실이 바깥 홀과 한 칸이 되던 것. 같은 까닭으로 문 자리 벽 두께가 화장실 넓이에 섞이던 것도 빠지고, 옆 샤프트 · 작은 승강기도 따로 잡힘.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.198.0.exe.part1",
-            "sha256": "03b6bc1ea35c0828f45a79cd05d24f7250ec9edc0b8ca3a000a1c87de9cbd31b",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.199.0.exe.part1",
+            "sha256": "169254501e12b76bd5d14b58b46451f4c8a96d56b03e8573477829a2d9708c61",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.198.0.exe.part2",
-            "sha256": "5b9ecc4a845f01b1d02bbe8bf37209797d1503cc6342225987e1064b25697d28",
-            "size": 20177408
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.199.0.exe.part2",
+            "sha256": "18d654c3b16392e6284a5151a3140e01cefcfb3c8e689997946b4ba7b053df0b",
+            "size": 20179068
           }
         ],
         "min_hub": "0.11.0"
