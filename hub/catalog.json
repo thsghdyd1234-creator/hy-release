@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.191.0",
+        "version": "1.192.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.191.0.exe",
-        "sha256": "723651a8a25733c1ba2a455f90dd74d2f4d718892e321a2d1d438af9d5597f56",
-        "size": 67308202,
-        "notes": "- 정리 탭 검수를 내보내기 기준으로 (호용 '도면 검수가 ui 도 기능도 애매 — 스케치업 내보내기 했을 때 오류가 날 만한 부분이나 hle 일러스트 해치 이상하게 생길 부분' · '바닥 생성 안 됨 · 벽 안 올라옴이나 표시해서 바로 수정하게'): 검수 맨 위 [스케치업 3D | 선 (열린 끝 · 잔선)].\n  - 스케치업 3D: 도곽을 고르고 [3D 검수하기] → 켜 둔 스케치업(hy CADPaste 0.42 · 면 치유 0.27)이 보내기와 같은 계산을 돌려 3D 가 안 생기는 곳을 알려 줘요 — 바닥 안 생김 · 벽 안 올라옴 · 열린 끝 · 벽 조각 · 단면. 곳마다 까닭과 고칠 방법 한 줄, [보기] = 캐드 화면을 그 자리로 옮겨 굵게, 줄에 마우스를 올리면 그 자리만 밝게, 열린 끝은 [잇기](가장 가까운 벽선까지 선 하나 — U 한 번).\n  - 보이드 · 문 · 창 자리는 일부러 비운 곳이라 안 알려요. 도면을 고치면 '다시 검수' 알림.\n  - 예전 검수(열린 끝 · 겹친 선 · 틀어진 선)는 '선' 보기에 그대로.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.192.0.exe",
+        "sha256": "d03d1a11d0a0a6d4c4aba6eb873b8ffd408d6e7646189a60a60af32cb8ecef06",
+        "size": 67312495,
+        "notes": "- 패널 [그리기] › [코어] 보기 (호용 '패널에는 없군'): HYCORE 값(구성 · 피난계단 넣기 · EV 대수 · 벽 두께 · 인승 · 화장실 기구 수 · 장애인 칸)을 칸으로 고치면 조합이 넓이 작은 순으로 바로 나오고(작은 평면 · 가로 × 세로 · ㎡ · 샤프트 · 남는 곳), 고른 조합은 큰 미리보기 + 아래 띠 [코어 그리기]. 다른 길 [놓인 피난계단 둘레에] · [화장실 방 그리기](HYTOILET).\n- 고른 조합은 설정 core.pick 에 기억 — HYCORE 를 명령줄에서 쳐도 그 조합부터, N · B 로 바꾼 것도 패널에 남음 (값을 바꿔 크기가 달라지면 같은 꼴의 조합). 피난계단은 [계단] 보기 값을 보일 때마다 다시 읽음.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.191.0.exe.part1",
-            "sha256": "220b4886f135c7453ff692cb691c51c31b3894a97c565b83768b671e219eeeb3",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.192.0.exe.part1",
+            "sha256": "7c1a299af699ff7c08526d31959f692297b7e110723bb8b29f55333e4dfcd155",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.191.0.exe.part2",
-            "sha256": "56b6ebbcd0f29df14a91b9caab968db562e11ad6188ca916a19d9d3a0a7ae11b",
-            "size": 20122282
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.192.0.exe.part2",
+            "sha256": "d87c08dd02645a18b79b46bcf0841b702f26fae2b6b795d4211bb5c4b1b63f8e",
+            "size": 20126575
           }
         ],
         "min_hub": "0.11.0"
