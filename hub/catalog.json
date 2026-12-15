@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.195.0",
+        "version": "1.196.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.195.0.exe",
-        "sha256": "88730bf79fa1132da5ec9b9ff771cd8999a7ecc59b081a1fbd180d5cd981abc5",
-        "size": 67325893,
-        "notes": "- UX 를 '다른 층 그림 지우기'로 넓힘 (호용 '지우기는 윗층 지우기를 많이 사용할 것 같아' → 셋 다):\n  - **Enter** — 하늘색 윗층 겹쳐 보기가 켜져 있으면 그것부터 끔. 꺼져 있으면 예전처럼 화면 가운데 도곽의 아래층 실루엣을 지움 (클릭 없이 둘 다 지우려면 UX → Enter 를 두 번). 질문 끝 <…>에 이번 Enter 가 할 일이 보임.\n  - **S (화면)** — 지금 화면에 걸친 아래층 실루엣을 모두 지우고 윗층 겹쳐 보기도 끔. 위에서 본 돌리지 않은 화면에서만.\n  - **A (모두)** — 이 도면의 아래층 실루엣을 모두 지우고 윗층 겹쳐 보기도 끔.\n  - 클릭은 그대로 (회색 = 그 실루엣 지우기 · 하늘색 = 겹쳐 보기 끄기). 명령 하나 = U 한 번.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.196.0.exe",
+        "sha256": "e8d2393ceb201f36ddbbbf376db0ca41626e4a4058c2dc17a471c39b0f4b8913",
+        "size": 67346812,
+        "notes": "- 코어 모양 — 곡면 외벽 · 부채꼴 · 원형 (호용 '보통은 곡면 외벽 (부채꼴 형상에 붙는 코어)' · '그걸 계산을 해 낼 수 있어야'):\n  - 패널 [코어] '모양' 칩 [네모 · 곡면 외벽 · 부채꼴 · 원형] · 곡면이면 '외벽 반지름' · [원 안 (바깥 외벽) | 원 밖 (중정 · 안쪽 호)]. HYCORE 의 M 으로도 바꿈.\n  - 조합(일자형 · 세로줄형 · 홀형 …)은 그대로 풀고 둘레만 바꿈 — 방은 네모 그대로, 둘레와 네모 사이 남는 곳은 600 × 600 이 들어가면 샤프트(PS), 아니면 벽.\n  - **곡면 외벽**: 코어 뒤가 외벽 원 위. 원 안이면 네모 뒤 두 구석이 호에 닿고, 원 밖이면 뒤 가운데가 닿음. 외벽 쪽에는 코어 벽을 따로 안 그림 (외벽이 벽). 문 · 계단 출입이 없는 면을 외벽 쪽으로 돌려 둠 (그런 면이 없는 조합은 뺌).\n  - **부채꼴**: 곡면 외벽 + 양 옆 벽이 원 중심을 향함. 문이 앞 한 면에 모인 조합만. 반지름이 작아 옆 벽이 코어를 못 감싸면 곡면 외벽 꼴로 + 알림.\n  - **원형**: 네모 + 앞 홀(깊이 1,800)을 감싸는 원, 맨 앞에 출입구 1,800. 문이 한 면에 모인 조합만.\n  - HYCORE (곡면 외벽 · 부채꼴): 외벽 선(호 · 원 · 폴리선 호 마디 · 스플라인/타원은 고른 자리 둘레로 맞춘 원)을 고르면 그 반지름으로 다시 풀고, 커서를 따라 코어가 외벽을 미끄러짐. 커서가 원 안이면 원 안, 밖이면 원 밖. N · B 조합 · F 뒤집기 · M 곡면 외벽 ↔ 부채꼴 · C 다른 외벽 선. 선 없이 Enter = 지난 반지름 · 원 중심 클릭.\n- 코어 층고 칸 (호용 '계단 높이 치면 계단까지 표현 · 높이에 따라 코어 크기가 달라질 수도'): [코어] '피난계단 넣기' 아래 '층고' (비우면 [계단] 보기 층고) + [층]에서 정한 층고 칩. 바꾸면 피난계단 단 높이 · 단 수 · 계단실 크기와 조합 크기가 바로 바뀜 ('층고 4,500 → 단 높이 … × …단 · 계단실 …'). HYCORE 도 이 층고로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.195.0.exe.part1",
-            "sha256": "c6e7ef39cf3668b0afc438225e6621b50b69dcc8b980233069b5420e104e3202",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.196.0.exe.part1",
+            "sha256": "099bef9bd49a9055d21d2d2fa80a1a1b0e3270ab4e28c6bd0db8185d6c5458b7",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.195.0.exe.part2",
-            "sha256": "fe40c7f69fde1871b0cdf987def86e4e26f711ebff478e878544685149dbf8b9",
-            "size": 20139973
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.196.0.exe.part2",
+            "sha256": "27d749582c4ecb3d8bf912c83ae022bc5b25e2470052c7efd4fd65aa3bc2c9d5",
+            "size": 20160892
           }
         ],
         "min_hub": "0.11.0"
