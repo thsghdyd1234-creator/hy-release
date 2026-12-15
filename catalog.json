@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "tools": [
     {
       "id": "ai2ps",
@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.199.0",
-        "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.199.0.exe",
-        "sha256": "a0f837e32a1867c54bd1cec906c1ceb79a305fc8ac10279ed2fff7552ee53c02",
-        "size": 67364988,
-        "notes": "- 실 자동으로 찾기 — 선이 있는 곳에서만 나눔 (호용 '내가 선을 그어서 정리하면 되는데 지금은 선이 없어도 구획이 되고 있는거 같으니'):\n  - 벽 없이 이어진 공간에 이름이 둘이면 벽 모서리를 이어 어림으로 나누던 것을 처음 값에서 끔. 이제 한 공간으로 두고 '나눌 곳에 선을 그으세요'로 알림. 예전처럼 나누려면 '선이 없어도 나누기' 체크.\n  - 그은 선은 벽 레이어가 아니어도 됨 (5_ETC · 0 레이어 포함). 벽에서 30 cm 안으로 모자라거나 벽면에 딱 맞춘 선도 닫힌 것으로 봄. 중심선 · 치수 · 해치 · 줄자 레이어 선은 예전처럼 안 봄.\n  - 문 자리 · 벽 끝 작은 틈 · 밖으로 열린 곳은 그대로 스스로 막음.\n- 문 건너편 벽이 모서리에 조금(10 cm)만 남은 문으로 방이 새던 것을 고침 — 조리실이 바깥 홀과 한 칸이 되던 것. 같은 까닭으로 문 자리 벽 두께가 화장실 넓이에 섞이던 것도 빠지고, 옆 샤프트 · 작은 승강기도 따로 잡힘.",
+        "version": "1.200.0",
+        "date": "2026-12-16",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.200.0.exe",
+        "sha256": "a20c09ff513b803f6f4b42536192b97560aa037adc1283c11be7be666fc6a9e3",
+        "size": 67368443,
+        "notes": "- 보이드(XX) · 면적 · 해치 둘레 찾기 속도 (호용 'xx 보이드 요소가 많을땐 계산이 많아져서 그런가 렉이 엄청나게 걸리는데'):\n  - 나무 · 사람 · 좌석처럼 선이 촘촘한 블록이 있는 도면에서 틈을 메워 둘레를 찾는 계산을 다시 짬. 결과는 그대로 (실제 1 ~ 3층 자료로 견줌 — 오래 걸리던 자리가 10초 → 2초, 38초 → 3초 안팎).\n  - 보이드를 넣을 때마다 도면의 X 선을 모두 다시 그리던 것을 없앰. 이미 X 가 있는 칸을 다시 찍을 때만 예전처럼.\n  - 클릭마다 도면 객체의 크기를 모두 새로 재던 것을, 바뀐 객체만 다시 재게 함.\n  - 둘레 찾기가 0.7초 넘게 걸리면 기록(logs\\cad_palette.log)에 걸린 시간을 남김.\n- 경사로 미끄럼 방지 줄이 작은 축척(1:300 등)에서 안 보이던 것을 고침 — 화살표 둘레의 비우는 폭을 경사로 폭에 맞춰 줄임. 화살표를 끄면 줄을 끊지 않음. 이미 놓은 경사로는 고치기로 다시 그리면 나옴.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.199.0.exe.part1",
-            "sha256": "169254501e12b76bd5d14b58b46451f4c8a96d56b03e8573477829a2d9708c61",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.200.0.exe.part1",
+            "sha256": "233681c37054f1c47d8196dc7b8e94cfc64f0da4e16c4a1a8ba6b17cd292e3de",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.199.0.exe.part2",
-            "sha256": "18d654c3b16392e6284a5151a3140e01cefcfb3c8e689997946b4ba7b053df0b",
-            "size": 20179068
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.200.0.exe.part2",
+            "sha256": "a1cc4e1c691e9e0bd0c2c61bfa8c95b3e3c0d5b9b6adc8dc54dec9bb195ae29f",
+            "size": 20182523
           }
         ],
         "min_hub": "0.11.0"
