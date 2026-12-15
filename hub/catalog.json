@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.196.0",
+        "version": "1.197.0",
         "date": "2026-12-15",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.196.0.exe",
-        "sha256": "e8d2393ceb201f36ddbbbf376db0ca41626e4a4058c2dc17a471c39b0f4b8913",
-        "size": 67346812,
-        "notes": "- 코어 모양 — 곡면 외벽 · 부채꼴 · 원형 (호용 '보통은 곡면 외벽 (부채꼴 형상에 붙는 코어)' · '그걸 계산을 해 낼 수 있어야'):\n  - 패널 [코어] '모양' 칩 [네모 · 곡면 외벽 · 부채꼴 · 원형] · 곡면이면 '외벽 반지름' · [원 안 (바깥 외벽) | 원 밖 (중정 · 안쪽 호)]. HYCORE 의 M 으로도 바꿈.\n  - 조합(일자형 · 세로줄형 · 홀형 …)은 그대로 풀고 둘레만 바꿈 — 방은 네모 그대로, 둘레와 네모 사이 남는 곳은 600 × 600 이 들어가면 샤프트(PS), 아니면 벽.\n  - **곡면 외벽**: 코어 뒤가 외벽 원 위. 원 안이면 네모 뒤 두 구석이 호에 닿고, 원 밖이면 뒤 가운데가 닿음. 외벽 쪽에는 코어 벽을 따로 안 그림 (외벽이 벽). 문 · 계단 출입이 없는 면을 외벽 쪽으로 돌려 둠 (그런 면이 없는 조합은 뺌).\n  - **부채꼴**: 곡면 외벽 + 양 옆 벽이 원 중심을 향함. 문이 앞 한 면에 모인 조합만. 반지름이 작아 옆 벽이 코어를 못 감싸면 곡면 외벽 꼴로 + 알림.\n  - **원형**: 네모 + 앞 홀(깊이 1,800)을 감싸는 원, 맨 앞에 출입구 1,800. 문이 한 면에 모인 조합만.\n  - HYCORE (곡면 외벽 · 부채꼴): 외벽 선(호 · 원 · 폴리선 호 마디 · 스플라인/타원은 고른 자리 둘레로 맞춘 원)을 고르면 그 반지름으로 다시 풀고, 커서를 따라 코어가 외벽을 미끄러짐. 커서가 원 안이면 원 안, 밖이면 원 밖. N · B 조합 · F 뒤집기 · M 곡면 외벽 ↔ 부채꼴 · C 다른 외벽 선. 선 없이 Enter = 지난 반지름 · 원 중심 클릭.\n- 코어 층고 칸 (호용 '계단 높이 치면 계단까지 표현 · 높이에 따라 코어 크기가 달라질 수도'): [코어] '피난계단 넣기' 아래 '층고' (비우면 [계단] 보기 층고) + [층]에서 정한 층고 칩. 바꾸면 피난계단 단 높이 · 단 수 · 계단실 크기와 조합 크기가 바로 바뀜 ('층고 4,500 → 단 높이 … × …단 · 계단실 …'). HYCORE 도 이 층고로.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.0.exe",
+        "sha256": "6fedb95d419005d6efe47b733c80bef2b5e51cf323daa3786313d935eb0d1450",
+        "size": 67356009,
+        "notes": "- 코어 (호용 '화장실 가구 디테일이 너무 별론데 eps가 비현실적으로 크고 대변기는 이걸로 해 그리고 저기 보면 벽이 터져있는 부분은' · '이런식으로 해야 현실적인 ps 크기를 가져갈 수 있지 않나'):\n  - **대변기 블록 B-대변기-032** (호용이 고름). 오른쪽 버튼 상자가 붙은 블록이라 변기 가운데를 칸 가운데에 맞춤.\n  - **샤프트 크기 현실적으로**: PS 한 칸 2.5㎡ · EPS 3㎡ 까지. 넘으면 그만큼만 샤프트, 나머지는 창고 (좁으면 EPS · PS 두 칸). 곡면 · 부채꼴 남는 곳도 외벽을 따라 긴 띠는 PS 한 칸씩 벽으로 나누고, 뭉툭하게 넓으면 창고.\n  - **휜 일자형** (곡면 외벽 · 부채꼴, 원 안): 일자형을 방 사이 벽에서 토막 내 호를 따라 하나씩 돌려 놓음 — 앞(복도)은 매끄럽게 이어지고 외벽 쪽 쐐기 · 활꼴만 PS 로 남음. 목록에 '휜 일자형' 으로 늘 나옴.\n  - **벽 터짐 고침**: 곡면 · 부채꼴에서 안쪽 승강장으로 열리는 문까지 밖으로 길을 늘여 외벽 쪽 남는 곳에 길이 뚫렸던 것 — 네모 둘레에 있는 문만 길을 냄.\n  - 아직: 창고에는 문이 없음 (자리만), 계단을 옆으로 눕힌 조합은 다음에.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.196.0.exe.part1",
-            "sha256": "099bef9bd49a9055d21d2d2fa80a1a1b0e3270ab4e28c6bd0db8185d6c5458b7",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.0.exe.part1",
+            "sha256": "b3deeeabb88fe9fc33895ccb5a0f99533af9c4eab821c897e5d9bf5708b87640",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.196.0.exe.part2",
-            "sha256": "27d749582c4ecb3d8bf912c83ae022bc5b25e2470052c7efd4fd65aa3bc2c9d5",
-            "size": 20160892
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.197.0.exe.part2",
+            "sha256": "072cd5fed9f64f830d6aeefe5668fce94c3757309d7e4163556e9dfcba32502b",
+            "size": 20170089
           }
         ],
         "min_hub": "0.11.0"
