@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.200.0",
+        "version": "1.203.0",
         "date": "2026-12-16",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.200.0.exe",
-        "sha256": "a20c09ff513b803f6f4b42536192b97560aa037adc1283c11be7be666fc6a9e3",
-        "size": 67368443,
-        "notes": "- 보이드(XX) · 면적 · 해치 둘레 찾기 속도 (호용 'xx 보이드 요소가 많을땐 계산이 많아져서 그런가 렉이 엄청나게 걸리는데'):\n  - 나무 · 사람 · 좌석처럼 선이 촘촘한 블록이 있는 도면에서 틈을 메워 둘레를 찾는 계산을 다시 짬. 결과는 그대로 (실제 1 ~ 3층 자료로 견줌 — 오래 걸리던 자리가 10초 → 2초, 38초 → 3초 안팎).\n  - 보이드를 넣을 때마다 도면의 X 선을 모두 다시 그리던 것을 없앰. 이미 X 가 있는 칸을 다시 찍을 때만 예전처럼.\n  - 클릭마다 도면 객체의 크기를 모두 새로 재던 것을, 바뀐 객체만 다시 재게 함.\n  - 둘레 찾기가 0.7초 넘게 걸리면 기록(logs\\cad_palette.log)에 걸린 시간을 남김.\n- 경사로 미끄럼 방지 줄이 작은 축척(1:300 등)에서 안 보이던 것을 고침 — 화살표 둘레의 비우는 폭을 경사로 폭에 맞춰 줄임. 화살표를 끄면 줄을 끊지 않음. 이미 놓은 경사로는 고치기로 다시 그리면 나옴.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.203.0.exe",
+        "sha256": "83aa9318cf6d362e800ff17aae01625d0032984d1a6046d36e04d0f97ce1758f",
+        "size": 67378288,
+        "notes": "- 코어(HYCORE) 조합 더하기:\n  - 'EV뒤계단형' (호용 'EV 뒷 창고자리에 피난계단이 들어가면 전체 코어 크기를 줄일 수'): 피난계단을 눕혀 EV 줄 뒤(외벽 쪽)에 두고 출입은 줄 끝 옆 — 줄이 계단 길이만큼 짧아짐 (네모 82.7㎡ · 남는 곳 없음, 곡면 외벽 R20 휜 것 82.8㎡). 네모 · 곡면 외벽 모두, 화장실 키움도.\n  - 휜 일자형의 줄 끝 출입은 계단 문만 받음 (세로줄형 옆 문을 앞으로 잘못 읽을 수 있었음).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.200.0.exe.part1",
-            "sha256": "233681c37054f1c47d8196dc7b8e94cfc64f0da4e16c4a1a8ba6b17cd292e3de",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.203.0.exe.part1",
+            "sha256": "c522f9088753806879561175d292d0c5a9a44da293b75b2064f3bbd092eb7775",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.200.0.exe.part2",
-            "sha256": "a1cc4e1c691e9e0bd0c2c61bfa8c95b3e3c0d5b9b6adc8dc54dec9bb195ae29f",
-            "size": 20182523
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.203.0.exe.part2",
+            "sha256": "6de9e5fb14592bcd95525da9d82ca9ca4dae50a9d328da252ecadb45a29c21bb",
+            "size": 20192368
           }
         ],
         "min_hub": "0.11.0"
