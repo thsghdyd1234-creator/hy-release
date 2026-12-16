@@ -4107,12 +4107,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "4.4.0",
+        "version": "4.4.1",
         "date": "2026-12-16",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-rd-sectionbox/yl-rd-sectionbox-4.4.0.rbz",
-        "sha256": "cc797cd609e7c89f472829740d51171c00ef2d1c734c278b9d4057109df08bfb",
-        "size": 88185,
-        "notes": "- 선 단면: 떨어진 선 여럿을 한 단면으로 (분동처럼 지그재그 하나로 못 긋는 곳)\n  - 긋는 중 Tab(또는 Ctrl+클릭)으로 선을 떼고 다음 선을 이어 긋습니다. 뗀 자리는 점선으로 보이고 단면이 아닙니다.\n  - 꺾인 단면 장면 하나에 선마다 자기 동을 자른 모습이 같이 담깁니다.\n    두 선 사이는 가르는 면 하나 — 옆으로 떨어진 동이면 보는 방향과 나란한 면이라 정면 장면에서 이음이 안 보입니다.\n  - 거꾸로 그은 선은 저절로 같은 쪽을 보게 맞춥니다.\n  - 패널: 묶음마다 [+ 떨어진 선 더하기 (분동)] (이미 그은 단면선에 선을 더 긋기) · 선마다 [선 빼기].\n  - 이름표 번호 · 패널 줄 · 기호는 진짜 구간만 셉니다 (선을 잇는 자리는 빼고).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-rd-sectionbox/yl-rd-sectionbox-4.4.1.rbz",
+        "sha256": "e13dc040b5dff7e32134ecfcb033aec80cb2f2756b9bce9fb03b877212b26195",
+        "size": 90102,
+        "notes": "- 고침(꺼짐 대비): 단면선을 다 긋고 볼 쪽을 누른 직후 스케치업이 오류 보고서를 띄우며 꺼진 일(호용).\n  원인은 아직 못 봄 — 그래서 의심 가는 차례를 바꾸고 기록을 남깁니다.\n  - 묶음(꺾인 단면 · 합친 단면 · 깊이)을 만들 때 섹션 평면을 먼저 켜고 그 아래로 그룹 · 사본을 쌓던 것을,\n    그룹 · 사본을 다 넣은 뒤 평면을 넣고 켜는 차례로 (영역 단면과 같은 차례).\n  - 만든 장면으로 넘기기를 작업이 끝난 뒤 한 박자 늦게.\n  - 하던 일 기록 `%APPDATA%\\hy\\sectionline\\last_step.txt` — 다시 꺼지면 다음에 켤 때 어느 단계에서 멈췄는지 창으로 알립니다.",
         "min_hub": "0.13.0"
       },
       "history": [],
@@ -4130,7 +4130,9 @@
         "into": "yoolab_tools",
         "core_min": "4.0.0"
       },
-      "user_data": [],
+      "user_data": [
+        "%APPDATA%\\hy\\sectionline"
+      ],
       "requires": [
         "yoolab"
       ],
