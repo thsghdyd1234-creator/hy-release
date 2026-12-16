@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.209.0",
+        "version": "1.210.0",
         "date": "2026-12-17",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.209.0.exe",
-        "sha256": "570b5a247bb2e600e32e2a8b418f97820cc4f32b29e681a4bf89a28fc033249e",
-        "size": 67442150,
-        "notes": "- 천장도: 마감을 안 정한 실에도 원하는 해치를 넣어요 — [천장] '마감 안 정한 실의 해치' = 사각 격자(처음 600 × 600) · 한 방향 줄 · 해치 무늬(해치 탭 [해치 무늬]에서 고른 라이브러리 무늬 — 크기 · 더 돌리기) · 없음.\n  해치 무늬도 실마다 가장 긴 벽 방향 · 여백 같게. 실 마감 칸 첫 줄은 '마감 정하지 않음 · 기본 해치' (주석의 마감 두 줄은 빈 채로).\n- 천장도: EV(승강기 · 승강로) · 계단실 · 피난계단 · 보이드 · 샤프트는 처음에 꺼 둠 (목록에서 켜면 넣음). 화장실 · EV 홀 · 승강장 · 부속실은 천장이 있어 그대로 넣음.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.210.0.exe",
+        "sha256": "4ce601bb63c008858715dfb3a0ba5413fc64615b2e2b33c9d5c54b32125177b4",
+        "size": 67446648,
+        "notes": "호용 2026-12-17 '해치 안 들어가고 있는 거 같은데 · 화장실 지금 칸마다 다 따로 계산하고 있는 거 같아':\n\n- 천장도: 해치가 하나도 안 들어가던 것을 고쳤어요. 무늬를 정하기 전에 각도를 넣어 캐드가 해치마다 거절했어요 (eInvalidInput — 주석만 들어갔음). 용도별 해치의 라이브러리 무늬도 같은 순서로 고침.\n- 실 자동으로 찾기: 화장실로 짐작한 칸끼리 문 자리(벽 하나 두께를 사이에 두고 마주 본 문 자리) · 칸막이로 이어져 있으면 한 화장실로 묶어요 — 대변기 칸 · 세면대 앞 · 장애인 칸이 따로 셈되던 것.\n  넓이 = 칸 합 · 둘레는 문 자리 띠까지 이어서 (천장 해치가 한 장). 벽을 사이에 둔 남자 · 여자 화장실은 따로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.209.0.exe.part1",
-            "sha256": "8f475bcaa411f8ed03f164fe122f738323ac87ce91d27af3f8f1e90bef4aeba6",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.210.0.exe.part1",
+            "sha256": "68f0bd0b1048ace11eac1b7be72d24ef8fa7806d5d3f6a82afd3de47bba3e904",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.209.0.exe.part2",
-            "sha256": "fb8e1b25ca44c37f1c0b87a3c20439e21ddee29f09dece203c8bfa8e2de5099a",
-            "size": 20256230
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.210.0.exe.part2",
+            "sha256": "e9633a366651151fe5d6ab1a603306893b7c586f486d6cf195d2d3b0afd0b097",
+            "size": 20260728
           }
         ],
         "min_hub": "0.11.0"
