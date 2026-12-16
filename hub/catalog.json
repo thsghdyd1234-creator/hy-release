@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.207.0",
-        "date": "2026-12-16",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.207.0.exe",
-        "sha256": "bc3bc9b200ae121fb970d309d8344b6ff0f0b0a43f2a69a30e45ce5bd9befe36",
-        "size": 67405980,
-        "notes": "호용 2026-12-16 요청 '면적표 층별 표 따로 · 면적 글자 전용 레이어 · 해치 실별도':\n\n- 면적표를 층마다 따로 넣을 수 있게 했어요. [층 · 면적] 탭 실별 표와 면적표 창에 '층마다 따로 표도 (+ 전체 표)'를 켜면 1층 표, 2층 표, 3층 표, 그리고 전체 표를 나란히 넣어요 (한 번 클릭 = U 한 번).\n  - 다시 넣으면 놓인 표를 층마다 그 자리에서 고쳐요. 층이 없어진 표는 그대로 두고 알려 드려요.\n  - 고친 것: 면적표 창에서 고른 표 모양(선 · 줄 간격 · 숫자 표기)이 도면에 넣을 때 빠지던 것.\n- 면적 글자 · 면적표를 따로 된 레이어 7_TEXT-AREA 에 넣어요. 색 · 선종류는 7_TEXT 와 같아서 같은 두께로 뽑혀요. 이제 그 레이어만 끄면 면적 글자만 감춰져요.\n  - 이름표를 바꾸지 않았다면(7_TEXT) 저절로 새 이름이 돼요. 설정 › 레이어 이름표에서 바꾼 것을 알려 드려요.\n  - 이미 7_TEXT 에 놓인 면적 글자 · 표는 면적표 창 [전용 레이어로]로 한 번에 옮겨요. 끈 글자와 잠긴 레이어는 그대로 둬요.\n- 면적 해치를 [용도별 | 실별]로 고를 수 있게 했어요.\n  - 실별은 실 이름마다(침실1 · 침실2 는 '침실' 하나) 색 · 무늬를 정하고 '8_HAT-실-이름' 레이어에 칠해요.\n  - 다시 넣으면 그 실의 옛 해치를 바꿔요(용도별에서 실별로 바꿔도).",
+        "version": "1.208.0",
+        "date": "2026-12-17",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.208.0.exe",
+        "sha256": "221d78b5687397bd656f4e9cdd640d13c93485e92f867d6bcdbd450fbad430bd",
+        "size": 67438784,
+        "notes": "호용 2026-12-17 요청 '천장 평면도 해치 — 면적 계산의 실 구획 엔진으로 · 벽 안쪽만 · 사각 해치 · 주석은 선택 · 마감은 일반사항 선택 또는 직접 기입':\n\n- [그리기] › 해치 탭 맨 위에 [천장]을 더했어요 (해치 무늬 · 방사형 · 천장).\n  - 실은 면적 탭 '실 자동으로 찾기'와 같은 엔진으로 찾아요. 결과도 같이 써요. 둘레는 벽 안쪽 면이라 해치가 벽 속으로 들어가지 않아요.\n  - 실마다 마감을 골라요. 일반사항 15가지(T-BAR · M-BAR 텍스, CLIP-BAR 수지판, 석고보드 + 비닐페인트, 알루미늄 스팬드럴 · 루버, 노출 천장, CRC보드 …)에 없으면 '직접 기입'으로 두 줄 글과 무늬(격자 · 한 방향 줄 · 없음)를 적어요.\n  - 격자는 그 실의 가장 긴 벽 방향으로 놓고, 여백을 양쪽 같게 둬요. 가장자리 판은 반 장 이상이고, 딱 맞으면 온 장이에요.\n  - 마감 · 천장고는 같은 이름 실(사무실 1 · 사무실 2 …)에 같이 들어가요. 번호는 실마다예요.\n- 주석은 선택이에요. 실 이름 | 번호 · 천장고 상자 아래에 마감 두 줄을 쓰고, 실 안 점에서 지시선을 그어요.\n  - 건물 위 · 아래 줄에 겹치지 않게 늘어놓거나(처음 자리에서 가장 덜 옮김), 실 안에 놓아요.\n  - 주석은 '7_TEXT-천장' 레이어, 해치는 '8_HAT-천장' 레이어예요. 레이어를 끄면 천장도만 감춰요.\n- [천장도 넣기]는 U 한 번이에요. 다시 누르면 그 실들의 해치 · 주석만 바꾸고, 값은 도면에 남아 다음에 이어서 써요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.207.0.exe.part1",
-            "sha256": "cf602adfa6e9b5f1c5b195938be721d13a105c6dd25450066b1c704d5c8c0fbb",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.208.0.exe.part1",
+            "sha256": "83b9ef5b27f9173bbe07b291d7dc08e48f63a663e6aca05fff688737e129e6ed",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.207.0.exe.part2",
-            "sha256": "e987016dff08f645df14e4d4198f4b81ab806cf4521a6285239c0375c478b453",
-            "size": 20220060
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.208.0.exe.part2",
+            "sha256": "df75704bf818afbc00e9380b3bba1775c920109bccaf750dd9499ec46e28a40f",
+            "size": 20252864
           }
         ],
         "min_hub": "0.11.0"
