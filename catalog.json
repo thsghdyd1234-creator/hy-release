@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.203.0",
+        "version": "1.205.0",
         "date": "2026-12-16",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.203.0.exe",
-        "sha256": "83aa9318cf6d362e800ff17aae01625d0032984d1a6046d36e04d0f97ce1758f",
-        "size": 67378288,
-        "notes": "- 코어(HYCORE) 조합 더하기:\n  - 'EV뒤계단형' (호용 'EV 뒷 창고자리에 피난계단이 들어가면 전체 코어 크기를 줄일 수'): 피난계단을 눕혀 EV 줄 뒤(외벽 쪽)에 두고 출입은 줄 끝 옆 — 줄이 계단 길이만큼 짧아짐 (네모 82.7㎡ · 남는 곳 없음, 곡면 외벽 R20 휜 것 82.8㎡). 네모 · 곡면 외벽 모두, 화장실 키움도.\n  - 휜 일자형의 줄 끝 출입은 계단 문만 받음 (세로줄형 옆 문을 앞으로 잘못 읽을 수 있었음).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.205.0.exe",
+        "sha256": "68d6527c156d295e6a03e904d48aaf38c4e09e1622d40084642808150c6b6872",
+        "size": 67393216,
+        "notes": "- 그리드 탭에서 치수 숫자도 바로 조정 (호용 '저 밑에 진짜 치수 숫자 저것도 좀 편하게'):\n  - '치수 숫자 높이'(종이 mm) — 화살표 · 여백 · 치수 줄 간격이 같이 커지고, 기호도 그만큼 밖으로 나가요. 비우면 예전처럼 지금 치수 스타일 크기.\n  - 표기 '스타일대로 · 24320 · 24,320' — 보이는 글자만 정수로, 잰 길이는 그대로. 처음 값은 스타일대로.\n  - 그리드 놓기 · 그린 축선에 · 바깥 치수(HYDIM)에 모두 같이 쓰고, 치수 스타일 자체는 바꾸지 않아요.\n- [놓은 기호 · 치수도 이 크기로]: 이미 그린 축렬 기호와 치수를 골라 지금 크기 · 표기로 한 번에 (U 한 번). 기호는 축선 끝에 닿은 채 바깥으로 커지고, 창으로 골라도 다른 블록은 그대로.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.203.0.exe.part1",
-            "sha256": "c522f9088753806879561175d292d0c5a9a44da293b75b2064f3bbd092eb7775",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.205.0.exe.part1",
+            "sha256": "af0a11260f58ad8db91ecc0732c548fa87ff3298afc4636f6630c411e9d686d0",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.203.0.exe.part2",
-            "sha256": "6de9e5fb14592bcd95525da9d82ca9ca4dae50a9d328da252ecadb45a29c21bb",
-            "size": 20192368
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.205.0.exe.part2",
+            "sha256": "e2ee1c06b575d94df4d745f6c2d356c2e79f12ffd0ded334bbfc71312e03ee2c",
+            "size": 20207296
           }
         ],
         "min_hub": "0.11.0"
