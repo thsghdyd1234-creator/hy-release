@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.205.0",
+        "version": "1.206.0",
         "date": "2026-12-16",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.205.0.exe",
-        "sha256": "68d6527c156d295e6a03e904d48aaf38c4e09e1622d40084642808150c6b6872",
-        "size": 67393216,
-        "notes": "- 그리드 탭에서 치수 숫자도 바로 조정 (호용 '저 밑에 진짜 치수 숫자 저것도 좀 편하게'):\n  - '치수 숫자 높이'(종이 mm) — 화살표 · 여백 · 치수 줄 간격이 같이 커지고, 기호도 그만큼 밖으로 나가요. 비우면 예전처럼 지금 치수 스타일 크기.\n  - 표기 '스타일대로 · 24320 · 24,320' — 보이는 글자만 정수로, 잰 길이는 그대로. 처음 값은 스타일대로.\n  - 그리드 놓기 · 그린 축선에 · 바깥 치수(HYDIM)에 모두 같이 쓰고, 치수 스타일 자체는 바꾸지 않아요.\n- [놓은 기호 · 치수도 이 크기로]: 이미 그린 축렬 기호와 치수를 골라 지금 크기 · 표기로 한 번에 (U 한 번). 기호는 축선 끝에 닿은 채 바깥으로 커지고, 창으로 골라도 다른 블록은 그대로.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.206.0.exe",
+        "sha256": "bc11eb34ad1f5fe1a4d502203c706a43f42b16a556053b24a71194dd8c290730",
+        "size": 67396150,
+        "notes": "- 캐드가 '치명적 오류 · Unhandled e0434352h' 로 꺼지던 길 하나를 막음 (호용 '치명적 오류가 뜨면서 튕겨버렸어'):\n  - 기록: YGN 패널의 글자 폭을 재던 윈도우 글꼴 기능이 오류를 냈고, 화면을 그릴 때마다 되풀이되다가 캐드가 꺼졌어요.\n  - 이제 그런 오류가 나면 패널을 바로 떼어 내고 윈도우 기본 글꼴(맑은 고딕)로 다시 만들어요. 그래도 또 나면 패널만 닫고 캐드는 그대로 둬요.\n- 캐드나 다른 플러그인 쪽에서 난 화면 오류도 기록에 남겨요 — 또 꺼지면 까닭을 바로 찾을 수 있게.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.205.0.exe.part1",
-            "sha256": "af0a11260f58ad8db91ecc0732c548fa87ff3298afc4636f6630c411e9d686d0",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.206.0.exe.part1",
+            "sha256": "a238d5ea7dbda5a7fb6ea6031ba0c9866310add6471bf0ce0dd4e27c443e1917",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.205.0.exe.part2",
-            "sha256": "e2ee1c06b575d94df4d745f6c2d356c2e79f12ffd0ded334bbfc71312e03ee2c",
-            "size": 20207296
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.206.0.exe.part2",
+            "sha256": "c790cde9b6114d28d0a1553c573fe49ceee3b92afc75dd4a96f5696fb3d685dd",
+            "size": 20210230
           }
         ],
         "min_hub": "0.11.0"
