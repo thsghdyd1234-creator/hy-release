@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.206.0",
+        "version": "1.207.0",
         "date": "2026-12-16",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.206.0.exe",
-        "sha256": "bc11eb34ad1f5fe1a4d502203c706a43f42b16a556053b24a71194dd8c290730",
-        "size": 67396150,
-        "notes": "- 캐드가 '치명적 오류 · Unhandled e0434352h' 로 꺼지던 길 하나를 막음 (호용 '치명적 오류가 뜨면서 튕겨버렸어'):\n  - 기록: YGN 패널의 글자 폭을 재던 윈도우 글꼴 기능이 오류를 냈고, 화면을 그릴 때마다 되풀이되다가 캐드가 꺼졌어요.\n  - 이제 그런 오류가 나면 패널을 바로 떼어 내고 윈도우 기본 글꼴(맑은 고딕)로 다시 만들어요. 그래도 또 나면 패널만 닫고 캐드는 그대로 둬요.\n- 캐드나 다른 플러그인 쪽에서 난 화면 오류도 기록에 남겨요 — 또 꺼지면 까닭을 바로 찾을 수 있게.",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.207.0.exe",
+        "sha256": "bc3bc9b200ae121fb970d309d8344b6ff0f0b0a43f2a69a30e45ce5bd9befe36",
+        "size": 67405980,
+        "notes": "호용 2026-12-16 요청 '면적표 층별 표 따로 · 면적 글자 전용 레이어 · 해치 실별도':\n\n- 면적표를 층마다 따로 넣을 수 있게 했어요. [층 · 면적] 탭 실별 표와 면적표 창에 '층마다 따로 표도 (+ 전체 표)'를 켜면 1층 표, 2층 표, 3층 표, 그리고 전체 표를 나란히 넣어요 (한 번 클릭 = U 한 번).\n  - 다시 넣으면 놓인 표를 층마다 그 자리에서 고쳐요. 층이 없어진 표는 그대로 두고 알려 드려요.\n  - 고친 것: 면적표 창에서 고른 표 모양(선 · 줄 간격 · 숫자 표기)이 도면에 넣을 때 빠지던 것.\n- 면적 글자 · 면적표를 따로 된 레이어 7_TEXT-AREA 에 넣어요. 색 · 선종류는 7_TEXT 와 같아서 같은 두께로 뽑혀요. 이제 그 레이어만 끄면 면적 글자만 감춰져요.\n  - 이름표를 바꾸지 않았다면(7_TEXT) 저절로 새 이름이 돼요. 설정 › 레이어 이름표에서 바꾼 것을 알려 드려요.\n  - 이미 7_TEXT 에 놓인 면적 글자 · 표는 면적표 창 [전용 레이어로]로 한 번에 옮겨요. 끈 글자와 잠긴 레이어는 그대로 둬요.\n- 면적 해치를 [용도별 | 실별]로 고를 수 있게 했어요.\n  - 실별은 실 이름마다(침실1 · 침실2 는 '침실' 하나) 색 · 무늬를 정하고 '8_HAT-실-이름' 레이어에 칠해요.\n  - 다시 넣으면 그 실의 옛 해치를 바꿔요(용도별에서 실별로 바꿔도).",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.206.0.exe.part1",
-            "sha256": "a238d5ea7dbda5a7fb6ea6031ba0c9866310add6471bf0ce0dd4e27c443e1917",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.207.0.exe.part1",
+            "sha256": "cf602adfa6e9b5f1c5b195938be721d13a105c6dd25450066b1c704d5c8c0fbb",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.206.0.exe.part2",
-            "sha256": "c790cde9b6114d28d0a1553c573fe49ceee3b92afc75dd4a96f5696fb3d685dd",
-            "size": 20210230
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.207.0.exe.part2",
+            "sha256": "e987016dff08f645df14e4d4198f4b81ab806cf4521a6285239c0375c478b453",
+            "size": 20220060
           }
         ],
         "min_hub": "0.11.0"
