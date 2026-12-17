@@ -3262,22 +3262,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.213.0",
+        "version": "1.213.1",
         "date": "2026-12-17",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.213.0.exe",
-        "sha256": "25e4c7abe15db382787aa503d92183dd36a2e02be47bfc50a638c22a6866d5ed",
-        "size": 67486220,
-        "notes": "호용 2026-12-17 'A-106 천정도에서 계산 엔진만 다시 굴려 1층 면적표와 동기화 · 엔진대로면 실이 엄청 쪼개지는 걸 내가 합쳐놨다 → 이름표가 적게, 동일 종류의 해치를 편하게':\n\n- 천장도를 손본 면적표에 맞춰요 — [천장] 위 '면적표에 맞추기'에서 평면 도곽을 고르면 (처음엔 가장 잘 맞는 도곽을 저절로) 실 이름 · 용도 · 합친 실을 그대로 이어받아요. 도곽 자리 · 축척이 달라도 돼요.\n  쪼개진 칸은 손본 둘레 하나로 합치고 기둥 자리는 비워요. 면적표에 없는 칸(샤프트 · 아트리움)은 꺼 두고 따로 모아 둬요 — 켜면 넣어요. 평면이 안 맞거나 못 찾은 실이 있으면 알려 줘요.\n- 이름표를 종류마다 하나로 — 같은 이름 · 마감 · 천장고 실은 이름표 하나에 '현대식 마켓 (13곳)', 지시선은 가장 넓은 실에서. 목록 · 번호도 종류마다 한 줄이라 마감을 한 번만 고르면 돼요. 해치는 실마다 그대로. 면적표에 맞추면 처음부터 이렇게, [실마다]로 바꿀 수 있어요.\n  종류 이름표는 지워도 해치가 남고, 해치를 지우면 곳 수를 고쳐요.\n- 천장도에 층이 없으면 맞춘 평면의 층으로 번호(101 …)를 붙여요. 이름표 글자는 도곽 축척대로 (1:400 도곽이면 1:400), 여러 도곽을 한 번에 넣으면 도곽마다 따로 늘어놓아요.\n- 면적 창 [층 · 도면]에서 실 둘레가 안 칠해지던 것을 고침 (둘레를 안 읽고 있었음).",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.213.1.exe",
+        "sha256": "75136b6ffa78172830b31fdca604c6ab0314c20cc359acd3fbc19f1be6fded39",
+        "size": 67491684,
+        "notes": "호용 2026-12-17 '천장 기준 면적을 찾는 게 아니라 면적표 기준 천장을 찾는건데 저런 오류가 뜨네' ('못 맞췄어요 — 천장 쪽에서 찾은 실이 없어요'):\n\n- 면적표가 기준이에요 — 천장도에서 칸을 하나도 못 찾아도 천장도 벽선에 맞춰 자리를 잡고, 면적표의 실을 모두 그대로 놓아요. 일부 칸만 못 찾았을 때도 그 실을 빼지 않고 표 둘레 그대로 넣어요.\n- 벽선으로도 안 맞으면, 직접 고른 기준이고 두 도곽 축척이 같을 때 도곽 같은 자리에 놓고 알려 줘요. 읽은 선이 거의 없으면 벽 레이어를 켜라고 알려 줘요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.213.0.exe.part1",
-            "sha256": "b80078584690614250e331fc1b0a9f70f4e99d5ac1fb58fccc1e720af6791d60",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.213.1.exe.part1",
+            "sha256": "6a54df2255e8ec6dead33b3067b0ae5366b745b26ddf8fc4c47bf9233ee4c007",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.213.0.exe.part2",
-            "sha256": "600906a9787d1c3557e68913d7fbe22062e660267991dd67fbe70e906b0618a6",
-            "size": 20300300
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.213.1.exe.part2",
+            "sha256": "cba8721aaab7d8815e7fbf6f5caf3878c4ce61cbb28946eec93ea92ba15f0c7b",
+            "size": 20305764
           }
         ],
         "min_hub": "0.11.0"
