@@ -4107,12 +4107,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "4.4.1",
-        "date": "2026-12-16",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-rd-sectionbox/yl-rd-sectionbox-4.4.1.rbz",
-        "sha256": "e13dc040b5dff7e32134ecfcb033aec80cb2f2756b9bce9fb03b877212b26195",
-        "size": 90102,
-        "notes": "- 고침(꺼짐 대비): 단면선을 다 긋고 볼 쪽을 누른 직후 스케치업이 오류 보고서를 띄우며 꺼진 일(호용).\n  원인은 아직 못 봄 — 그래서 의심 가는 차례를 바꾸고 기록을 남깁니다.\n  - 묶음(꺾인 단면 · 합친 단면 · 깊이)을 만들 때 섹션 평면을 먼저 켜고 그 아래로 그룹 · 사본을 쌓던 것을,\n    그룹 · 사본을 다 넣은 뒤 평면을 넣고 켜는 차례로 (영역 단면과 같은 차례).\n  - 만든 장면으로 넘기기를 작업이 끝난 뒤 한 박자 늦게.\n  - 하던 일 기록 `%APPDATA%\\hy\\sectionline\\last_step.txt` — 다시 꺼지면 다음에 켤 때 어느 단계에서 멈췄는지 창으로 알립니다.",
+        "version": "4.5.0",
+        "date": "2026-12-17",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-rd-sectionbox/yl-rd-sectionbox-4.5.0.rbz",
+        "sha256": "e2888d1b6aa13b9f7f03d90d2b9596f76263be6fa26bc1dc818c9d079eba867c",
+        "size": 96241,
+        "notes": "- 선 단면: 단면선 맞추기 — 그은 선을 구간마다 앞뒤로 밀면서 단면을 보고 정합니다 (호용).\n  - 패널 구간 줄의 [↕ 맞추기] → 스케치업 화면에서 ↑ 뒤로 · ↓ 앞으로 (100mm, Shift 10mm, Ctrl 1000mm),\n    선을 끌기(정면 장면에서는 위아래로 끌기), 거리 입력(뒤로 +, 앞으로 −), ←→ 다른 구간, Esc 취소.\n  - 미는 동안은 있는 단면 평면만 옮겨 바로 보이고, 멈추면 그 자리로 다시 만듭니다 (사본까지 정확히).\n    보던 장면은 같은 카메라로 다시 보여 줍니다. 이웃 구간은 꺾인 점을 따라 늘거나 줄어듭니다.\n- 고침(꺼짐 대비): 잘못 자른 뒤 Ctrl+Z 를 누르다 스케치업이 꺼진 일(호용). 원인은 아직 못 봄 —\n  켜진 섹션 평면이 든 그룹을 되돌리기가 통째로 지우다 꺼지는 것으로 보고, 만들 때 평면 켜기를 따로 된 작업으로 나눴습니다.\n  이제 Ctrl+Z 첫 번은 평면만 끄고, 두 번째에 묶음을 지웁니다.\n- 패널: 떨어진 선이 있는 묶음에서 구간 켜기 · 폭만 · ⇄ 가 다른 구간 값을 보던 것을 고침.",
         "min_hub": "0.13.0"
       },
       "history": [],
