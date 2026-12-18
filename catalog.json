@@ -4253,12 +4253,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.1.1",
-        "date": "2026-11-04",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-sr-railing/yl-sr-railing-1.1.1.rbz",
-        "sha256": "b065ef602d8a38b8bb380f412171311c15217f0638c22ab85e018bc58d83c2b8",
-        "size": 30880,
-        "notes": "- 캐드에서 온 길의 1 mm 안에 붙은 점을 하나로 합침 — 꺾은선 끝의 아주 짧은 변이 마디를 끊어 난간이 두 토막(모서리가 빔)으로 갈리던 것.\n- YGN CAD 1.44 난간 기호와 같은 셈인지 보는 견본 `test/cad_cases.rb` (→ lispmanager/cad/tests-core/rail_plan_cases.json, 60경우 — 길 점 · 걷는 쪽 · 유리 판 · 기둥 자리).",
+        "version": "1.3.0",
+        "date": "2026-12-19",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-sr-railing/yl-sr-railing-1.3.0.rbz",
+        "sha256": "bd1a932ff6062df3853e6d7e61f93ed6df6bafb07fa6a87f6ba9c51eba124575",
+        "size": 37323,
+        "notes": "이미 만든 난간 고치기 · 옛 판 유리 (호용 2026-12-19 '이미 난간인 애들 스타일 바꿀 수 있게 · 이전 버전의 불투명했던 애들도 다시 투명해지게')\n- 옛 판 유리를 저절로 투명하게: RL · 우클릭 고치기로 패널을 열 때 (모델마다 한 번) 모델의 SR_Glass · SR_Perforated 면 중 뒷면이 빈 것을 같은 재질로, 불투명해진 재질은 투명도만 되돌림 — 작업 하나(되돌리기 한 번). 다시 만들지 않아도 바로 비쳐 보임.\n- 여러 난간 같이 고치기: 난간을 여럿 고르고 RL(우클릭 '고치기 (n개 같이)') → [적용]하면 종류 · 세부(높이 · 손스침 · 유리 · 살 …)가 모두 같게. 그린 선 · 끝에서 안으로 · 걷는 쪽은 난간마다 그대로, 캐드 연동 난간은 캐드가 정한 값(높이 등)도 그대로. 패널 위 '같이 고칠 난간 n개' · [빼기].\n- 고치는 중 모델에서 다른 난간을 누르면 그 난간을 고치기로 바뀜(적용 안 한 값이 있으면 물음) · Shift/Ctrl+누르기 = 같이 고칠 난간에 넣기/빼기. 마우스 밑 난간 = 주황 상자, 같이 고칠 난간 = 파랑 상자.",
         "min_hub": "0.13.0"
       },
       "history": [],
