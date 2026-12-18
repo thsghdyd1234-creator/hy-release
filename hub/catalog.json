@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "tools": [
     {
       "id": "ai2ps",
@@ -2577,6 +2577,34 @@
       ],
       "requires": [],
       "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-site/icon.png"
+    },
+    {
+      "id": "hy-soften",
+      "stable": null,
+      "test": {
+        "version": "0.1.0",
+        "date": "2026-12-19",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-soften/hy-soften-0.1.0.rbz",
+        "sha256": "0f4cd066601d4c23b4d1d22f3c10dd7968e14678f12ddba7583c672199a43cb1",
+        "size": 12671,
+        "notes": "- 첫 등록\n- 첫 판. 가장자리 부드럽게를 그룹 · 컴포넌트째로 — 안쪽(안쪽 그룹까지) 선 전부에 한 번에 (기본 기능은 선을 직접 골라야만 됨)\n- 정도는 화면에서 누른 채 좌우로 끌어서 (2px = 1°, 놓으면 끝) · 끄는 동안 모델이 바로 바뀌고 커서 옆에 각도 · 선 수 · 막대\n- 그냥 클릭 → 마우스로 정하고 → 클릭 · Shift 곱게(0.1°) · ↑↓ ←→ 1° · Tab/Ctrl 같은 평면 선 · 숫자 입력 · Esc 처음대로\n- 뒤집힌 면 옆 선도 각도를 바르게 잼 · 잠긴 그룹 건너뜀 · 같은 컴포넌트는 한 번만(사본 모두에 들어감)\n- 지난 각도 기억 · SOFQ = 지난 값으로 바로\n- 툴바 한 칸 · hy CMD 별칭 SOF · SOFQ · MOSAIC hy.soften · hy.soften.last · 진단 selfcheck(실제 스케치업에서 상자 지붕으로 해 보고 되돌림)\n- 아직: 실제 스케치업에서 확인 전 — Tab 키가 도구로 오는지(안 오면 Ctrl) · 커서 옆 글 크기 · 큰 모델(선 수십만) 처음 모으는 시간"
+      },
+      "history": [],
+      "name": "hy Soften",
+      "type": "ruby",
+      "host": {
+        "app": "SketchUp",
+        "versions": "2022+"
+      },
+      "summary": "가장자리 부드럽게 — 그룹 · 컴포넌트 안쪽 선까지 한 번에, 정도는 화면에서 좌우로 끌어서",
+      "description": "스케치업 기본 '가장자리 부드럽게'는 선을 직접 골라야만 먹혀서 그룹마다 들어가 전부 골라야 했다. hy Soften 은 그룹 · 컴포넌트를 고르고 실행하면 안쪽(안쪽 그룹까지) 선 전부에 한 번에 들어간다. 면을 고르면 그 면의 선, 선을 고르면 그 선, 아무것도 안 고르면 지금 편집 중인 곳 전부. 창 없이 화면에서 누른 채 좌우로 끌어 각도를 정하고(오른쪽 = 더 부드럽게, 2px = 1°) 놓으면 끝 — 끄는 동안 모델이 바로 바뀌고 커서 옆에 각도 · 부드러워진 선 수 · 막대가 보인다. 그냥 클릭하면 마우스만 움직여 정하고 한 번 더 클릭. Shift = 곱게(0.1°) · ↑↓ ←→ = 1°(Shift 5°) · Tab 또는 Ctrl = 같은 평면 선 켜고 끄기 · 숫자 입력 + Enter = 그 각도로 바로 · Esc = 처음대로(다른 도구를 골라도 되돌림). 각도는 두 면 사이 꺾인 각 — 기본과 달리 뒤집힌 면 옆 선도 바르게 잰다. 각도보다 꺾인 선은 다시 굳히므로(기본과 같음) 왼쪽으로 끌면 풀린다. 같은 컴포넌트는 정의를 같이 쓰므로 사본 모두에 들어가고, 잠긴 그룹은 건너뛰며, 테두리 선(면이 하나)은 건드리지 않는다. 지난 각도 · 같은 평면 설정은 기억해 다음 처음 값으로, 'SOFQ'는 지난 값으로 도구 없이 바로. 실행 한 번 = 되돌리기 한 번. 진단 HY::Soften.selfcheck. 툴바 'hy Soften' 한 칸, 메뉴 확장 › hy Soften, 우클릭(그룹 · 면 · 선을 골랐을 때) 'hy 가장자리 부드럽게', hy CMD 별칭 SOF · SOFQ, MOSAIC 등록(hy.soften · hy.soften.last).",
+      "category": "select-edit",
+      "install": {
+        "loader": "hy_soften.rb"
+      },
+      "user_data": [],
+      "requires": [],
+      "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-soften/icon.png"
     },
     {
       "id": "hy-solid",
