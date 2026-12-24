@@ -93,7 +93,7 @@ input:not([type=checkbox]),textarea{width:100%;min-height:52px;padding:12px 14px
    앱 화면(app.bin)과 자료(data/*.bin)는 암호로 잠겨 있고, 여는 열쇠는 주인이 승인할 때 그 사람 기기의 열쇠로만 풀리게 싸서 보내요.
    서버가 없어서 승인 요청과 답장은 메신저로 오가요. 답장은 요청한 기기에서만 쓸 수 있어요. */
 (()=>{'use strict';
-const PUB={"kid":1,"opub":"BMoOGK2gY5N2Rz1oDUQAl6RxasBugdSWpbceebVdB9ywrOCkCEMbjHssZj2IFNHlrCgAWSilQBmPEnxo7o4_KgQ","own":{"s":"IVtLutt5CoTlcGC9u-KZKg","i":310000,"b":"4oXRKXiEUUZWfnVlNeHdC0BS33VE8OLMu-C3gPHGjOhNNatW_BmpLEPkXkIFj_68FdDoHq0aGhMajcL5l_qTusvtZ2yrLA6qnoRpbmyxLQssX1o1KTx3qP4xdllxErKdpXc9CT7WNjV3LtTyWYXh66Pika-o50LTM_yfyQyHRS8jKGC8YVS9nv39WwC3xAxMSPjjYEeTdN_RnfdwTAMo5_-RAorotXE73CRniTVPgP8dqiiXctERtAwYaSZ73J04YfTRTFGfW3VMCro5iMxmJ6fizeyv1w-dMggnn0W1zAD7VIDCl8Be8sxv6jPgqVsCjccAcLlMYr4q54FSCjE6ovHYWQQ"},"g":{}}, BUILD='20261224-2242', BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
+const PUB={"kid":1,"opub":"BMoOGK2gY5N2Rz1oDUQAl6RxasBugdSWpbceebVdB9ywrOCkCEMbjHssZj2IFNHlrCgAWSilQBmPEnxo7o4_KgQ","own":{"s":"IVtLutt5CoTlcGC9u-KZKg","i":310000,"b":"z59y0iuHz-WQdOS5KeFfphJ5vG6BWXUnVyUjNALJGIO9LI3YC79bbGYDS-hpRu0cO_fyk2TTJRdxHAPxr2eVd5Wv0ig-Qg7H7B9zzfsJfoqsJ_EGK_5YuqCIiia3-yjnLlNAvP6GHq93OFjPs_FjRqN-JWLAFOaPnWjcvvah3_CpcN26ZfVc-1yUpH0-1Y-slRm8ZdvgCY9Q900cAxdog4cxXwTgMLrioJxVHmTKWNy4QPxAIPP2WUxuRs9h_rqO5n3vGoqznyKxEih0P6BLYPq1smlABUwUoQfWgfhHUvFT59bzWag_SpanUsgOK6qJPAfT8LrB7U3IAmviSO7owCoQCRw"},"g":{}}, BUILD='20261224-2306', BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
 const S=window.crypto&&crypto.subtle, enc=new TextEncoder(), dec=new TextDecoder(), root=document.getElementById('g');
 const LS='hapnote.v1', PK='hapnote.prof', SK='hapnote.sess', GK='hapnote.gate';
 const UA=navigator.userAgent, IOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), ANDROID=/Android/i.test(UA);
@@ -203,7 +203,7 @@ async function accept(code){ // 승인 글을 받아 이 기기의 요청과 맞
  return 'no'}
 /* ---------- 화면 ---------- */
 let V={v:'wait0'};
-const LOGO='<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="none" stroke="var(--red)" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="var(--ink)"/></svg>';
+const LOGO='<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="#16214a"/><path d="M9.2 19.6L5.6 24H20.6L18 19.6Z" fill="#ffc64a" opacity=".6"/><path d="M9.2 4H18V19.6H9.2Z" fill="#ffc64a"/><path d="M9.2 4V19.6L5.4 21.6V2.8Z" fill="#fff"/></svg>';
 const SHARE='<svg class="ish" viewBox="0 0 24 24" role="img" aria-label="공유"><path d="M12 15V3m0 0L8 7m4-4 4 4M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
 const seal=c=>`<svg class="seal${c?' '+c:''}" viewBox="0 0 60 78" role="img" aria-label="승인 도장"><rect x="3" y="3" width="54" height="72" rx="7"/><rect class="in" x="8" y="8" width="44" height="62" rx="3"/><text x="30" y="36">승</text><text x="30" y="64">인</text></svg>`;
 const card=(r,o={})=>`<div class="tk"><div class="tk-m" aria-hidden="true">${'<i></i>'.repeat(9)}</div><div class="tk-b"><p class="tk-t">합격노트 수험표</p><dl><div><dt>이름</dt><dd class="nm">${esc(r.name)}</dd></div><div><dt>번호</dt><dd class="no">${esc(r.no)}</dd></div>${r.at?`<div><dt>${o.d||'만든 날'}</dt><dd>${ymd(r.at)}</dd></div>`:''}</dl></div><div class="tk-s">${o.ok?seal(o.ok):`<span class="noseal">도장<br>받는 곳</span>`}</div></div>`;
