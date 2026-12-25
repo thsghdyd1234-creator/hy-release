@@ -21,7 +21,7 @@ let st = null, pi = 0, pg = null, cut = null, V = { s: 2, x: 0, y: 0 }, cw = 0, 
 const DEF = { pens: [{ c: '#17181A', w: .55 }, { c: '#CF2A1E', w: .6 }, { c: '#1D55B0', w: .55 }], hi: { c: '#FFD400', w: 5 }, tp: { c: '#F2CB52', w: 7 } };
 const T = Object.assign({ tool: 'pen', i: 0, lock: false, left: false, finger: false }, DEF, LS.get('tool', {})); if (T.tool !== 'pen') T.tool = 'pen'; T.er = Object.assign({ r: 10, whole: false, back: false }, T.er);
 if (!T.v) { T.v = 2; [[.45, .55], [.55, .6], [.5, .55]].forEach(([a, b], i) => { if (T.pens[i] && T.pens[i].w === a) T.pens[i].w = b; }); }   // 처음 굵기 그대로 쓰던 펜만 새 처음 굵기로
-const saveT = () => LS.set('tool', { i: T.i, pens: T.pens, hi: T.hi, left: T.left, finger: T.finger, tp: T.tp, er: T.er, even: T.even, v: T.v });
+const saveT = () => LS.set('tool', { i: T.i, pens: T.pens, hi: T.hi, left: T.left, finger: T.finger, tp: T.tp, er: T.er, even: T.even, neat: T.neat, v: T.v });
 const U = [], R = []; const push = op => { U.push(op); if (U.length > 200) U.shift(); R.length = 0; tools(); };
 const c0 = $('c0'), c1 = $('c1'), g0 = c0.getContext('2d'), g1 = c1.getContext('2d'), cb = document.createElement('canvas'), cu = document.createElement('canvas');
 const dpr = () => min(2, window.devicePixelRatio || 1), GAP = 12;
@@ -198,7 +198,7 @@ function tools() {
 }
 function pick(t, i) { SK.end(); T.back = null; if (t !== 'la') clearSel(); if (t === 'pen' || t === 'hi') T.was = t; T.tool = t; if (i !== undefined) T.i = i; saveT(); tools(); hidePop(); live(); }
 const penNow = () => T.tool === 'hi' ? { k: 'h', ...T.hi } : { k: 'p', ...T.pens[T.i] };
-function undo() { const o = U.pop(); if (!o) return; if (cut) setCut(null); clearSel(); o.undo(); R.push(o); after(o); }
+function undo() { neatQ.length = 0; const o = U.pop(); if (!o) return; if (cut) setCut(null); clearSel(); o.undo(); R.push(o); after(o); }
 function redo() { const o = R.pop(); if (!o) return; if (cut) setCut(null); clearSel(); o.redo(); U.push(o); after(o); }
 function after(o) { const i = st.pages.indexOf(o.pg); if (o.pg && (o.pg !== pg || st.pages[pi] !== pg)) { if (i >= 0) { setPage(i); glide(fitView()); } else if (!st.pages.includes(pg)) setPage(max(0, min(pi, st.pages.length - 1))); } act(); edge(); title(); tools(); req(); }
 const both = (...o) => ({ undo() { o.slice().reverse().forEach(x => x.undo()); }, redo() { o.forEach(x => x.redo()); }, pg: o[0].pg });
@@ -225,7 +225,7 @@ function select(sh, ss) { if (!ss.length) return clearSel(); let b = null; ss.fo
 function selBar() {
   const X = $('sel'); X.textContent = ''; const add = (t, f, c) => X.append(el('button', { cls: c, on: { click: f } }, t)), ink = sel.ss.filter(s => s.k !== 'l'), one = ink.length === 1 ? ink[0] : null;
   if (cut) add('지금으로 가져오기', () => bring(), 'main');
-  else { add('지우기', () => { const s = sel.ss; clearSel(); wipe(s); }); add('복사', () => dup(6, 6)); if (one && one.k === 't') add('고치기', () => { const s = one; clearSel(); if (T.back) pick(T.back); SK.write(s); }); if (sel.ss.some(s => s.k !== 'i')) add('색', e => selColor(e.currentTarget)); add('장 옮기기', e => selMove(e.currentTarget)); if (ai && sel.ss.some(s => s.k === 'p')) add('글자로', readSel); }
+  else { add('지우기', () => { const s = sel.ss; clearSel(); wipe(s); }); add('복사', () => dup(6, 6)); if (one && one.k === 't') add('고치기', () => { const s = one; clearSel(); if (T.back) pick(T.back); SK.write(s); }); if (sel.ss.some(s => s.k !== 'i')) add('색', e => selColor(e.currentTarget)); add('장 옮기기', e => selMove(e.currentTarget)); if (ai && sel.ss.some(s => s.k === 'p')) add('글자로', readSel); if (sel.ss.filter(HY.neat.isInk).length > 1) add('다듬기', neatSel); }
   let inf = one && SK.is(one) ? { m: '가림 테이프', i: '사진', t: '글 상자' }[one.k] : `획 ${ink.length}개`; if (pg.scale && one && !SK.is(one)) { const cl = one.g === 'R' || one.g === 'E' || hypot(one.P[0] - one.P[one.P.length - 3], one.P[1] - one.P[one.P.length - 2]) < K.lengthOf(one.P) * .15; inf = cl ? `넓이 ${round(K.areaOf(one.P) * pg.scale * pg.scale / 1e6).toLocaleString()}㎡` : `길이 ${fmtM(real(K.lengthOf(one.P)))}`; } else if (one || cut) inf += `, ${day(sel.ss[0].o || sel.ss[0].t0)}`;
   X.append(el('span', { cls: 'inf' }, inf)); X.hidden = false; placeSel();
 }
@@ -241,13 +241,15 @@ function selMove(a) { pop(a, [el('h2', {}, '어느 장으로 옮길까요'), ...
 /* ── 판 띄우기 ── */
 /* 쓰는 법: 처음 한 번 저절로, 그다음은 이름 칸에서 */
 function how(a) { LS.set('how', 1); const g = (h, L_) => [el('p', { cls: 'cap' }, h), el('dl', { cls: 'how' }, L_.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]))];
-  pop(a, [el('h2', {}, '쓰는 법'), ...g('펜', [['긋고 잠깐 멈추기', '곧은 선과 도형'], ['쓰던 펜을 또 누르기', '색과 굵기'], ['지우개를 또 누르기', '크기와 지우는 방식'], ['올가미로 두르기', '옮기기, 복사, 잇기']]), ...g('손가락', [['하나로 밀기', '종이 옮기기'], ['둘로 벌리기', '크게 보기'], ['둘로 톡', '되돌리기'], ['셋으로 톡', '다시'], ['꾹 누르기', '덮인 아래 장 보기']]), ...g(T.left ? '오른쪽 종이 옆면' : '왼쪽 종이 옆면', [['아래로 쓸기', '쓴 순서대로 되감기']]), li('닫기', () => hidePop(), '이름 칸에서 다시 볼 수 있어요')]); }
+  pop(a, [el('h2', {}, '쓰는 법'), ...g('펜', [['긋고 잠깐 멈추기', '곧은 선과 도형'], ['쓰던 펜을 또 누르기', '색과 굵기'], ['지우개를 또 누르기', '크기와 지우는 방식'], ['올가미로 두르기', '옮기기, 복사, 잇기']]), ...g('손가락', [['하나로 밀기', '종이 옮기기'], ['둘로 벌리기', '크게 보기'], ['둘로 톡', '되돌리기'], ['셋으로 톡', '다시'], ['꾹 누르기', '덮인 아래 장 보기']]), ...g(T.left ? '오른쪽 종이 옆면' : '왼쪽 종이 옆면', [['아래로 쓸기', '쓴 순서대로 되감기']]), ...neatRow(() => how(a)), li('닫기', () => hidePop(), '이름 칸에서 다시 볼 수 있어요')]); }
 function pop(anchor, kids, y) { coach(false); const X = $('pop'); $('toast').hidden = true; X.textContent = ''; X.append(...kids.filter(Boolean)); X.hidden = false; X.style.maxHeight = ch - 16 + 'px'; const r = anchor && anchor.getBoundingClientRect ? box(anchor) : { left: T.left ? cw - $('rail').offsetWidth + 6 : 0, right: T.left ? cw : 0, top: y || 100, bottom: y || 100 }, w = X.offsetWidth, h = X.offsetHeight, flat = anchor && anchor.closest && anchor.closest('#tools') && $('tools').offsetWidth > $('tools').offsetHeight, side = !flat && (r.left < 130 || r.right > cw - 60 && T.left); let x = side ? (T.left ? r.left - w - 10 : max(r.right, $('rail').offsetWidth - 6) + 8) : r.left, yy = side ? r.top - 20 : r.bottom + 8; if (yy + h > ch - 10) yy = side ? ch - h - 10 : max(10, r.top - h - 8); X.style.left = max(8, min(cw - w - 8, x)) + 'px'; X.style.top = max(8, yy) + 'px'; X.style.maxHeight = ch - max(8, yy) - 8 + 'px'; }
 const hidePop = () => { $('pop').hidden = true; };
 const COLS = ['#17181A', '#CF2A1E', '#1D55B0', '#1B7A4B', '#7A4B2A', '#6C6E6B', '#D9468F', '#E58A00'], HCOLS = ['#FFD400', '#7BE07B', '#4FC3FF', '#FF9BC2', '#FFB04D', '#C9A6FF', '#C8CBC6', '#8FE3D0'];
 const cols = (v, f, hi) => el('div', { cls: 'cols' }, (hi ? HCOLS : COLS).map(c => el('button', { cls: c === v ? 'on' : '', css: `background:${c}`, 'aria-label': '색 ' + c, on: { click: () => f(c) } })));
+/* 글씨 다듬기 고르기: 펜 칸과 쓰는 법에서 같이 쓴다 */
+const neatRow = go => [el('p', { cls: 'cap' }, '쉬면 글씨 다듬기'), el('div', { cls: 'seg' }, [[0, '끔'], [.5, '살짝'], [.85, '더']].map(([v, n]) => el('button', { cls: (T.neat || 0) === v ? 'on' : '', 'aria-label': '글씨 다듬기 ' + n, on: { click: () => { T.neat = v; neatQ.length = 0; saveT(); go(); } } }, n)))];
 function penPop(p, a, hi) { const go = () => { saveT(); tools(); penPop(p, a, hi); }; pop(a, [el('h2', {}, hi ? '형광펜' : '이 펜의 색과 굵기'), cols(p.c, c => { p.c = c; go(); }, hi), el('div', { cls: 'wids' }, (hi ? [3, 4, 5, 7, 10] : [.3, .42, .55, .8, 1.3]).map((w, _, L_) => el('button', { cls: L_.every(v => abs(w - p.w) <= abs(v - p.w)) ? 'on' : '', 'aria-label': '굵기 ' + w + 'mm', html: `<svg viewBox="0 0 44 30" width="44" height="30"><path d="M8 20c6-12 9-12 14-4s8 4 14-6" fill="none" stroke="${p.c}" stroke-opacity="${hi ? .6 : 1}" stroke-width="${hi ? min(18, w * V.s) : min(12, w * V.s * K.feel(.25) * 1.1 + w * V.s * .5).toFixed(2)}" stroke-linecap="round"/></svg>`, on: { click: () => { p.w = w; go(); } } }))),
-  !hi && el('div', { cls: 'seg' }, [[false, '누르는 대로'], [true, '늘 고르게']].map(([v, n]) => el('button', { cls: !!T.even === v ? 'on' : '', on: { click: () => { T.even = v; go(); } } }, n))), el('p', {}, '지금 보는 크기에서 써질 굵기 그대로예요')]); }
+  !hi && el('div', { cls: 'seg' }, [[false, '누르는 대로'], [true, '늘 고르게']].map(([v, n]) => el('button', { cls: !!T.even === v ? 'on' : '', on: { click: () => { T.even = v; go(); } } }, n))), el('p', {}, '지금 보는 크기에서 써질 굵기 그대로예요'), ...(hi ? [] : neatRow(go))]); }
 /* 지우개: 동그라미가 곧 지워지는 크기 */
 function erPop(a) { const go = () => { saveT(); tools(); erPop(a); }, E = T.er; pop(a, [el('h2', {}, '지우개'), el('div', { cls: 'ers' }, [4, 7, 10, 17, 27].map((r, i) => el('button', { cls: E.r === r ? 'on' : '', 'aria-label': ['아주 작게', '작게', '보통', '크게', '아주 크게'][i], html: `<svg viewBox="${-r - 1} ${-r - 1} ${2 * r + 2} ${2 * r + 2}" width="${2 * r + 2}" height="${2 * r + 2}"><circle r="${r}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`, on: { click: () => { E.r = r; go(); } } }))),
   el('div', { cls: 'seg' }, [[false, '닿은 데만'], [true, '획 하나씩']].map(([v, n]) => el('button', { cls: E.whole === v ? 'on' : '', on: { click: () => { E.whole = v; go(); } } }, n))), li('한 번 지우면 펜으로', () => { E.back = !E.back; go(); }, E.back ? '켜짐' : '꺼짐')]); }
@@ -351,9 +353,37 @@ function finish() {
   }
   if (m === 'move' || m === 'scale') moveSel(); live();
 }
+/* ── 글씨 다듬기 ── 펜을 떼는 순간에는 건드리지 않는다. 줄을 다 쓰고 다음 줄로 넘어갔거나 잠깐 쉬었을 때, 그 줄만 스르르 옮긴다 */
+const neatQ = []; let neatT = 0;
+function neatLater(s) {
+  clearTimeout(neatT); if (!T.neat || pg.base && pg.base.type === 'q') { neatQ.length = 0; return; }
+  if (neatQ.length && (neatQ[0].pg !== pg || neatQ[0].s.sh !== s.sh)) neatGo(neatQ.splice(0)); if (HY.neat.isInk(s)) neatQ.push({ s, pg });
+  neatT = setTimeout(function f() { if (mode || sel) { neatT = setTimeout(f, 500); return; } neatGo(neatQ.splice(0)); }, 1300);
+  if (neatQ.length > 5) { const R_ = HY.neat.rows(neatQ.map(q => q.s)); if (R_.length > 1) { const cur_ = R_.find(r => r.L.includes(s)), past = new Set(R_.filter(r => r !== cur_ && r.L.length > 2 && s.b[1] > r.b[3] - (r.b[3] - r.b[1]) * .4).flatMap(r => r.L)); if (past.size) { const go = neatQ.filter(q => past.has(q.s)); neatQ.splice(0, 1e9, ...neatQ.filter(q => !past.has(q.s))); setTimeout(() => neatGo(go), 0); } } }
+}
+function neatGo(q) {
+  q = q.filter(x => x.s.t1 === 0); if (!q.length || cut) return; const p = q[0].pg, ss = q.map(x => x.s), y0 = min(...ss.map(s => s.b[1])) - 12, y1 = max(...ss.map(s => s.b[3])) + 12, I = new Set(ss);
+  const N = neatSwap(p, ss, p.S.filter(s => s.t1 === 0 && s.sh === ss[0].sh && !I.has(s) && s.b[3] > y0 && s.b[1] < y1), T.neat); if (!N) return;
+  const e = M.edit(p, N.add, N.kill), un = () => N.kill.forEach(s => { s.t1 = -1; p.dd[s.id] = [-1, now()]; }); un(); push({ pg: p, undo: e.undo, redo() { e.redo(); un(); } });   // 되감아도 다듬은 글씨가 쓴 순서대로 나온다
+  p._mk = new Set(M.marks(p).map(m => m.id + m.done)); if (p === pg) neatShow(N); if (!LS.get('told-nt', 0)) { LS.set('told-nt', 1); toast('쓴 줄을 살짝 다듬었어요', '무르기', undo); }
+}
+function neatSwap(p, ss, by, a, t) {
+  const m = HY.neat.tidy(ss, by, a), add = [], kill = []; let i = 0;
+  for (const s of ss) { const P = m.get(s); if (!P) continue; let d = 0; for (let k = 0; k < P.length; k += 3) d = max(d, hypot(P[k] - s.P[k], P[k + 1] - s.P[k + 1])); if (d < .06) continue; add.push(M.mkStroke({ sh: s.sh, k: s.k, c: s.c, w: s.w, P, du: s.du, t0: t ? t + i++ : s.t0, o: s.o || (t ? s.t0 : undefined) })); kill.push(s); }
+  return add.length ? { add, kill } : null;
+}
+/* 옛 자리에서 새 자리로 0.24초. 저장하는 것은 처음부터 새 자리다 */
+function neatShow(N) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return refresh(); const t0 = performance.now(); edge(); title();
+  (function f() { const u = min(1, (performance.now() - t0) / 240), e = u * u * (3 - 2 * u); N.add.forEach((s, i) => { s.path = u < 1 ? K.outlinePath(N.kill[i].P.map((v, k) => v + (s.P[k] - v) * e), s.w) : null; }); req(); if (u < 1) requestAnimationFrame(f); else tools(); })();
+}
+function neatSel() {
+  const o = sel, N = neatSwap(pg, o.ss.filter(HY.neat.isInk), [], T.neat || .5, now()); if (!N) return toast('더 다듬을 것이 없어요');
+  const K_ = new Set(N.kill); push(M.edit(pg, N.add, N.kill)); neatShow(N); select(o.sh, o.ss.filter(s => !K_.has(s)).concat(N.add));
+}
 function putStroke(c) {
   const s0 = act(), P = c.snap ? c.snap.P : K.settle(c.P, 1.6 / V.s), s = M.mkStroke({ sh: s0.id, k: c.k, c: c.c, w: c.w, P, g: c.snap ? c.snap.g : undefined, t0: c.t, du: now() - c.t });
-  const op = M.edit(pg, [s], []), at = pg; push(op); if (HY.hap) HY.hap.wrote(pg, s); const l = vis(), nx = HY.book.grow(st) || HY.book.is(st) && pg.S.length < 2; if (nx) { st.bv = (st.bv || 0) + 1; title(); }
+  const op = M.edit(pg, [s], []), at = pg; push(op); neatLater(s); if (HY.hap) HY.hap.wrote(pg, s); const l = vis(), nx = HY.book.grow(st) || HY.book.is(st) && pg.S.length < 2; if (nx) { st.bv = (st.bv || 0) + 1; title(); }
   if (!nx && l[l.length - 1] === s0 && !peek && Vp && Vp.s === V.s && Vp.x === V.x && Vp.y === V.y && c.k !== 'h') { mm(g0, pi); K.drawStroke(g0, s, 0, HY.paper.dark(pg)); } else req();
   clearTimeout(putStroke.t); putStroke.t = setTimeout(() => {
     if (pg !== at || mode === 'draw') { if (pg === at) putStroke.t = setTimeout(() => { edge(); title(); }, 400); return; } const old = pg._mk; edge(); title(); const ms = M.marks(pg); pg._mk = new Set(ms.map(m => m.id + m.done)); if (pg.base && pg.base.type === 'q') { const r = HY.quiz.now(pg); if (r && r.s === s && pg._gr !== s.id) { pg._gr = s.id; flash = { b: s.b, t: performance.now() }; live(); if (!HY.hap.on && !LS.get('told-q', 0)) { LS.set('told-q', 1); toast(`${r.un ? '헷갈린' : r.ok ? '맞은' : '틀린'} 것으로 적었어요. 내보내기에서 합격노트로 돌려보낼 수 있어요`); } } } if (!old) return;
