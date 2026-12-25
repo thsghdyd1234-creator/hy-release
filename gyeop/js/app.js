@@ -866,6 +866,7 @@ const relayout = quick => { if (!st) return; const a = area(), w = cw - a.l - a.
 let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => HY.hap && HY.hap.on || relayout(), 60); });
 new MutationObserver(() => { if (st) { edge(); req(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (st) { edge(); req(); } });
 (async function boot() {
+  if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));   // 기기에 둔 자료가 뒤쪽 스크립트보다 먼저 올 수 있다
   HY.share.boot();   // 링크로 받은 것이면 책상을 펴는 동안 먼저 보여 준다
   const get = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); }); const no = () => null, [hand, plan, quiz, ...note] = await Promise.all([get('data/hand.json').catch(() => ({})), null, null, ...['note/plan_1', 'note/plan_2', 'note/elev'].map(n => get(`data/${n}.json`).catch(no))]);
   if (note[2]) { const im = new Image(); im.onload = () => { W.img.set('seed-elev', im); const s = D.stacks.find(q => q.id === 'sE'); if (!s) return; s.bv = (s.bv || 0) + 1; if (s === st) req(); if (!$('desk').hidden) desk(); }; im.src = note[2].image; }
