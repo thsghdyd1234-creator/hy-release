@@ -90,15 +90,51 @@ function drawStroke(g, s, color, dark) {
   else { g.fillStyle = c; g.fill(s.path); }
 }
 
-/* 떨림만 살짝 줄이기. 마지막 점은 건드리지 않아서 펜 끝이 늦지 않다 */
-function soften(P) {
+/* 연필이 알려 주는 누름(0~1)을 굵기로. 보통 글씨는 .15~.35 로 들어와서 그대로 쓰면 가늘고 흐리다: 살살 써도 또렷하고, 눌러도 뭉개지지 않게 편다 */
+const feel = p => 0.26 + 0.5 * Math.pow(max(0, min(1, p)), 0.62);
+
+/* 떨림만 살짝 줄이기. 마지막 점은 건드리지 않아서 펜 끝이 늦지 않다.
+   h: 화면 1.6px 이 종이에서 몇 mm 인가. 점이 촘촘한 데(천천히 쓴 곳)만 두 번 고르고, 성긴 데(빨리 그은 곳)는 모서리가 뭉개지지 않게 덜 고른다 */
+function soften(P, h = 0.6) {
   const n = P.length / 3; if (n < 4) return P;
-  const Q = P.slice();
-  for (let i = 1; i < n - 1; i++) for (let k = 0; k < 3; k++) {
-    const j = i * 3 + k; Q[j] = (P[j - 3] + P[j] * 2 + P[j + 3]) / 4;
+  let A = P;
+  for (let t = 0; t < 3; t++) {
+    const Q = A.slice();
+    for (let i = 1; i < n - 1; i++) {
+      const j = i * 3; Q[j + 2] = (A[j - 1] + A[j + 2] * 2 + A[j + 5]) / 4; if (t > 1) continue;
+      const d = max(hypot(A[j] - A[j - 3], A[j + 1] - A[j - 2]), hypot(A[j + 3] - A[j], A[j + 4] - A[j + 1])), a = .25 * min(1, h * 1.5 / (d || 1));
+      Q[j] = A[j] + (A[j - 3] + A[j + 3] - 2 * A[j]) * a; Q[j + 1] = A[j + 1] + (A[j - 2] + A[j + 4] - 2 * A[j + 1]) * a;
+    }
+    A = Q;
   }
-  return Q;
+  return A;
 }
+/* 쓰는 동안 보이는 모양과 떼고 나서 남는 모양은 이것 하나로 만든다. 둘이 다르면 떼는 순간 글씨가 바뀌어 보인다 */
+const settle = (P, h) => simplify(soften(P, h), 0.018, 0.035);
+
+/* 지우개가 지나간 토막 (a→b, 반지름 r) 에 닿은 데만 덜어 낸다. 안 닿았으면 null, 닿았으면 남은 조각들 */
+function rubOut(P, ax, ay, bx, by, r) {
+  const n = P.length / 3, x0 = min(ax, bx) - r, x1 = max(ax, bx) + r, y0 = min(ay, by) - r, y1 = max(ay, by) + r, D = (x, y) => segDist(x, y, ax, ay, bx, by) - r;
+  if (n === 1) return D(P[0], P[1]) <= 0 ? [] : null;
+  const out = []; let c = [P[0], P[1], P[2]], hit = false; if (D(P[0], P[1]) <= 0) c = null;
+  for (let i = 3; i < P.length; i += 3) {
+    const px = P[i - 3], py = P[i - 2], pp = P[i - 1], dx = P[i] - px, dy = P[i + 1] - py, dp = P[i + 2] - pp, at = u => [px + dx * u, py + dy * u, pp + dp * u];
+    if (max(px, P[i]) < x0 || min(px, P[i]) > x1 || max(py, P[i + 1]) < y0 || min(py, P[i + 1]) > y1) { if (!c) c = at(0); c.push(P[i], P[i + 1], P[i + 2]); continue; }
+    const f = u => D(px + dx * u, py + dy * u); let lo = 0, hi = 1;          // 거리는 볼록해서 닿는 구간은 하나뿐이다
+    for (let k = 0; k < 26; k++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (f(a) < f(b)) hi = b; else lo = a; }
+    let m = (lo + hi) / 2; if (f(0) < f(m)) m = 0; if (f(1) < f(m)) m = 1;
+    if (f(m) > 0) { if (!c) c = at(0); c.push(P[i], P[i + 1], P[i + 2]); continue; }
+    hit = true; let u0 = 0, u1 = 1;
+    if (f(0) > 0) { let a = 0, b = m; for (let k = 0; k < 18; k++) { const q = (a + b) / 2; if (f(q) > 0) a = q; else b = q; } u0 = a; }
+    if (f(1) > 0) { let a = m, b = 1; for (let k = 0; k < 18; k++) { const q = (a + b) / 2; if (f(q) > 0) b = q; else a = q; } u1 = b; }
+    if (u0 > 0 && c) { c.push(...at(u0)); out.push(c); } c = null;
+    if (u1 < 1) { c = at(u1); c.push(P[i], P[i + 1], P[i + 2]); }
+  }
+  if (c && c.length > 3) out.push(c);
+  return hit ? out.filter(q => lengthOf(q) > 0.12) : null;
+}
+/* 지우기 전에 이어진 선 하나로 편다 (네모와 동그라미는 닫힌 선이라 처음 점으로 돌아온다) */
+const openUp = s => s.g === 'R' || s.g === 'E' ? s.P.concat(s.P.slice(0, 3)) : s.P;
 
 /* 모양이 안 변하는 만큼만 점을 덜어 낸다 */
 function simplify(P, tol = 0.028, ptol = 0.07) {
@@ -347,5 +383,5 @@ function checksOn(b, all, self, text, loose) {
   return o;
 }
 
-HY.ink = { bboxOf, outlinePath, centerPath, drawStroke, soften, simplify, enc, dec, lengthOf, areaOf, segDist, hitStroke, inPoly, inLasso, fitShape, findMarks, isBox, isStar, isHook, uni, gapX, gapY, rad };
+HY.ink = { feel, settle, rubOut, openUp, bboxOf, outlinePath, centerPath, drawStroke, soften, simplify, enc, dec, lengthOf, areaOf, segDist, hitStroke, inPoly, inLasso, fitShape, findMarks, isBox, isStar, isHook, uni, gapX, gapY, rad };
 })();

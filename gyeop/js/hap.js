@@ -27,7 +27,7 @@ const gate = () => { const d = REAL && doc(); if (!d) return false; const g = d.
 const edgy = () => { try { const d = doc(), n = d.createElement('i'); n.style.cssText = 'position:fixed;width:1px;height:env(safe-area-inset-bottom,0px)'; d.body.append(n); const h = n.offsetHeight; n.remove(); return h > 0; } catch (e) { return false; } };
 const doc = () => { try { return F.contentDocument; } catch (e) { return null; } };
 function open(hash) {
-  if (!SRC) return; A_.hidePop(); if (!F) { P.textContent = ''; P.append(el('p', { cls: 'wait' }, '합격노트를 펴는 중이에요')); F = el('iframe', { title: '합격노트', allow: 'clipboard-write; clipboard-read' }); F.src = SRC + (hash ? '#' + hash : ''); F.onload = () => { bad = 0; P.classList.toggle('own', edgy()); if (REAL) { P.classList.remove('up'); seen = ''; now = null; } }; P.append(F); }
+  if (!SRC) return; A_.hidePop(); if (!F) { P.textContent = ''; P.append(el('p', { cls: 'wait' }, '합격노트를 펴는 중이에요')); F = el('iframe', { title: '합격노트', allow: 'clipboard-write; clipboard-read' }); F.src = SRC + (hash ? '#' + hash : ''); F.onload = () => { bad = 0; if (HY.penTap) { const d = doc(); if (d && !d._pt) { d._pt = 1; try { HY.penTap(d); } catch (e) { } } } P.classList.toggle('own', edgy()); if (REAL) { P.classList.remove('up'); seen = ''; now = null; } }; P.append(F); }
   const was = C.on; C.on = true; save(); place(); A_.tools(); if (!was) { wake(); if (hn()) sendUp(); } if (!tick) tick = setInterval(look, 500); if (hash && hn()) F.contentWindow.location.hash = hash;
 }
 function close() { C.on = false; save(); clearInterval(tick); tick = 0; bar(null); sweep(); place(); A_.tools(); wake(); }

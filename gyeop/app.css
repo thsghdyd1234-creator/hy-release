@@ -56,7 +56,6 @@ body.past #grip span{background:#fff;color:var(--past)}
 #tools button{height:44px;border-radius:5px;display:grid;place-items:center;position:relative}
 #tools button svg{width:38px;height:30px;overflow:visible}
 #tools button.on{background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--rule)}
-#tools button.lock::after{content:"계속";position:absolute;right:3px;bottom:1px;font-size:13px;line-height:1;font-weight:700}
 #tools button:disabled{opacity:.32}
 body.past #tools button.on{background:#fff;color:#17181A}
 
@@ -439,3 +438,14 @@ body.past #back{display:none}
 @container app (max-width:640px){#back b{max-width:74px}#tb>#back{padding:0 9px 0 4px}}
 #toast.low{top:auto;bottom:calc(82px + max(10px,var(--sb)))}
 #gather .g small b.yn{color:var(--yarn);font-weight:700}
+
+/* 지우개 크기: 동그라미가 실제로 지워지는 크기 */
+#pop .ers{display:grid;grid-template-columns:32px 36px 42px 54px 1fr;gap:3px;align-items:center;margin:2px -4px 4px}
+#pop .ers button{height:62px;display:grid;place-items:center;border-radius:4px;overflow:hidden;color:var(--ink)}
+#pop .ers button.on{box-shadow:inset 0 0 0 1.5px var(--rule)}#pop .ers button.on circle{fill:currentColor;fill-opacity:.16}
+#pop .ers svg{flex:none;overflow:visible}
+/* 쓰는 법 */
+#pop .how{display:grid;grid-template-columns:118px 1fr;margin:0 0 6px;font-size:14px;line-height:1.3}
+#pop .how dt,#pop .how dd{padding:6px 0;margin:0;border-top:1px solid var(--soft)}
+#pop .how dt{font-weight:700;padding-right:0}#pop .how dd{color:var(--mut)}
+#pop .cap:first-of-type{margin-top:0}

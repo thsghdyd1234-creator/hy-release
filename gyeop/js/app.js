@@ -18,9 +18,10 @@ const ago = t => { const n = dayNo(now()) - dayNo(t); return n <= 0 ? '오늘' :
 
 /* ── 지금 보고 있는 것 ── */
 let st = null, pi = 0, pg = null, cut = null, V = { s: 2, x: 0, y: 0 }, cw = 0, ch = 0, peek = 0, sel = null, flash = null;
-const DEF = { pens: [{ c: '#17181A', w: .45 }, { c: '#CF2A1E', w: .55 }, { c: '#1D55B0', w: .5 }], hi: { c: '#FFD400', w: 5 }, tp: { c: '#F2CB52', w: 7 } };
-const T = Object.assign({ tool: 'pen', i: 0, lock: false, left: false, finger: false }, DEF, LS.get('tool', {})); if (T.tool !== 'pen') T.tool = 'pen'; T.lock = false;
-const saveT = () => LS.set('tool', { i: T.i, pens: T.pens, hi: T.hi, left: T.left, finger: T.finger, tp: T.tp });
+const DEF = { pens: [{ c: '#17181A', w: .55 }, { c: '#CF2A1E', w: .6 }, { c: '#1D55B0', w: .55 }], hi: { c: '#FFD400', w: 5 }, tp: { c: '#F2CB52', w: 7 } };
+const T = Object.assign({ tool: 'pen', i: 0, lock: false, left: false, finger: false }, DEF, LS.get('tool', {})); if (T.tool !== 'pen') T.tool = 'pen'; T.er = Object.assign({ r: 10, whole: false, back: false }, T.er);
+if (!T.v) { T.v = 2; [[.45, .55], [.55, .6], [.5, .55]].forEach(([a, b], i) => { if (T.pens[i] && T.pens[i].w === a) T.pens[i].w = b; }); }   // 처음 굵기 그대로 쓰던 펜만 새 처음 굵기로
+const saveT = () => LS.set('tool', { i: T.i, pens: T.pens, hi: T.hi, left: T.left, finger: T.finger, tp: T.tp, er: T.er, even: T.even, v: T.v });
 const U = [], R = []; const push = op => { U.push(op); if (U.length > 200) U.shift(); R.length = 0; tools(); };
 const c0 = $('c0'), c1 = $('c1'), g0 = c0.getContext('2d'), g1 = c1.getContext('2d'), cb = document.createElement('canvas'), cu = document.createElement('canvas');
 const dpr = () => min(2, window.devicePixelRatio || 1), GAP = 12;
@@ -43,7 +44,8 @@ function paint() {
   if (!pg || $('desk').hidden === false && !fading) return;
   const t0 = performance.now(), px = V.s * dpr(), n = night(), bt = cutT(), key = [V.s, V.x, V.y, cw, ch, n, st.id, st.pages.length, st.bv || 0, pi, W.baseIx(pg, bt)].join(); SK.sync();
   if (cb.key !== key) { const g = cb.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cb.width, cb.height); each((p, i) => { mm(g, i); W.drawPaper(g, p, px, { night: n, t: p === pg ? bt : 0 }); }); cb.key = key; }
-  let src = cb; const l = vis();
+  let src = cb; const l = vis(), act_ = act();   // 아래 장을 골라 쓰면 위에 덮인 종이는 걷힌 듯 맑아진다. 안 그러면 떼는 순간 글씨가 종이 밑으로 들어가 흐려진다
+ 
   if (cut) {                                              // 되감는 동안: 안 변하는 아래쪽은 미리 그려 둔다
     const k2 = key + '|' + cut.i + '|' + pi + '|' + st.pages.map(p => p.ver || 0);
     if (cu.key !== k2) { const g = cu.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cu.width, cu.height); g.drawImage(cb, 0, 0); each((p, i) => { mm(g, i); if (p !== pg) M.sheetsOf(p).forEach(s => s.off || W.drawSheet(g, p, s, px)); else l.slice(0, max(0, cut.i)).forEach(s => W.drawSheet(g, p, s, px)); }); cu.key = k2; }
@@ -51,7 +53,7 @@ function paint() {
   }
   g0.setTransform(1, 0, 0, 1, 0, 0); g0.clearRect(0, 0, c0.width, c0.height); g0.drawImage(src, 0, 0);
   if (cut) { if (cut.i >= 0) { mm(g0, pi); W.drawSheet(g0, pg, l[cut.i], px, { k: cut.k, lost: true }); } }
-  else each((p, i) => { mm(g0, i); for (const s of M.sheetsOf(p)) if (!s.off && s !== arriving) W.drawSheet(g0, p, s, px, { hide: p === pg && sel && sel.live ? sel.ids : null, lift: s.type === 'direct' ? 1 : 1 - .93 * peek }); if (HY.link) HY.link.margin(g0, p, px); });
+  else each((p, i) => { mm(g0, i); const ls = M.sheetsOf(p); for (const s of ls) if (!s.off && s !== arriving) W.drawSheet(g0, p, s, px, { noVeil: p === pg && s !== act_ && ls.indexOf(s) > ls.indexOf(act_), hide: p === pg && sel && sel.live ? sel.ids : null, lift: s.type === 'direct' ? 1 : 1 - .93 * peek }); if (HY.link) HY.link.margin(g0, p, px); });
   Vp = { ...V }; $('cv').style.transform = ''; live(); placeAdd(); wantPdf(px);
   cost = cost * .7 + (performance.now() - t0) * .3;
 }
@@ -76,7 +78,8 @@ function placeAdd() { const b = $('addPage'), y = (top(st.pages.length - 1) + st
 let cur = null, hover = null, lasso = null, tape = null; const SK = HY.stick;
 function live() {
   const r = dpr(), g = g1; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c1.width, c1.height); if (!pg) return; mm(g, pi); const px = V.s;
-  if (cur && cur.P.length) { const s = cur.snap ? { ...cur.snap, k: cur.k, c: cur.c, w: cur.w } : { P: K.soften(cur.P), k: cur.k, c: cur.c, w: cur.w }; K.drawStroke(g, s, 0, HY.paper.dark(pg)); if (cur.snap && pg.scale) tagLen(g, cur.snap, px); }
+  if (cur && cur.P.length) { const s = cur.snap ? { ...cur.snap, k: cur.k, c: cur.c, w: cur.w } : { P: K.settle(cur.F ? cur.P.concat(cur.F) : cur.P, 1.6 / V.s), k: cur.k, c: cur.c, w: cur.w }; K.drawStroke(g, s, 0, HY.paper.dark(pg)); if (cur.snap && pg.scale) tagLen(g, cur.snap, px); }
+  if (eTrail && eTrail.parts.size) { const dk = HY.paper.dark(pg); for (const [o, L] of eTrail.parts) for (const q of L) K.drawStroke(g, { k: o.k, c: o.c, w: o.w, g: q.g, P: q.P }, 0, dk); }
   if (tape) K.drawStroke(g, { k: 'm', c: T.tp.c, w: 0, P: SK.strip(tape, T.tp.w, pg) });
   if (lasso) { g.beginPath(); g.moveTo(lasso[0], lasso[1]); for (let i = 2; i < lasso.length; i += 2) g.lineTo(lasso[i], lasso[i + 1]); g.strokeStyle = '#1C4E8F'; g.lineWidth = 1.6 / px; g.setLineDash([6 / px, 5 / px]); g.stroke(); g.setLineDash([]); g.fillStyle = 'rgba(28,78,143,.07)'; g.fill(); }
   if (sel) {
@@ -84,9 +87,10 @@ function live() {
     const p = 5 / px; g.strokeStyle = '#1C4E8F'; g.lineWidth = 1.5 / px; g.setLineDash([5 / px, 4 / px]); g.strokeRect(b[0] - p, b[1] - p, b[2] - b[0] + 2 * p, b[3] - b[1] + 2 * p); g.setLineDash([]); g.fillStyle = '#fff'; const q = 7 / px; g.fillRect(b[2] + p - q, b[3] + p - q, 2 * q, 2 * q); g.strokeRect(b[2] + p - q, b[3] + p - q, 2 * q, 2 * q); g.restore();
   }
   if (flash) { const u = (performance.now() - flash.t) / 1100; if (u < 1) { const b = flash.b, p = (4 + 26 * u) / px; g.globalAlpha = 1 - u; g.strokeStyle = '#B92C1B'; g.lineWidth = 3 / px; g.strokeRect(b[0] - p, b[1] - p, b[2] - b[0] + 2 * p, b[3] - b[1] + 2 * p); g.globalAlpha = 1; requestAnimationFrame(live); } else flash = null; }
-  if (hover && (T.tool === 'er')) { g.beginPath(); g.rect(hover[0] - er(), hover[1] - er(), er() * 2, er() * 2); g.strokeStyle = 'rgba(23,24,26,.6)'; g.lineWidth = 1.2 / px; g.stroke(); }
+  if (hover && (T.tool === 'er')) { g.beginPath(); g.arc(hover[0], hover[1], er(), 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.35)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3 / px; g.stroke(); g.strokeStyle = 'rgba(23,24,26,.75)'; g.lineWidth = 1.3 / px; g.stroke(); }
+  const mix = cur && cur.k === 'h' && !HY.paper.dark(pg) ? 'multiply' : ''; if (c1.style.mixBlendMode !== mix) c1.style.mixBlendMode = mix;   // 형광펜은 쓰는 동안에도 글씨 밑에 깔린 듯
 }
-const er = () => 9 / V.s, real = v => v * pg.scale / 1000, fmtM = v => v < 10 ? v.toFixed(2) + ' m' : v < 1000 ? v.toFixed(1) + ' m' : round(v).toLocaleString() + ' m';
+const er = () => T.er.r / V.s, real = v => v * pg.scale / 1000, fmtM = v => v < 10 ? v.toFixed(2) + ' m' : v < 1000 ? v.toFixed(1) + ' m' : round(v).toLocaleString() + ' m';
 function tagLen(g, s, px) {
   const P = s.P; let t, x, y;
   if (s.g === 'L') { t = fmtM(real(hypot(P[3] - P[0], P[4] - P[1]))); x = (P[0] + P[3]) / 2; y = (P[1] + P[4]) / 2; }
@@ -184,15 +188,15 @@ const wave = (c, w, o = 1) => `<svg viewBox="0 0 38 30"><rect x=".5" y=".5" widt
 const ico = d => `<svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 function tools() {
   const X = $('tools'); X.textContent = ''; const key = (n, on, html, f, x = {}) => X.append(el('button', { cls: (on ? 'on ' : '') + (x.lock ? 'lock' : '') + (x.cls || ''), 'aria-label': n, title: n, 'aria-pressed': on, disabled: x.dis, html, on: { click: f } }));
-  T.pens.forEach((p, i) => key(['검정 펜', '빨강 펜', '파랑 펜'][i], T.tool === 'pen' && T.i === i, wave(p.c, max(1.2, p.w * 4.2)), e => { if (T.tool === 'pen' && T.i === i) return penPop(T.pens[i], e.currentTarget); pick('pen', i); }));
+  T.pens.forEach((p, i) => key(['검정 펜', '빨강 펜', '파랑 펜'][i], T.tool === 'pen' && T.i === i, wave(p.c, max(1, min(6, p.w * 3))), e => { if (T.tool === 'pen' && T.i === i) return penPop(T.pens[i], e.currentTarget); pick('pen', i); }));
   key('형광펜', T.tool === 'hi', wave(T.hi.c, 6.5, .6), e => T.tool === 'hi' ? penPop(T.hi, e.currentTarget, 1) : pick('hi'));
-  key(T.lock ? '지우개, 계속 지우기' : '지우개', T.tool === 'er', ico('<path d="M8 19 20 7l9 8-9 9H13z"/><path d="m14 13 9 8"/>'), () => { if (T.tool === 'er') { T.lock = !T.lock; tools(); toast(T.lock ? '계속 지웁니다. 펜을 누르면 돌아가요' : '지울 것이 없는 곳에 대면 저절로 펜이 돼요'); } else pick('er'); }, { lock: T.tool === 'er' && T.lock });
+  key('지우개', T.tool === 'er', ico('<path d="M8 19 20 7l9 8-9 9H13z"/><path d="m14 13 9 8"/>'), e => T.tool === 'er' ? erPop(e.currentTarget) : pick('er'));
   key('올가미', T.tool === 'la', ico('<path d="M19 5c8 0 13 3 13 8s-6 8-13 8S6 18 6 13s5-8 13-8z" stroke-dasharray="4 3.500"/><path d="M12 20c-2 1-3 4 0 6"/>'), () => pick('la'));
   key('가림 테이프', T.tool === 'tp', `<svg viewBox="0 0 38 30"><rect x=".5" y=".5" width="37" height="29" rx="3" fill="#fff" stroke="rgba(0,0,0,.28)"/><path d="M6 14.500c3-6 5-6 7-3s3 6 6 2 5-7 7-3 2 3 6 1" fill="none" stroke="#17181A" stroke-width="1.700" stroke-linecap="round"/><path d="M14 8h19l1.300 2.300L33 12.700l1.300 2.300-1.300 2.300 1.300 2.400L33 22H14l-1.300-2.300 1.300-2.400-1.300-2.300 1.300-2.300-1.300-2.400z" fill="${T.tp.c}"/></svg>`, e => T.tool === 'tp' ? tapePop(e.currentTarget) : pick('tp'));
   key('붙이기', false, ico('<rect x="9" y="5" width="20" height="20" rx="2"/><path d="M19 10v10M14 15h10"/>'), e => addPop(e.currentTarget));
   key('되돌리기', false, ico('<path d="M12 8 7 13l5 5"/><path d="M7 13h15a6 6 0 0 1 0 12h-6"/>'), undo, { dis: !U.length }); key('다시', false, ico('<path d="m26 8 5 5-5 5"/><path d="M31 13H16a6 6 0 0 0 0 12h6"/>'), redo, { dis: !R.length, cls: 'rd' });
 }
-function pick(t, i) { SK.end(); T.back = null; if (t !== 'la') clearSel(); T.tool = t; T.lock = false; if (i !== undefined) T.i = i; saveT(); tools(); hidePop(); live(); }
+function pick(t, i) { SK.end(); T.back = null; if (t !== 'la') clearSel(); if (t === 'pen' || t === 'hi') T.was = t; T.tool = t; if (i !== undefined) T.i = i; saveT(); tools(); hidePop(); live(); }
 const penNow = () => T.tool === 'hi' ? { k: 'h', ...T.hi } : { k: 'p', ...T.pens[T.i] };
 function undo() { const o = U.pop(); if (!o) return; if (cut) setCut(null); clearSel(); o.undo(); R.push(o); after(o); }
 function redo() { const o = R.pop(); if (!o) return; if (cut) setCut(null); clearSel(); o.redo(); U.push(o); after(o); }
@@ -235,11 +239,18 @@ function selColor(a) { pop(a, [el('h2', {}, '색 바꾸기'), cols(null, c => { 
 function selMove(a) { pop(a, [el('h2', {}, '어느 장으로 옮길까요'), ...L().filter(s => s.type !== 'ai' && s !== sel.sh).reverse().map(s => el('button', { cls: 'li', on: { click: () => mv(s) } }, s.name, el('small', {}, s.off ? '숨긴 장' : ''))), el('button', { cls: 'li', on: { click: () => { const o = sel; const s = newSheet('white', true); sel = o; mv(s); } } }, '새 장을 덮어서')]); const mv = s => { const o = sel.ss, c = copyOf(o, null, s.id), e = M.edit(pg, c, o); push(s.off ? both(M.sheetEdit(pg, () => s.off = false), e) : e); pg.act = s.id; hidePop(); select(s, c); refresh(); }; }
 
 /* ── 판 띄우기 ── */
+/* 쓰는 법: 처음 한 번 저절로, 그다음은 이름 칸에서 */
+function how(a) { LS.set('how', 1); const g = (h, L_) => [el('p', { cls: 'cap' }, h), el('dl', { cls: 'how' }, L_.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]))];
+  pop(a, [el('h2', {}, '쓰는 법'), ...g('펜', [['긋고 잠깐 멈추기', '곧은 선과 도형'], ['쓰던 펜을 또 누르기', '색과 굵기'], ['지우개를 또 누르기', '크기와 지우는 방식'], ['올가미로 두르기', '옮기기, 복사, 잇기']]), ...g('손가락', [['하나로 밀기', '종이 옮기기'], ['둘로 벌리기', '크게 보기'], ['둘로 톡', '되돌리기'], ['셋으로 톡', '다시'], ['꾹 누르기', '덮인 아래 장 보기']]), ...g(T.left ? '오른쪽 종이 옆면' : '왼쪽 종이 옆면', [['아래로 쓸기', '쓴 순서대로 되감기']]), li('닫기', () => hidePop(), '이름 칸에서 다시 볼 수 있어요')]); }
 function pop(anchor, kids, y) { coach(false); const X = $('pop'); $('toast').hidden = true; X.textContent = ''; X.append(...kids.filter(Boolean)); X.hidden = false; X.style.maxHeight = ch - 16 + 'px'; const r = anchor && anchor.getBoundingClientRect ? box(anchor) : { left: T.left ? cw - $('rail').offsetWidth + 6 : 0, right: T.left ? cw : 0, top: y || 100, bottom: y || 100 }, w = X.offsetWidth, h = X.offsetHeight, flat = anchor && anchor.closest && anchor.closest('#tools') && $('tools').offsetWidth > $('tools').offsetHeight, side = !flat && (r.left < 130 || r.right > cw - 60 && T.left); let x = side ? (T.left ? r.left - w - 10 : max(r.right, $('rail').offsetWidth - 6) + 8) : r.left, yy = side ? r.top - 20 : r.bottom + 8; if (yy + h > ch - 10) yy = side ? ch - h - 10 : max(10, r.top - h - 8); X.style.left = max(8, min(cw - w - 8, x)) + 'px'; X.style.top = max(8, yy) + 'px'; X.style.maxHeight = ch - max(8, yy) - 8 + 'px'; }
 const hidePop = () => { $('pop').hidden = true; };
 const COLS = ['#17181A', '#CF2A1E', '#1D55B0', '#1B7A4B', '#7A4B2A', '#6C6E6B', '#D9468F', '#E58A00'], HCOLS = ['#FFD400', '#7BE07B', '#4FC3FF', '#FF9BC2', '#FFB04D', '#C9A6FF', '#C8CBC6', '#8FE3D0'];
 const cols = (v, f, hi) => el('div', { cls: 'cols' }, (hi ? HCOLS : COLS).map(c => el('button', { cls: c === v ? 'on' : '', css: `background:${c}`, 'aria-label': '색 ' + c, on: { click: () => f(c) } })));
-function penPop(p, a, hi) { const go = () => { saveT(); tools(); penPop(p, a, hi); }; pop(a, [el('h2', {}, hi ? '형광펜' : '이 펜의 색과 굵기'), cols(p.c, c => { p.c = c; go(); }, hi), el('div', { cls: 'wids' }, (hi ? [3, 4, 5, 7, 10] : [.25, .35, .5, .8, 1.4]).map(w => el('button', { cls: abs(w - p.w) < .08 ? 'on' : '', 'aria-label': '굵기 ' + w + 'mm', html: `<svg viewBox="0 0 44 30" width="44" height="30"><path d="M8 20c6-12 9-12 14-4s8 4 14-6" fill="none" stroke="${p.c}" stroke-opacity="${hi ? .6 : 1}" stroke-width="${hi ? w * 1.6 : max(1, w * 4.2)}" stroke-linecap="round"/></svg>`, on: { click: () => { p.w = w; go(); } } })))]); }
+function penPop(p, a, hi) { const go = () => { saveT(); tools(); penPop(p, a, hi); }; pop(a, [el('h2', {}, hi ? '형광펜' : '이 펜의 색과 굵기'), cols(p.c, c => { p.c = c; go(); }, hi), el('div', { cls: 'wids' }, (hi ? [3, 4, 5, 7, 10] : [.3, .42, .55, .8, 1.3]).map((w, _, L_) => el('button', { cls: L_.every(v => abs(w - p.w) <= abs(v - p.w)) ? 'on' : '', 'aria-label': '굵기 ' + w + 'mm', html: `<svg viewBox="0 0 44 30" width="44" height="30"><path d="M8 20c6-12 9-12 14-4s8 4 14-6" fill="none" stroke="${p.c}" stroke-opacity="${hi ? .6 : 1}" stroke-width="${hi ? min(18, w * V.s) : min(12, w * V.s * K.feel(.25) * 1.1 + w * V.s * .5).toFixed(2)}" stroke-linecap="round"/></svg>`, on: { click: () => { p.w = w; go(); } } }))),
+  !hi && el('div', { cls: 'seg' }, [[false, '누르는 대로'], [true, '늘 고르게']].map(([v, n]) => el('button', { cls: !!T.even === v ? 'on' : '', on: { click: () => { T.even = v; go(); } } }, n))), el('p', {}, '지금 보는 크기에서 써질 굵기 그대로예요')]); }
+/* 지우개: 동그라미가 곧 지워지는 크기 */
+function erPop(a) { const go = () => { saveT(); tools(); erPop(a); }, E = T.er; pop(a, [el('h2', {}, '지우개'), el('div', { cls: 'ers' }, [4, 7, 10, 17, 27].map((r, i) => el('button', { cls: E.r === r ? 'on' : '', 'aria-label': ['아주 작게', '작게', '보통', '크게', '아주 크게'][i], html: `<svg viewBox="${-r - 1} ${-r - 1} ${2 * r + 2} ${2 * r + 2}" width="${2 * r + 2}" height="${2 * r + 2}"><circle r="${r}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`, on: { click: () => { E.r = r; go(); } } }))),
+  el('div', { cls: 'seg' }, [[false, '닿은 데만'], [true, '획 하나씩']].map(([v, n]) => el('button', { cls: E.whole === v ? 'on' : '', on: { click: () => { E.whole = v; go(); } } }, n))), li('한 번 지우면 펜으로', () => { E.back = !E.back; go(); }, E.back ? '켜짐' : '꺼짐')]); }
 /* 붙이기: 종이에 얹는 것들 */
 const li = (t, f, sm) => el('button', { cls: 'li', on: { click: f } }, t, el('small', {}, sm || ''));
 function addPop(a) { const N = HY.hap && HY.hap.now, q = N && N.t === 'q' && HY.hap.on && !/^h[quv]-/.test(st.id) ? N : null; pop(a, [el('h2', {}, '종이에 붙이기'), q && li('지금 푸는 문제', () => { hidePop(); SK.question(q.q, q.n).then(s => s && toast('문제를 붙였어요. 끌어서 옮기고 모서리로 키워요')); }, HY.quiz.EX[q.q.exam] || '합격노트'), li('사진', () => { hidePop(); $('fPic').click(); }, '앨범, 카메라'), li('글 상자', () => { hidePop(); if (cut) setCut(null); SK.write(); }, '자판으로 쓰기')]); }
@@ -275,7 +286,7 @@ function toggle(m) {
 
 /* ── 손동작 ── */
 const pt = new Map(); let mode = null, lastPen = 0, tap = null, hold = 0, space = false, pinch = null, longP = 0, eTrail = null;
-const press = e => e.pointerType === 'mouse' ? .45 : e.pressure > 0 ? e.pressure : .4;
+const press = e => e.pointerType === 'mouse' ? .45 : e.pointerType === 'pen' ? T.even ? .5 : K.feel(e.pressure) : .5;
 function begin(e) {
   const [x, y] = S2P(e.offsetX, e.offsetY); let i = pi; st.pages.forEach((p, j) => { const yy = (e.offsetY - V.y) / V.s - top(j); if (yy > -6 && yy < p.h + 6) i = j; }); if (i !== pi) { setPage(i); return begin(e); }
   hidePop(); coachOnce();
@@ -284,39 +295,53 @@ function begin(e) {
     mode = 'lasso'; lasso = [x, y]; return live();
   }
   if (T.tool === 'tp') { if (cut) setCut(null); mode = 'tape'; tape = [x, y, x, y]; return live(); }
-  if (T.tool === 'er' && !cut) { mode = 'erase'; eTrail = { x, y, hit: new Set(), len: 0, P: [x, y, press(e)], maybe: !T.lock && !bare(e), t: now() }; rub(x, y); return; }
+  if (T.tool === 'er' && !cut) { mode = 'erase'; hover = [x, y]; eTrail = { x, y, hit: new Set(), parts: new Map() }; rub(x, y); return live(); }
   if (cut) branch();
-  const s = act(); if (!s) newSheet('white', true); const p = T.tool === 'er' ? { k: 'p', ...T.pens[T.i] } : penNow(); mode = 'draw'; cur = { ...p, P: [x, y, p.k === 'h' ? .5 : press(e)], t: now(), at: [e.offsetX, e.offsetY], vx: 0, by: e.pointerType }; armHold(); live();
+  const s = act(); if (!s) newSheet('white', true); const p = T.tool === 'er' ? { k: 'p', ...T.pens[T.i] } : penNow(); mode = 'draw'; hover = null; cur = { ...p, P: [x, y, p.k === 'h' ? .5 : press(e)], t: now(), at: [e.offsetX, e.offsetY], vx: 0, by: e.pointerType }; armHold(); live();
 }
 let coachN = 0, coachT = 0; const coachOnce = () => { const X = $('coach'); if (X.hidden && !coachT) return; X.hidden = true; clearTimeout(coachT); coachT = ++coachN > 40 ? 0 : setTimeout(() => { coachT = 0; if (!cut && $('desk').hidden && $('pop').hidden && !sel) coach(true); }, 6000); };
 function armHold() { clearTimeout(hold); if (!cur || cur.snap) return; hold = setTimeout(() => { if (mode !== 'draw' || !cur || cur.snap) return; const f = K.fitShape(cur.P); if (f) { cur.snap = f; cur.sx = [cur.at[0], cur.at[1]]; live(); } }, 430); }
 /* 테이프로 가린 글씨는 지우지 않는다. 이번에 문질러 뗀 테이프 밑도 손을 뗄 때까지는 가린 것으로 본다 */
 const closest = (P, x, y) => { let b = [P[0], P[1]], d = 1e18; for (let i = 0; i < P.length; i += 3) { const j = min(i + 3, P.length - 3), ax = P[i], ay = P[i + 1], ux = P[j] - ax, uy = P[j + 1] - ay, t = max(0, min(1, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy || 1))), px = ax + ux * t, py = ay + uy * t, e = (px - x) ** 2 + (py - y) ** 2; if (e < d) { d = e; b = [px, py]; } } return b; };
-function rub(x, y) { const q = eTrail, s = act(); if (!s) return; const Z = L(), z = Z.indexOf(s), cov = pg.S.filter(k => k.k === 'm' && (k.t1 === 0 && !k._open || q.hit.has(k)) && Z.findIndex(o => o.id === k.sh) >= z), hid = k => cov.length && (([a, b]) => cov.some(m => SK.inside(m, a, b, .1)))(closest(k.P, x, y));   // 연 테이프와 사진, 글 상자는 지우개에 걸리지 않는다
-  for (const k of pg.S) if (k.t1 === 0 && k.sh === s.id && !q.hit.has(k) && k.k !== 'i' && k.k !== 't' && !(k.k === 'm' && k._open) && (k.k === 'l' ? HY.link.cuts(pg, k, q.x, q.y, x, y, er()) : K.hitStroke(k, q.x, q.y, x, y, k.k === 'm' ? 0 : er()) && (k.k === 'm' || !hid(k)))) { q.hit.add(k); k.t1 = -2; } q.len += hypot(x - q.x, y - q.y); q.x = x; q.y = y; if (q.hit.size) { q.maybe = false; if (cur) cur = null; pg._ev = null; req(); } }
+function rub(x, y) { const q = eTrail, s = act(), moved_ = q.parts.size > 0; if (!s) return; const Z = L(), z = Z.indexOf(s), cov = pg.S.filter(k => k.k === 'm' && (k.t1 === 0 && !k._open || q.hit.has(k)) && Z.findIndex(o => o.id === k.sh) >= z), hid = k => cov.length && (([a, b]) => cov.some(m => SK.inside(m, a, b, .1)))(closest(k.P, x, y));   // 연 테이프와 사진, 글 상자는 지우개에 걸리지 않는다
+  for (const k of pg.S) if (k.t1 === 0 && k.sh === s.id && !q.hit.has(k) && k.k !== 'i' && k.k !== 't' && !(k.k === 'm' && k._open) && (k.k === 'l' ? HY.link.cuts(pg, k, q.x, q.y, x, y, er()) : K.hitStroke(k, q.x, q.y, x, y, k.k === 'm' ? 0 : er()) && (k.k === 'm' || !hid(k)))) { if (!T.er.whole && (k.k === 'p' || k.k === 'h')) { const L_ = K.rubOut(K.openUp(k), q.x, q.y, x, y, rr(k)); if (!L_) continue; q.parts.set(k, L_.map(P => ({ P, g: k.g === 'L' || k.g === 'R' ? 'L' : undefined }))); } q.hit.add(k); k.t1 = -2; q.new = 1; }
+  if (moved_) for (const [k, L_] of q.parts) { const n = []; let ch_ = 0; for (const p of L_) { const r = K.rubOut(p.P, q.x, q.y, x, y, rr(k)); if (!r) n.push(p); else { ch_ = 1; r.forEach(P => n.push({ P, g: p.g })); } } if (ch_) q.parts.set(k, n); }
+  q.x = x; q.y = y; if (q.new) { q.new = 0; pg._ev = null; req(); } }
+const rr = k => er() + k.w * (k.k === 'h' ? .3 : .5);   // 가운데 줄이 아니라 보이는 먹에 닿으면 지운다
 function drag(e) {
   const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : null, list = evs && evs.length ? evs : [e], rc = c1.getBoundingClientRect();
   for (const q of list) {
     const ox = q.clientX - rc.left, oy = q.clientY - rc.top, [x, y] = S2P(ox, oy);
     if (mode === 'draw') {
       if (cur.snap) { if (cur.snap.g === 'L' && hypot(ox - cur.sx[0], oy - cur.sx[1]) > 5) { const P = cur.snap.P; let ex = x, ey = y; const a = abs(Math.atan2(y - P[1], x - P[0]) * 180 / Math.PI); if (a < 2.5 || a > 177.5) ey = P[1]; else if (abs(a - 90) < 2.5) ex = P[0]; P[3] = ex; P[4] = ey; } continue; }
-      const P = cur.P, n = P.length, d = hypot(x - P[n - 3], y - P[n - 2]); if (d * V.s < .7) { if (n === 3) P[2] = max(P[2], press(q)); continue; }
+      const P = cur.P, n = P.length, d = hypot(x - P[n - 3], y - P[n - 2]); if (d * V.s < .6) { if (n === 3) P[2] = max(P[2], press(q)); continue; }
       let p = cur.k === 'h' ? .5 : press(q); if (q.pointerType === 'mouse' && cur.k !== 'h') { const v = min(1, d * V.s / 26); cur.vx = cur.vx * .75 + v * .25; p = .56 - cur.vx * .3; } P.push(x, y, p); if (hypot(ox - cur.at[0], oy - cur.at[1]) > 3.2) { cur.at = [ox, oy]; armHold(); }
-    } else if (mode === 'erase') { const t = eTrail; t.P.push(x, y, press(q)); rub(x, y); if (t.maybe && t.len > 1.2) { cur = { k: 'p', ...T.pens[T.i], P: t.P, t: t.t, at: [ox, oy], vx: 0 }; if (t.len > 4.5) { mode = 'draw'; eTrail = null; T.tool = 'pen'; tools(); armHold(); } } }
+    } else if (mode === 'erase') rub(x, y);
     else if (mode === 'tape') { tape[2] = x; tape[3] = y; }
     else if (mode === 'lasso') { const n = lasso.length; if (hypot(x - lasso[n - 2], y - lasso[n - 1]) * V.s > 2) lasso.push(x, y); }
     else if (mode === 'move') { sel.live.dx = x - sel.a[0]; sel.live.dy = y - sel.a[1]; }
     else if (mode === 'scale') { const b = sel.b; sel.live.k = max(.15, min(8, ((x - b[0]) / (sel.a[0] - b[0]) + (y - b[1]) / (sel.a[1] - b[1])) / 2)); }
   }
-  hover = S2P(e.offsetX, e.offsetY); live();
+  hover = mode === 'draw' ? null : S2P(e.offsetX, e.offsetY); if (mode === 'draw' && !cur.snap) ahead(e, rc); live();
+}
+/* 펜 끝을 바짝 따라가게: 다음 한 박자를 미리 이어 그린다. 저장하지 않고, 펜이 멈추면 곧 거둔다 */
+let aheadT = 0;
+function ahead(e, rc) {
+  cur.F = null; clearTimeout(aheadT); if (cur.by !== 'pen') return; const P = cur.P, n = P.length; if (n < 9) return;
+  let F = []; const pe = e.getPredictedEvents ? e.getPredictedEvents() : [];
+  if (pe.length) for (const q of pe.slice(0, 2)) F.push(...S2P(q.clientX - rc.left, q.clientY - rc.top), P[n - 1]);
+  else { const ax = P[n - 3] - P[n - 6], ay = P[n - 2] - P[n - 5], bx = P[n - 6] - P[n - 9], by = P[n - 5] - P[n - 8], a = hypot(ax, ay), b = hypot(bx, by); if (a * b && (ax * bx + ay * by) / (a * b) > .9) { const k = min(1.2, 9 / V.s / a); F = [P[n - 3] + ax * k, P[n - 2] + ay * k, P[n - 1]]; } }
+  if (F.length && hypot(F[F.length - 3] - P[n - 3], F[F.length - 2] - P[n - 2]) * V.s < 26) { cur.F = F; aheadT = setTimeout(() => { if (cur && cur.F) { cur.F = null; live(); } }, 34); }
 }
 function finish() {
-  clearTimeout(hold); const m = mode; mode = null;
+  clearTimeout(hold); clearTimeout(aheadT); if (cur) cur.F = null; const m = mode; mode = null;
   if (m === 'tape' && tape) { const q = tape; tape = null; if (hypot(q[2] - q[0], q[3] - q[1]) < 1.8) { const s = SK.at(pg, q[0], q[1], 'm', 1); s ? SK.flip(s) : live(); } else { const s = act() || (newSheet('white', true), act()); push(M.edit(pg, [M.mkStroke({ sh: s.id, k: 'm', c: T.tp.c, w: 0, P: SK.strip(q, T.tp.w, pg) })], [])); refresh(); if (!LS.get('told-tp', 0)) { LS.set('told-tp', 1); toast('톡 치면 열리고, 다시 치면 가려져요'); } } }
   if (m === 'draw' && cur && !cur.snap && cur.k !== 'h' && now() - cur.t < 400 && K.lengthOf(cur.P) < 1.2) { const s = SK.at(pg, cur.P[0], cur.P[1], 'm'); if (s && (!s._open || !T.sawPen)) { cur = null; SK.flip(s); return; } }   // 펜으로 톡: 가린 것이 열린다
   if (m === 'draw' && cur && !cur.snap && now() - cur.t < 400 && K.lengthOf(cur.P) < 1.2 && HY.link) { const h = HY.link.hit(pg, cur.P[0], cur.P[1], cur.by === 'mouse' ? 2 : 1); if (h) { cur = null; live(); HY.link.go(h); return; } }   // 매듭을 톡: 이어진 곳으로
   if (m === 'draw' && cur) { putStroke(cur); cur = null; }
-  if (m === 'erase') { const q = eTrail; eTrail = null; if (q.hit.size) { const k = [...q.hit]; k.forEach(s => s.t1 = 0); cur = null; wipe(k); } else if (cur && q.maybe) { T.tool = 'pen'; putStroke(cur); cur = null; tools(); } else cur = null; }
+  if (m === 'erase') { const q = eTrail; eTrail = null; hover = null; if (q.hit.size) { const k = [...q.hit], t = now(), add = []; k.forEach(s => s.t1 = 0);
+    for (const [s, L_] of q.parts) L_.forEach(p => add.push(M.mkStroke({ sh: s.sh, k: s.k, c: s.c, w: s.w, g: p.g, P: p.P, t0: t + add.length, o: s.o || s.t0, du: round(s.du / max(1, L_.length)) })));
+    if (add.length) { const v = Object.create(pg); v.S = pg.S.concat(add); push(M.edit(pg, add, HY.link ? k.concat(HY.link.loose(v, k)) : k)); refresh(); } else wipe(k); if (T.er.back) pick(T.was || 'pen'); } }
   if (m === 'lasso') {
     const v = lasso; lasso = null; if (v.length <= 8 && !cut) { const s = SK.at(pg, v[0], v[1], null, 1); if (s) { pg.act = s.sh; edge(); title(); select(vis().find(k => k.id === s.sh), [s]); } else { const n = HY.link && HY.link.hit(pg, v[0], v[1], 1); if (n) return HY.link.go(n); const h = HY.link && HY.link.hit(pg, v[0], v[1], 0), o = h && h.s && vis().find(k => k.id === h.s.sh); if (o) { pg.act = o.id; edge(); title(); select(o, HY.link.ends(pg, h.s)); } } } if (v.length > 8) {
       const b = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < v.length; i += 2) { b[0] = min(b[0], v[i]); b[1] = min(b[1], v[i + 1]); b[2] = max(b[2], v[i]); b[3] = max(b[3], v[i + 1]); }
@@ -327,7 +352,7 @@ function finish() {
   if (m === 'move' || m === 'scale') moveSel(); live();
 }
 function putStroke(c) {
-  const s0 = act(), P = c.snap ? c.snap.P : K.simplify(K.soften(c.P)), s = M.mkStroke({ sh: s0.id, k: c.k, c: c.c, w: c.w, P, g: c.snap ? c.snap.g : undefined, t0: c.t, du: now() - c.t });
+  const s0 = act(), P = c.snap ? c.snap.P : K.settle(c.P, 1.6 / V.s), s = M.mkStroke({ sh: s0.id, k: c.k, c: c.c, w: c.w, P, g: c.snap ? c.snap.g : undefined, t0: c.t, du: now() - c.t });
   const op = M.edit(pg, [s], []), at = pg; push(op); if (HY.hap) HY.hap.wrote(pg, s); const l = vis(), nx = HY.book.grow(st) || HY.book.is(st) && pg.S.length < 2; if (nx) { st.bv = (st.bv || 0) + 1; title(); }
   if (!nx && l[l.length - 1] === s0 && !peek && Vp && Vp.s === V.s && Vp.x === V.x && Vp.y === V.y && c.k !== 'h') { mm(g0, pi); K.drawStroke(g0, s, 0, HY.paper.dark(pg)); } else req();
   clearTimeout(putStroke.t); putStroke.t = setTimeout(() => {
@@ -336,7 +361,7 @@ function putStroke(c) {
     if (!m.done && !LS.get('told-' + m.k, 0)) { LS.set('told-' + m.k, 1); toast({ todo: '네모 뒤에 쓴 글이 할 일이 됐어요. 책상의 "남은 것"에 모여요', ask: '물음표로 끝난 줄을 알아봤어요. 책상의 "남은 것"에 모여요', star: '별을 단 줄을 알아봤어요. 책상의 "남은 것"에 모여요' }[m.k]); }
   }, 300);
 }
-function cancel() { clearTimeout(hold); if (eTrail) { eTrail.hit.forEach(s => s.t1 = 0); eTrail = null; req(); } cur = null; lasso = null; if (sel && sel.live) { sel.live = null; req(); } mode = null; live(); }
+function cancel() { clearTimeout(hold); clearTimeout(aheadT); if (eTrail) { eTrail.hit.forEach(s => s.t1 = 0); eTrail = null; req(); } cur = null; lasso = null; if (sel && sel.live) { sel.live = null; req(); } mode = null; live(); }
 
 /* 종이 밖(책상)에서 그으면 쓰지 않고 종이를 민다. 종이 가장자리에서 조금 벗어난 곳까지는 종이로 본다 */
 const bare = e => { const M_ = max(5, 12 / V.s), x = (e.offsetX - V.x) / V.s, y = (e.offsetY - V.y) / V.s; return !st.pages.some((p, j) => { const t = y - top(j); return x > -M_ && x < p.w + M_ && t > -M_ && t < p.h + M_; }); };
@@ -344,7 +369,8 @@ const shove = e => { if (T.tool !== 'pen' && T.tool !== 'hi' || !bare(e)) return
 c1.addEventListener('pointerdown', e => {
   e.preventDefault(); if (document.activeElement && document.activeElement.blur && document.activeElement !== document.body) document.activeElement.blur();
   const pen = e.pointerType === 'pen', mouse = e.pointerType === 'mouse'; try { c1.setPointerCapture(e.pointerId); } catch (_) { }
-  if (pen) { lastPen = now(); T.sawPen = true; HY.hap.guard(); pt.clear(); if (mode === 'pan' || mode === 'pinch' || mode === 'peek') endPeek(); mode = null; if (shove(e)) return; pt.set(e.pointerId, { d: 1 }); return begin(e); }
+  if (pen) { lastPen = now(); T.sawPen = true; HY.hap.guard(); pt.clear(); if ((e.button === 5 || e.buttons & 32) && T.tool !== 'er' && !cut) { const t = T.tool; pick('er'); T.flip = t; }   // 펜 뒤 지우개가 있는 펜
+    if (mode === 'pan' || mode === 'pinch' || mode === 'peek') endPeek(); mode = null; if (shove(e)) return; pt.set(e.pointerId, { d: 1 }); return begin(e); }
   if (mouse) { if (e.button === 0 && !space) { if (shove(e)) return; pt.set(e.pointerId, { d: 1 }); return begin(e); } mode = 'pan'; pt.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); cancelAnimationFrame(anim); return; }
   // 손가락: 펜을 쓰는 중이거나 손바닥이면 못 본 척
   if (now() - lastPen < 250 || mode === 'draw' && !pt.get(e.pointerId) && T.sawPen || max(e.width || 0, e.height || 0) > 70) return;
@@ -367,7 +393,7 @@ c1.addEventListener('pointermove', e => {
 });
 function up(e) {
   const p = pt.get(e.pointerId); if (!p) return; pt.delete(e.pointerId); if (e.pointerType === 'pen') lastPen = now();
-  if (p.d) { if (e.type === 'pointercancel') cancel(); else finish(); return; }
+  if (p.d) { if (e.type === 'pointercancel') cancel(); else finish(); if (T.flip) { const t = T.flip; T.flip = 0; pick(t); } return; }
   if (mode === 'peek') { endPeek(); if (!pt.size) mode = null; return; }
   if (pt.size) { if (mode === 'pinch' && pt.size === 1) { const q = [...pt.values()][0]; q.x0 = q.x; q.y0 = q.y; mode = tap && tap.ok ? 'pinch' : 'pan'; } return; }
   clearTimeout(longP); const m = mode; mode = null;
@@ -391,6 +417,17 @@ function pkTo(v) { cancelAnimationFrame(pk); const f = peek, t0 = performance.no
 $('stage').addEventListener('wheel', e => { e.preventDefault(); coachOnce(); if (e.ctrlKey || e.deltaMode || (abs(e.deltaY) >= 80 && !e.deltaX)) { const k = Math.exp(-e.deltaY * (e.ctrlKey ? .011 : e.deltaMode ? .06 : .0018)), f = fitView().s, s = max(f * .55, min(60, V.s * k)), q = s / V.s; V = { s, x: e.offsetX - (e.offsetX - V.x) * q, y: e.offsetY - (e.offsetY - V.y) * q }; } else { V.x -= e.deltaX; V.y -= e.deltaY; clampV(); } moved(); placeSel(); clearTimeout(settle.t); settle.t = setTimeout(() => { if (V.s < fitView().s * .6) toDesk(); else pickPage(); }, 160); }, { passive: false });
 for (const n of ['touchstart', 'touchmove', 'touchend']) $('stage').addEventListener(n, e => { if (e.target.id !== 'addPage' && e.cancelable) e.preventDefault(); }, { passive: false });
 $('rail').addEventListener('touchmove', e => e.cancelable && e.preventDefault(), { passive: false });
+/* 펜슬로 단추 누르기. 펜슬은 대는 동안 늘 조금 미끄러지고 손바닥도 함께 닿아서, 아이패드가 누름(click)을 만들어 주지 않을 때가 많다.
+   잠깐 기다려도 누름이 안 오면 여기서 눌러 준다 */
+function penTap(d) {
+  let a = null, seen_ = 0, made = 0; const own = e => e.target.closest && !e.target.closest('#c1,#strata,#grip,input,textarea,select,label,iframe') && e.target.closest('button,a,[role=button],[role=tab],summary,[onclick]');
+  d.addEventListener('pointerdown', e => { if (e.pointerType !== 'pen') return; const b = own(e); a = b ? { b, x: e.clientX, y: e.clientY, id: e.pointerId, t: now() } : null; }, true);
+  d.addEventListener('pointercancel', e => { if (a && a.id === e.pointerId) a = null; }, true);
+  d.addEventListener('click', e => { if (!e.isTrusted) return; if (now() - made < 600 && e.pointerType !== 'mouse') { e.preventDefault(); e.stopImmediatePropagation(); return; } seen_ = now(); }, true);
+  d.addEventListener('pointerup', e => { const q = a; a = null; if (!q || q.id !== e.pointerId || now() - q.t > 1200) return; const r = q.b.getBoundingClientRect(), m = 14; if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) return;
+    const t = now(); setTimeout(() => { if (seen_ >= t || !q.b.isConnected || q.b.disabled) return; made = now(); q.b.click(); }, 45); }, true);
+}
+penTap(document); HY.penTap = penTap;
 for (const n of ['gesturestart', 'gesturechange', 'contextmenu', 'dragstart', 'selectstart']) document.addEventListener(n, e => { if (!/INPUT/.test(e.target.tagName)) e.preventDefault(); }, { passive: false });
 c1.addEventListener('pointerleave', () => { hover = null; if (!mode) live(); });
 addEventListener('keydown', e => {
@@ -412,7 +449,7 @@ $('cName').onclick = e => {
   const ins = st.pages[0].base && st.pages[0].base.type === 'q' ? null : el('button', { cls: 'li', on: { click: () => { hidePop(); $('fImg').at_ = pg; $('fImg').click(); } } }, '이 쪽 뒤에 끼우기', el('small', {}, 'PDF, 사진, 도면'));
   pop(a, [inp, ...(st.pages.length > 1 || (st.hid || []).length ? pageGrid(a) : []), ...(bk ? bookSet(bump) : [!pg.base && el('button', { cls: 'li', on: { click: () => HY.pick.open('page', pg) } }, '종이 바꾸기', el('small', {}, HY.paper.label(pg.kind)))]), !bk && el('button', { cls: 'li', on: { click: () => { hidePop(); addPage(); } } }, '다음 쪽 붙이기'), !pg.base && HY.paper.parse(pg.kind).t === 'day' && el('button', { cls: 'li', on: { click: () => { hidePop(); HY.time.set(!HY.time.on()); toast(HY.time.on() ? '쓴 시각과 합격노트를 푼 시각으로 칸을 채워요' : '칸을 비워 뒀어요. 손으로 칠하세요'); } } }, '공부 시간 저절로 칠하기', el('small', {}, HY.time.on() ? '켜짐' : '꺼짐')), pg.kind !== 'cover' && el('div', { cls: 'pair' }, el('span', {}, '이 쪽 한 장 더'), el('button', { on: { click: () => twin(false) } }, '빈 것'), el('button', { on: { click: () => twin(true) } }, '쓴 것까지')), ins,
     st.pages[0].base && st.pages[0].base.type === 'q' ? null : el('button', { cls: 'li', on: { click: () => { bk ? HY.book.unbind(st) : HY.book.bind(st); st.bv = (st.bv || 0) + 1; hidePop(); setPage(bk ? max(0, st.pages.indexOf(pg)) : 0); V = fitView(); req(); toast(bk ? '노트를 낱장으로 풀었어요. 쓴 것은 그대로예요' : '표지를 씌워 노트로 묶었어요. 표지에 이름을 써 보세요'); } } }, bk ? '낱장으로 풀기' : '노트로 묶기'), hereRow(),
-    el('button', { cls: 'li', on: { click: () => { T.left = !T.left; saveT(); hands(); hidePop(); } } }, '왼손으로 쓰기', el('small', {}, T.left ? '켜짐' : '꺼짐')), el('button', { cls: 'li', on: { click: () => { T.finger = !T.finger; T.sawPen = false; saveT(); hidePop(); toast(T.finger ? '손가락으로도 써져요' : '손가락은 종이를 옮기는 데만 써요'); } } }, '손가락으로 쓰기', el('small', {}, T.finger ? '켜짐' : '꺼짐')) ]);
+    el('button', { cls: 'li', on: { click: () => { T.left = !T.left; saveT(); hands(); hidePop(); } } }, '왼손으로 쓰기', el('small', {}, T.left ? '켜짐' : '꺼짐')), el('button', { cls: 'li', on: { click: () => { T.finger = !T.finger; T.sawPen = false; saveT(); hidePop(); toast(T.finger ? '손가락으로도 써져요' : '손가락은 종이를 옮기는 데만 써요'); } } }, '손가락으로 쓰기', el('small', {}, T.finger ? '켜짐' : '꺼짐')), li('쓰는 법', () => how(a)) ]);
 };
 /* PDF가 든 묶음: 인터넷 없이도 펴 보게 이 기기에 늘 두기 */
 function hereRow() {
@@ -810,6 +847,6 @@ new MutationObserver(() => { if (st) { edge(); req(); } }).observe(document.docu
   M.S.onchange = () => { loadBases(); if (!$('desk').hidden) desk(); else { st.bv = (st.bv || 0) + 1; if (st.pages[pi] !== pg) { const i = st.pages.indexOf(pg); setPage(i >= 0 ? i : max(0, min(pi, st.pages.length - 1))); } act(); edge(); title(); req(); } }; M.S.eye = () => { const L_ = []; if (st && $('desk').hidden) each(p => L_.push(p.id)); return L_; }; let ks = ''; M.S.onstate = s => { keepMark(); if (s === ks) return; ks = s; if (s === 'none' || s === 'full') toast(HY.keep.now().d); if (s === 'cloud') pump(); }; keepMark(); if (HY.acct) await HY.acct.carry(o => restore(o, false)).catch(() => { });
   M.connect().then(() => { if (M.S.cloud) later(D.stacks.filter(s => !s.gone).flatMap(s => s.pages)); }).catch(() => { });
   if (window.claude && window.claude.use) window.claude.use('sample').then(async s => { if (!s) return; const c = await s.limits().catch(() => null); if (c && c.images) { ai = s; title(); } }).catch(() => { });
-  HY.hap.start(); HY.time.boot(); HY.ready = true; if (HY.acct) HY.acct.hello(); if (HY.home) HY.home.hello(); HY.share.news(st);
+  HY.hap.start(); HY.time.boot(); HY.ready = true; if (!LS.get('how', 0)) setTimeout(() => { if ($('pop').hidden && $('desk').hidden && !mode && !document.querySelector('dialog[open]')) how($('cName')); }, 1200); if (HY.acct) HY.acct.hello(); if (HY.home) HY.home.hello(); HY.share.news(st);
 })();
 })();
