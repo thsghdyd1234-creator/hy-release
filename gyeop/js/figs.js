@@ -1,0 +1,83 @@
+/* figs.js — 합격노트가 문제에 붙이는 그림(도면, 공정표, 보, 그래프)을 그대로 옮겨 그린다. 원본: 합격노트 index.html 의 drawFig · netFig · beamFig · chartFig */
+(function () {
+'use strict';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), rich = esc, netText = () => '', beamText = () => '', fmtNum = n => (+n).toLocaleString('en-US'), wsLen = s => { let n = 0; for (const c of String(s == null ? '' : s)) n += c.charCodeAt(0) < 0x1100 ? 1 : 1.67; return n; };
+function drawFig(b){ // 도면: 굵은 선 b · 점선 d · 가는 선 t · 중심선 c / 채움: 빗금 h · 엇빗금 x · 회색 g · 검정 k · 흙 s · 흰색 w
+ const f1=x=>+(+x).toFixed(1), FC={h:'url(#dw-h)',x:'url(#dw-x)',s:'url(#dw-s)'}, fill=k=>FC[k]?` style="fill:${FC[k]}"`:'', cl=(k,st)=>`dw-${k}${st?' '+st:''}`; let o='';
+ b.it.forEach(a=>{const k=a[0];
+  if(k==='l') o+=`<path class="${cl('l',a[5])}" d="M${f1(a[1])} ${f1(a[2])}L${f1(a[3])} ${f1(a[4])}"/>`;
+  else if(k==='r') o+=`<rect class="${cl('s',a[6])} f${a[5]}" x="${f1(a[1])}" y="${f1(a[2])}" width="${f1(a[3])}" height="${f1(a[4])}"${fill(a[5])}/>`;
+  else if(k==='c') o+=`<circle class="dw-s f${a[4]}" cx="${f1(a[1])}" cy="${f1(a[2])}" r="${f1(a[3])}"${fill(a[4])}/>`;
+  else if(k==='p') o+=`<polygon class="${cl('s',a[3])} f${a[2]}" points="${a[1].map(f1).join(' ')}"${fill(a[2])}/>`;
+  else if(k==='t') o+=a[5]==='v'?`<text class="dw-t" transform="translate(${f1(a[1])} ${f1(a[2])}) rotate(-90)" text-anchor="middle">${esc(a[3])}</text>`:`<text class="dw-t${a[5]?' '+a[5]:''}" x="${f1(a[1])}" y="${f1(a[2])}" text-anchor="${a[4]==='s'?'start':a[4]==='e'?'end':'middle'}">${esc(a[3])}</text>`;
+  else if(k==='dim'){const dx=a[3]-a[1], dy=a[4]-a[2], L=Math.hypot(dx,dy)||1, nx=-dy/L*4, ny=dx/L*4, mx=(a[1]+a[3])/2, my=(a[2]+a[4])/2, ver=Math.abs(dy)>Math.abs(dx);
+   o+=`<path class="dw-d" d="M${f1(a[1])} ${f1(a[2])}L${f1(a[3])} ${f1(a[4])}M${f1(a[1]-nx)} ${f1(a[2]-ny)}L${f1(a[1]+nx)} ${f1(a[2]+ny)}M${f1(a[3]-nx)} ${f1(a[4]-ny)}L${f1(a[3]+nx)} ${f1(a[4]+ny)}"/>`+(a[5]?(ver?`<text class="dw-t sm" transform="translate(${f1(mx-5)} ${f1(my)}) rotate(-90)" text-anchor="middle">${esc(a[5])}</text>`:`<text class="dw-t sm" x="${f1(mx)}" y="${f1(my-5)}" text-anchor="middle">${esc(a[5])}</text>`):'')}
+  else if(k==='a'){const dx=a[3]-a[1], dy=a[4]-a[2], L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, hx=a[3]-ux*7, hy=a[4]-uy*7; o+=`<path class="dw-l t" d="M${f1(a[1])} ${f1(a[2])}L${f1(hx)} ${f1(hy)}"/><path class="dw-k" d="M${f1(a[3])} ${f1(a[4])}L${f1(hx-uy*3)} ${f1(hy+ux*3)}L${f1(hx+uy*3)} ${f1(hy-ux*3)}Z"/>`}
+ });
+ const cap=b.title||'그림', defs='<defs><pattern id="dw-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="dw-pt" d="M0 0V7"/></pattern><pattern id="dw-x" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="dw-pt" d="M0 0V7M0 0H7"/></pattern><pattern id="dw-s" width="9" height="9" patternUnits="userSpaceOnUse"><circle class="dw-pd" cx="2" cy="2" r=".9"/><circle class="dw-pd" cx="6.5" cy="6" r=".9"/></pattern></defs>';
+ return `<figure class="qfig"><figcaption>${esc(cap)}</figcaption><div class="qfig-w" tabindex="0" role="group" aria-label="${esc(cap)}"><svg class="draw" viewBox="0 0 ${b.w} ${b.h}" style="width:100%;max-width:${Math.round(b.w*1.25)}px;min-width:${Math.min(b.w,280)}px" role="img" aria-label="${esc(b.alt||cap)}">${defs}${o}</svg></div>${b.cap?`<p class="rl-cap">${esc(b.cap)}</p>`:''}</figure>`;
+}
+function chartFig(b){ // 막대(+보조 축 꺾은선) · 꺾은선만 · 값 모두 표시(lab:'all', 문제 그림)
+ const bars=b.series.filter(s=>s.k==='bar'), lines=b.series.filter(s=>s.k==='line'), n=b.cats.length, f1=x=>+x.toFixed(1), marks=b.marks||[], all=b.lab==='all', dual=!!(bars.length&&lines.length);
+ const W=340, H=250, L=b.yt?52:40, R=dual?(b.y2t?48:36):14, T=b.ct?40:(all?24:16), B=64, pw=W-L-R, ph=H-T-B;
+ const nice=m=>{const p=Math.pow(10,Math.floor(Math.log10(m))), f=m/p; return (f<=1?1:f<=2?2:f<=4?4:f<=5?5:f<=8?8:10)*p};
+ const fmt=v=>(Number.isInteger(v)?v:+v.toFixed(2)).toLocaleString('en-US');
+ const base=!bars.length&&b.ymin?b.ymin:0, m1=Math.max(base+1,nice(Math.max(1,...(bars.length?bars:lines).flatMap(s=>s.v)))), m2=dual?nice(Math.max(1,...lines.flatMap(s=>s.v))):0;
+ const y1=v=>T+ph-ph*(v-base)/(m1-base), y2=v=>T+ph-ph*v/m2, yl=dual?y2:y1, gw=pw/n, bw=Math.min(26,(gw-12)/Math.max(1,bars.length)), bx=(si,ci)=>L+gw*ci+(gw-bw*bars.length)/2+bw*si;
+ let o='';
+ for(let i=0;i<=4;i++){const y=f1(T+ph-ph*i/4); o+=`<line class="ch-g" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="ch-t" x="${L-5}" y="${y+3.5}" text-anchor="end">${fmt(base+(m1-base)*i/4)}</text>`; if(m2) o+=`<text class="ch-t" x="${W-R+5}" y="${y+3.5}">${fmt(m2*i/4)}</text>`}
+ bars.forEach((s,si)=>s.v.forEach((v,ci)=>{o+=`<rect class="ch-b k${si%3}" x="${f1(bx(si,ci))}" y="${f1(y1(v))}" width="${f1(bw-2)}" height="${f1(T+ph-y1(v))}"/>`; if(all||b.labels===si+1) o+=`<text class="ch-v${all?' sm':''}" x="${f1(bx(si,ci)+(bw-2)/2)}" y="${f1(y1(v)-4)}" text-anchor="middle">${fmt(v)}</text>`}));
+ const lpos=(li,ci,y)=>{ // 꺾은선 값 글자 자리: 같은 항목에서 위에 있는 선은 위, 아래 있는 선은 아래. 막대 값 글자와 겹치면 아래로
+  if(dual){const top=Math.min(...bars.map(s=>y1(s.v[ci])-4)); return Math.abs(y-7-top)<12?y+15:y-7}
+  const ys=lines.map(s=>yl(s.v[ci])), rk=ys.filter(v=>v<y).length; return lines.length>1&&rk>=Math.ceil(lines.length/2)?y+15:y-7};
+ lines.forEach((s,li)=>{const p=s.v.map((v,ci)=>[f1(L+gw*ci+gw/2),f1(yl(v))]); o+=`<polyline class="ch-l k${li%3}" points="${p.map(q=>q.join(',')).join(' ')}"/>`+p.map(q=>`<circle class="ch-d k${li%3}" cx="${q[0]}" cy="${q[1]}" r="3.2"/>`).join('')});
+ if(all) lines.forEach((s,li)=>s.v.forEach((v,ci)=>{const x=f1(L+gw*ci+gw/2), y=yl(v); o+=`<text class="ch-v sm lv" x="${x}" y="${f1(lpos(li,ci,y))}" text-anchor="middle">${fmt(v)}</text>`}));
+ o+=`<line class="ch-ax" x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}"/><line class="ch-ax" x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}"/>`+(m2?`<line class="ch-ax" x1="${W-R}" x2="${W-R}" y1="${T}" y2="${T+ph}"/>`:'');
+ b.cats.forEach((c,ci)=>o+=`<text class="ch-t" x="${f1(L+gw*ci+gw/2)}" y="${T+ph+14}" text-anchor="middle">${esc(c)}</text>`);
+ if(b.ct) o+=`<text class="ch-ti" x="${W/2}" y="22" text-anchor="middle">${esc(b.ct)}</text>`;
+ if(b.xt) o+=`<text class="ch-at" x="${f1(L+pw/2)}" y="${T+ph+30}" text-anchor="middle">${esc(b.xt)}</text>`;
+ if(b.yt) o+=`<text class="ch-at" transform="translate(12 ${f1(T+ph/2)}) rotate(-90)" text-anchor="middle">${esc(b.yt)}</text>`;
+ if(b.y2t&&dual) o+=`<text class="ch-at" transform="translate(${W-14} ${f1(T+ph/2)}) rotate(90)" text-anchor="middle">${esc(b.y2t)}</text>`;
+ let lx=L; const ly=H-12;
+ b.series.forEach(s=>{const li=lines.indexOf(s)%3; o+=s.k==='bar'?`<rect class="ch-b k${bars.indexOf(s)%3}" x="${f1(lx)}" y="${ly-9}" width="10" height="10"/>`:`<line class="ch-l k${li}" x1="${f1(lx-1)}" x2="${f1(lx+12)}" y1="${ly-4}" y2="${ly-4}"/><circle class="ch-d k${li}" cx="${f1(lx+5.5)}" cy="${ly-4}" r="2.6"/>`; o+=`<text class="ch-t" x="${f1(lx+15)}" y="${ly}">${esc(s.n)}</text>`; lx+=26+wsLen(s.n)*6.3});
+ const lb=b.labels?b.labels-1:0, mid=Math.min(1,n-1), ll=lines.length?[L+gw*(n-1)+gw/2,yl(lines[0].v[n-1])]:[0,0];
+ const SP={title:[W/2+wsLen(b.ct||'')*3.7+13,17],legend:[lx+2,ly-4],plot:[L+15,T+13],yaxis:[L-2,T-13],xaxis:[W-R-8,T+ph+13],ytitle:[12,T+ph/2-wsLen(b.yt||'')*3.3-13],xtitle:[L+pw/2+wsLen(b.xt||'')*3.3+13,T+ph+26],
+  series:[bx(0,0)+(bw-2)/2,y1(bars[0]?bars[0].v[0]:0)+15],label:[bx(lb,mid)-13,y1(bars[lb]?bars[lb].v[mid]:0)-8],grid:[L+gw*(n-1),T+ph*.75],y2:[W-R+14,T-13],line:[ll[0]-14,ll[1]-10]};
+ const mk=marks.map((m,i)=>{const p=SP[m[0]]||[0,0]; return `<g class="ch-m"><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="8.5"/><text x="${f1(p[0])}" y="${f1(p[1]+3.7)}" text-anchor="middle">${i+1}</text></g>`}).join('');
+ return `<figure class="qfig chartfig"><figcaption>${esc(b.title)}</figcaption><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b.title)}">${o}${mk}</svg>${marks.length?`<ol class="ch-key">${marks.map(m=>`<li><b>${esc(m[1])}</b>${m[2]?`<span>${rich(m[2])}</span>`:''}</li>`).join('')}</ol>`:''}</figure>`;
+}
+function netFig(b){ // 화살표형(AOA) 네트워크 공정표
+ const DX=70, DY=62, M=24, R=12.5, f1=x=>+x.toFixed(1), hasT=b.nodes.some(n=>n[3]), TOP=hasT?24:4;
+ const mx=Math.max(...b.nodes.map(n=>n[1])), my=Math.max(...b.nodes.map(n=>n[2])), W=M*2+mx*DX, H=TOP+M*2+my*DY, P={};
+ b.nodes.forEach(n=>P[n[0]]=[M+n[1]*DX,TOP+M+n[2]*DY]);
+ let o='';
+ b.acts.forEach(([fr,to,nm,dy,fl])=>{const A=P[fr], B=P[to]; if(!A||!B) return; const dx=B[0]-A[0], dv=B[1]-A[1], len=Math.hypot(dx,dv)||1, ux=dx/len, uy=dv/len;
+  const x1=A[0]+ux*R, y1=A[1]+uy*R, x2=B[0]-ux*(R+1), y2=B[1]-uy*(R+1), cp=fl==='cp'||fl==='dcp', dm=fl==='d'||fl==='dcp', hx=x2-ux*8, hy=y2-uy*8;
+  let nx=-uy, ny=ux; if(ny>0||(ny===0&&nx>0)){nx=-nx; ny=-ny} // 이름은 선의 위(왼)쪽, 날수는 아래(오른)쪽
+  const cx=(x1+x2)/2, cy=(y1+y2)/2;
+  o+=`<path class="nt-e${cp?' cp':''}${dm?' dm':''}" d="M${f1(x1)} ${f1(y1)}L${f1(hx)} ${f1(hy)}"/><path class="nt-h${cp?' cp':''}" d="M${f1(x2)} ${f1(y2)}L${f1(hx-uy*3.6)} ${f1(hy+ux*3.6)}L${f1(hx+uy*3.6)} ${f1(hy-ux*3.6)}Z"/>`;
+  if(nm) o+=`<text class="nt-a" x="${f1(cx+nx*9)}" y="${f1(cy+ny*9+4)}" text-anchor="middle">${esc(nm)}</text>`;
+  if(dy) o+=`<text class="nt-d" x="${f1(cx-nx*11)}" y="${f1(cy-ny*11+4)}" text-anchor="middle">${esc(dy)}</text>`;
+ });
+ b.nodes.forEach(n=>{const [x,y]=P[n[0]]; o+=`<circle class="nt-n" cx="${x}" cy="${y}" r="${R}"/><text class="nt-t" x="${x}" y="${y+4.2}" text-anchor="middle">${esc(n[0])}</text>`;
+  if(n[3]){const t=n[3].split('|'); o+=`<rect class="nt-b" x="${x-19}" y="${y-R-19}" width="38" height="15" rx="2"/><path class="nt-b" d="M${x} ${y-R-19}v15"/><text class="nt-x" x="${x-9.5}" y="${y-R-8}" text-anchor="middle">${esc(t[0]||'')}</text><text class="nt-x" x="${x+9.5}" y="${y-R-8}" text-anchor="middle">${esc(t[1]||'')}</text>`}});
+ const cap=b.title||'네트워크 공정표', hasCp=b.acts.some(a=>a[4]==='cp'||a[4]==='dcp'), hasD=b.acts.some(a=>a[4]==='d'||a[4]==='dcp');
+ return `<figure class="qfig"><figcaption>${esc(cap)}</figcaption><div class="qfig-w" tabindex="0" role="group" aria-label="${esc(cap)}"><svg class="net" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${Math.round(W*1.2)}px;min-width:${Math.min(W,280)}px" role="img" aria-label="${esc(netText(b))}">${o}</svg></div><p class="rl-cap">선 위는 작업 이름, 아래는 걸리는 날수예요.${hasD?' 점선은 더미예요.':''}${hasCp?' 굵은 빨간 선은 주공정선(CP)이에요.':''}${hasT?' 결합점 위 칸은 가장 빠른 시각 | 가장 늦은 시각이에요.':''}</p></figure>`;
+}
+function beamFig(b){ // 보와 하중: 회전단(삼각형) · 이동단(삼각형+밑줄) · 고정단(벽)
+ const W=320, X0=34, X1=286, S=(X1-X0)/b.L, Y=76, f1=x=>+x.toFixed(1), X=x=>f1(X0+x*S), dims=b.dims||[]; let o='';
+ (b.w||[]).forEach(([a,c,l])=>{const xa=X0+a*S, xc=X0+c*S, n=Math.max(2,Math.round((xc-xa)/24)); o+=`<path class="bm-w" d="M${f1(xa)} 48H${f1(xc)}"/>`+Array.from({length:n+1},(_,i)=>{const x=f1(xa+(xc-xa)*i/n); return `<path class="bm-a" d="M${x} 48V${Y-6}"/><path class="bm-h" d="M${x} ${Y-2}l-3-6h6Z"/>`}).join('')+`<text class="bm-t" x="${f1((xa+xc)/2)}" y="42" text-anchor="middle">${esc(l)}</text>`});
+ (b.P||[]).forEach(([x,l])=>{const px=X(x); o+=`<path class="bm-a p" d="M${px} 18V${Y-7}"/><path class="bm-h" d="M${px} ${Y-2}l-4-8h8Z"/><text class="bm-t" x="${px}" y="13" text-anchor="${x<=b.L*0.12?'start':x>=b.L*0.88?'end':'middle'}">${esc(l)}</text>`});
+ o+=`<path class="bm-b" d="M${X0} ${Y}H${X1}"/>`;
+ b.sup.forEach(([t,x,l])=>{const px=+X(x);
+  if(t==='fixed'){const d=x<=b.L/2?-1:1; o+=`<path class="bm-b" d="M${px} ${Y-20}V${Y+20}"/>`+[-16,-8,0,8,16].map(k=>`<path class="bm-k" d="M${px} ${Y+k}l${d*7} 6"/>`).join('')}
+  else o+=`<path class="bm-s" d="M${px} ${Y+2}l-9 15h18Z"/>`+(t==='roller'?`<path class="bm-k" d="M${px-11} ${Y+21}h22"/>`:`<path class="bm-k" d="M${px-11} ${Y+17}h22"/>`+[-7,-1,5].map(k=>`<path class="bm-k" d="M${px+k} ${Y+17}l-4 5"/>`).join(''));
+  if(l) o+=`<text class="bm-l" x="${t==='fixed'?px+(x<=b.L/2?-12:12):px}" y="${t==='fixed'?Y-24:Y+37}" text-anchor="middle">${esc(l)}</text>`});
+ if(dims.length){const yd=Y+52, xs=[0]; dims.forEach(d=>xs.push(xs[xs.length-1]+d)); o+=`<path class="bm-d" d="M${X0} ${yd}H${X(xs[xs.length-1])}"/>`+xs.map(v=>`<path class="bm-d" d="M${X(v)} ${yd-4}v8"/>`).join('')+dims.map((d,i)=>`<text class="bm-t sm" x="${f1(X0+(xs[i]+d/2)*S)}" y="${yd+15}" text-anchor="middle">${fmtNum(d)}m</text>`).join('')}
+ const cap=b.title||'보';
+ return `<figure class="qfig"><figcaption>${esc(cap)}</figcaption><svg class="beam" viewBox="0 0 ${W} ${dims.length?Y+74:Y+44}" style="max-width:400px" role="img" aria-label="${esc(beamText(b))}">${o}</svg></figure>`;
+}
+const CSS = ".dw-l{fill:none;stroke:#17181A;stroke-width:1.3;stroke-linecap:round} .dw-l.b{stroke-width:2.6} .dw-l.d{stroke-dasharray:5 4} .dw-l.t{stroke-width:.8} .dw-l.c{stroke-width:.8;stroke-dasharray:12 3 2 3} .dw-s{fill:none;stroke:#17181A;stroke-width:1.3;stroke-linejoin:round} .dw-s.b{stroke-width:2.4} .dw-s.d{stroke-dasharray:5 4} .dw-s.t{stroke-width:.8} .dw-s.fg{fill:#D5D5CF} .dw-s.fk{fill:#17181A} .dw-s.fw{fill:#FFFFFF} .dw-t{font-size:11.5px;fill:#17181A;font-family:inherit} .dw-t.b{font-weight:700;font-size:12.5px} .dw-t.sm{font-size:10.5px;fill:#3B3C3A} .dw-d{fill:none;stroke:#3B3C3A;stroke-width:.8} .dw-k{fill:#17181A} .dw-pt{stroke:#3B3C3A;stroke-width:.9} .dw-pd{fill:#3B3C3A} .nt-e{fill:none;stroke:#17181A;stroke-width:1.4} .nt-e.cp{stroke:#CF2A1E;stroke-width:2.6} .nt-e.dm{stroke-dasharray:5 4} .nt-h{fill:#17181A} .nt-h.cp{fill:#CF2A1E} .nt-n{fill:#FFFFFF;stroke:#17181A;stroke-width:1.4} .nt-t,.nt-a{font-size:12px;font-weight:700;fill:#17181A} .nt-d{font-size:11.5px;fill:#6B6C69} .nt-a,.nt-d,.bm-t{paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round} .nt-b{fill:#17181A;stroke:#6B6C69;stroke-width:.9} .nt-x{font-size:9.5px;font-weight:600;fill:#17181A} .bm-b{stroke:#17181A;stroke-width:3;stroke-linecap:round;fill:none} .bm-s{fill:#FFFFFF;stroke:#17181A;stroke-width:1.4;stroke-linejoin:round} .bm-k,.bm-d{stroke:#17181A;stroke-width:1.1;fill:none} .bm-d{stroke:#6B6C69} .bm-a,.bm-w{stroke:#CF2A1E;stroke-width:1.2;fill:none} .bm-a.p{stroke-width:1.8} .bm-h{fill:#CF2A1E} .bm-t,.bm-l{font-size:12px;font-weight:700;fill:#17181A} .bm-t.sm{font-size:11px;font-weight:400;fill:#6B6C69} .ch-g{stroke:#D5D5CF;stroke-width:1} .ch-ax{stroke:#3B3C3A;stroke-width:1.2} .ch-t{font:400 10.5px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#3B3C3A} .ch-at{font:600 10.5px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#17181A} .ch-ti{font:700 13px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#17181A} .ch-v{font:600 9.5px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#17181A} .ch-b.k0{fill:#17181A} .ch-b.k1{fill:#17181A} .ch-b.k2{fill:#6B6C69} .ch-l{fill:none;stroke:#CF2A1E;stroke-width:2} .ch-d{fill:#FFFFFF;stroke:#CF2A1E;stroke-width:2} .ch-l.k1{stroke:#17181A;stroke-dasharray:5 3} .ch-d.k1{stroke:#17181A} .ch-l.k2{stroke:#6B6C69;stroke-dasharray:2 3} .ch-d.k2{stroke:#6B6C69} .ch-v.sm{font-size:9px;font-weight:600;paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round} .ch-m circle{fill:#CF2A1E;stroke:#FFFFFF;stroke-width:1.5} .ch-m text{font:700 10.5px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#17181A} .ch-key{margin:12px 0 0;padding:0;list-style:none;counter-reset:chk;display:grid;gap:7px;font-size:14.5px;line-height:1.55;max-width:44em} .ch-key li{counter-increment:chk;position:relative;padding-left:28px} .ch-key li::before{content:counter(chk);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#CF2A1E;color:#17181A;font:700 11.5px/20px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;text-align:center} .ch-key b{margin-right:6px} .ch-key span{color:#3B3C3A} svg,text{font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}";
+/* 그림 하나 → { svg, w, h } */
+window.HY.fig = b => { const f = { draw: drawFig, chart: chartFig, net: netFig, beam: beamFig }[b.t]; if (!f) return null; const m = f(b).match(/<svg[^>]*viewBox="0 0 ([\d.]+) ([\d.]+)"[^>]*>([\s\S]*?)<\/svg>/); if (!m) return null; const w = +m[1], h = +m[2]; return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${w * 4}" height="${h * 4}" viewBox="0 0 ${w} ${h}"><style>${CSS}</style>${m[3]}</svg>` }; };
+})();

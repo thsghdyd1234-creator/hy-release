@@ -1,0 +1,351 @@
+/* ink.js — 획(손으로 그은 선 하나)을 다루는 곳
+   모양 만들기 · 줄여 담기 · 곧게 펴기 · 표식(□ ? ★) 알아보기
+   길이 단위는 모두 종이 위 mm, 필압 p 는 0~1 */
+(function () {
+'use strict';
+const HY = window.HY = window.HY || {};
+const { hypot, abs, min, max, PI, atan2, round, floor, ceil } = Math;
+
+/* ── 모양 ─────────────────────────────────────────── */
+const rad = (w, p) => w / 2 * (0.5 + 1.1 * p);
+
+function bboxOf(P, pad = 0) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let i = 0; i < P.length; i += 3) {
+    const x = P[i], y = P[i + 1];
+    if (x < x0) x0 = x; if (x > x1) x1 = x;
+    if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  return [x0 - pad, y0 - pad, x1 + pad, y1 + pad];
+}
+
+/* 가운데 줄 — 형광펜, 곧은 선, 내보내기용 */
+function centerPath(P, smooth, closed, q = new Path2D()) {      // q 를 주면 거기에 적는다 (PDF로 내보낼 때)
+  const n = P.length / 3;
+  q.moveTo(P[0], P[1]);
+  if (n === 1) { q.lineTo(P[0] + 0.01, P[1]); return q; }
+  if (!smooth) { for (let i = 1; i < n; i++) q.lineTo(P[i * 3], P[i * 3 + 1]); }
+  else {
+    for (let i = 1; i < n - 1; i++) {
+      const x = P[i * 3], y = P[i * 3 + 1];
+      q.quadraticCurveTo(x, y, (x + P[i * 3 + 3]) / 2, (y + P[i * 3 + 4]) / 2);
+    }
+    q.lineTo(P[n * 3 - 3], P[n * 3 - 2]);
+  }
+  if (closed) q.closePath();
+  return q;
+}
+
+/* 필압에 따라 굵기가 변하는 겉선 */
+function outlinePath(P, w, q = new Path2D()) {
+  const n = P.length / 3;
+  if (n === 1 || (n === 2 && hypot(P[3] - P[0], P[4] - P[1]) < 0.05)) {
+    q.arc(P[0], P[1], rad(w, max(P[2], 0.35)), 0, PI * 2); return q;
+  }
+  const L = new Float32Array(n * 2), R = new Float32Array(n * 2), sharp = [];
+  let a0 = 0, a1 = 0, ptx = 0, pty = 0;
+  for (let i = 0; i < n; i++) {
+    const x = P[i * 3], y = P[i * 3 + 1];
+    let ix = x - (i ? P[i * 3 - 3] : x), iy = y - (i ? P[i * 3 - 2] : y);
+    let ox = (i < n - 1 ? P[i * 3 + 3] : x) - x, oy = (i < n - 1 ? P[i * 3 + 4] : y) - y;
+    const il = hypot(ix, iy), ol = hypot(ox, oy);
+    if (il) { ix /= il; iy /= il; } if (ol) { ox /= ol; oy /= ol; }
+    let tx = ix + ox, ty = iy + oy, tl = hypot(tx, ty);
+    if (tl < 1e-3) { tx = ox || ix || ptx || 1; ty = oy || iy || pty; tl = hypot(tx, ty) || 1; }
+    tx /= tl; ty /= tl;
+    const r = rad(w, P[i * 3 + 2]);
+    if (il && ol && ix * ox + iy * oy < 0.45) sharp.push(x, y, r);
+    L[i * 2] = x + ty * r; L[i * 2 + 1] = y - tx * r;
+    R[i * 2] = x - ty * r; R[i * 2 + 1] = y + tx * r;
+    if (i === 0) a0 = atan2(-tx, ty);
+    if (i === n - 1) a1 = atan2(-tx, ty);
+    ptx = tx; pty = ty;
+  }
+  const side = (A, i0, i1, st) => {
+    for (let i = i0; i !== i1; i += st) {
+      const j = i + st;
+      q.quadraticCurveTo(A[i * 2], A[i * 2 + 1], (A[i * 2] + A[j * 2]) / 2, (A[i * 2 + 1] + A[j * 2 + 1]) / 2);
+    }
+    q.lineTo(A[i1 * 2], A[i1 * 2 + 1]);
+  };
+  q.moveTo(L[0], L[1]);
+  side(L, 0, n - 1, 1);
+  q.arc(P[n * 3 - 3], P[n * 3 - 2], rad(w, P[n * 3 - 1]), a1, a1 + PI);
+  side(R, n - 1, 0, -1);
+  q.arc(P[0], P[1], rad(w, P[2]), a0 + PI, a0 + PI * 2);
+  q.closePath();
+  for (let i = 0; i < sharp.length; i += 3) { q.moveTo(sharp[i] + sharp[i + 2], sharp[i + 1]); q.arc(sharp[i], sharp[i + 1], sharp[i + 2], 0, PI * 2); }
+  return q;
+}
+
+/* 획을 캔버스에 (좌표계는 이미 mm) */
+function drawStroke(g, s, color, dark) {
+  if (s.k === 'l') return; if (s.k === 'm' || s.k === 'i' || s.k === 't') return HY.stick.draw(g, s, dark);
+  if (!s.path) s.path = s.k === 'h' || s.g ? centerPath(s.P, s.g !== 'L' && s.g !== 'R', s.g === 'R' || s.g === 'E') : outlinePath(s.P, s.w);
+  const c = color || (dark ? HY.paper.lift(s.c) : s.c);
+  if (s.k === 'h') {
+    g.save(); if (!dark) g.globalCompositeOperation = 'multiply'; g.globalAlpha *= dark ? .3 : .42;
+    g.strokeStyle = c; g.lineWidth = s.w; g.lineCap = 'butt'; g.lineJoin = 'round'; g.stroke(s.path); g.restore();
+  } else if (s.g) { g.strokeStyle = c; g.lineWidth = s.w; g.lineCap = g.lineJoin = 'round'; g.stroke(s.path); }
+  else { g.fillStyle = c; g.fill(s.path); }
+}
+
+/* 떨림만 살짝 줄이기. 마지막 점은 건드리지 않아서 펜 끝이 늦지 않다 */
+function soften(P) {
+  const n = P.length / 3; if (n < 4) return P;
+  const Q = P.slice();
+  for (let i = 1; i < n - 1; i++) for (let k = 0; k < 3; k++) {
+    const j = i * 3 + k; Q[j] = (P[j - 3] + P[j] * 2 + P[j + 3]) / 4;
+  }
+  return Q;
+}
+
+/* 모양이 안 변하는 만큼만 점을 덜어 낸다 */
+function simplify(P, tol = 0.028, ptol = 0.07) {
+  const n = P.length / 3; if (n < 3) return P;
+  const keep = new Uint8Array(n); keep[0] = keep[n - 1] = 1;
+  const st = [[0, n - 1]];
+  while (st.length) {
+    const [a, b] = st.pop(); if (b <= a + 1) continue;
+    const ax = P[a * 3], ay = P[a * 3 + 1], ap = P[a * 3 + 2], dx = P[b * 3] - ax, dy = P[b * 3 + 1] - ay, dp = P[b * 3 + 2] - ap, l2 = dx * dx + dy * dy;
+    let bi = -1, bd = 1;
+    for (let i = a + 1; i < b; i++) {
+      const x = P[i * 3] - ax, y = P[i * 3 + 1] - ay;
+      const u = l2 ? max(0, min(1, (x * dx + y * dy) / l2)) : 0;
+      const d = max(hypot(x - u * dx, y - u * dy) / tol, abs(P[i * 3 + 2] - ap - u * dp) / ptol);
+      if (d > bd) { bd = d; bi = i; }
+    }
+    if (bi > 0) { keep[bi] = 1; st.push([a, bi], [bi, b]); }
+  }
+  const Q = [];
+  for (let i = 0; i < n; i++) if (keep[i]) Q.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
+  return Q;
+}
+
+/* ── 줄여 담기: 0.01mm 정수 차이값 → 가변 길이 → base64 ── */
+function enc(P) {
+  const out = []; let px = 0, py = 0, pp = 0;
+  const put = v => { v = v < 0 ? -v * 2 - 1 : v * 2; while (v > 127) { out.push(v & 127 | 128); v = floor(v / 128); } out.push(v); };
+  for (let i = 0; i < P.length; i += 3) {
+    const x = round(P[i] * 100), y = round(P[i + 1] * 100), p = round(P[i + 2] * 60);
+    put(x - px); put(y - py); put(p - pp); px = x; py = y; pp = p;
+  }
+  let s = ''; for (let i = 0; i < out.length; i += 4096) s += String.fromCharCode.apply(null, out.slice(i, i + 4096));
+  return btoa(s);
+}
+function dec(str) {
+  const b = atob(str), P = []; let i = 0, x = 0, y = 0, p = 0;
+  const get = () => { let v = 0, m = 1, c; do { c = b.charCodeAt(i++); v += (c & 127) * m; m *= 128; } while (c > 127 && i < b.length); return v % 2 ? -(v + 1) / 2 : v / 2; };
+  while (i < b.length) { x += get(); y += get(); p += get(); P.push(x / 100, y / 100, p / 60); }
+  return P;
+}
+
+/* ── 재기 ─────────────────────────────────────────── */
+function lengthOf(P) { let l = 0; for (let i = 3; i < P.length; i += 3) l += hypot(P[i] - P[i - 3], P[i + 1] - P[i - 2]); return l; }
+function areaOf(P) { let a = 0; const n = P.length; for (let i = 0; i < n; i += 3) { const j = (i + 3) % n; a += P[i] * P[j + 1] - P[j] * P[i + 1]; } return abs(a) / 2; }
+function segDist(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, u = l ? max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0;
+  return hypot(px - ax - u * dx, py - ay - u * dy);
+}
+function segSeg(ax, ay, bx, by, cx, cy, dx, dy) {
+  const o = (px, py, qx, qy, rx, ry) => (qx - px) * (ry - py) - (qy - py) * (rx - px);
+  const a = o(ax, ay, bx, by, cx, cy), b = o(ax, ay, bx, by, dx, dy), c = o(cx, cy, dx, dy, ax, ay), d = o(cx, cy, dx, dy, bx, by);
+  if (a * b < 0 && c * d < 0) return 0;
+  return min(segDist(ax, ay, cx, cy, dx, dy), segDist(bx, by, cx, cy, dx, dy), segDist(cx, cy, ax, ay, bx, by), segDist(dx, dy, ax, ay, bx, by));
+}
+/* 지우개가 지나간 토막 (a→b) 에 획이 닿는가 */
+function hitStroke(s, ax, ay, bx, by, r) {
+  if (s.k === 'l') return false; if (s.k === 'm' || s.k === 'i' || s.k === 't') return HY.stick.hit(s, ax, ay, bx, by, r); const B = s.b, rr = r + s.w / 2;
+  if (max(ax, bx) + rr < B[0] || min(ax, bx) - rr > B[2] || max(ay, by) + rr < B[1] || min(ay, by) - rr > B[3]) return false;
+  const P = s.P;
+  if (P.length === 3) return segDist(P[0], P[1], ax, ay, bx, by) <= rr;
+  for (let i = 3; i < P.length; i += 3) if (segSeg(ax, ay, bx, by, P[i - 3], P[i - 2], P[i], P[i + 1]) <= rr) return true;
+  return s.g === 'R' || s.g === 'E' ? segSeg(ax, ay, bx, by, P[P.length - 3], P[P.length - 2], P[0], P[1]) <= rr : false;
+}
+function inPoly(x, y, V) {
+  let c = false; const n = V.length;
+  for (let i = 0, j = n - 2; i < n; j = i, i += 2) if ((V[i + 1] > y) !== (V[j + 1] > y) && x < (V[j] - V[i]) * (y - V[i + 1]) / (V[j + 1] - V[i + 1]) + V[i]) c = !c;
+  return c;
+}
+function inLasso(s, V, B) {
+  if (s.b[0] > B[2] || s.b[2] < B[0] || s.b[1] > B[3] || s.b[3] < B[1]) return false;
+  let k = 0, n = 0; const P = s.P, st = max(1, floor(P.length / 3 / 24)) * 3;
+  for (let i = 0; i < P.length; i += st) { n++; if (inPoly(P[i], P[i + 1], V)) k++; }
+  return k / n >= 0.6;
+}
+
+/* ── 긋고 멈추면 곧게 ─────────────────────────────── */
+function fitShape(P) {
+  const n = P.length / 3, len = lengthOf(P); if (n < 3 || len < 4) return null;
+  const x0 = P[0], y0 = P[1], x1 = P[n * 3 - 3], y1 = P[n * 3 - 2], ch = hypot(x1 - x0, y1 - y0);
+  let dev = 0; for (let i = 0; i < n; i++) dev = max(dev, segDist(P[i * 3], P[i * 3 + 1], x0, y0, x1, y1));
+  if (ch > len * 0.86 && dev < ch * 0.09) {
+    let ex = x1, ey = y1; const a = atan2(y1 - y0, x1 - x0) * 180 / PI, near = v => abs(((a - v) % 180 + 270) % 180 - 90) < 3.5;
+    if (near(0)) ey = y0; else if (near(90)) ex = x0;
+    return { g: 'L', P: [x0, y0, .45, ex, ey, .45] };
+  }
+  if (ch > max(5, len * 0.2)) return null;
+  let best = null;
+  for (let d = 0; d < 90; d += 2.5) {
+    const c = Math.cos(d * PI / 180), s = Math.sin(d * PI / 180); let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+    for (let i = 0; i < n; i++) { const u = P[i * 3] * c + P[i * 3 + 1] * s, v = P[i * 3 + 1] * c - P[i * 3] * s; a0 = min(a0, u); a1 = max(a1, u); b0 = min(b0, v); b1 = max(b1, v); }
+    const A = (a1 - a0) * (b1 - b0) * (d > 7 && d < 83 ? 1.06 : 1); if (!best || A < best.A) best = { A, d, c, s, a0, a1, b0, b1 };
+  }
+  if (best.d <= 7 || best.d >= 83) { const b = bboxOf(P); best = { c: 1, s: 0, a0: b[0], a1: b[2], b0: b[1], b1: b[3] }; }
+  const { c, s, a0, a1, b0, b1 } = best, W = a1 - a0, H = b1 - b0, cu = (a0 + a1) / 2, cv = (b0 + b1) / 2;
+  if (min(W, H) < 1.5) return null;
+  let re = 0, ee = 0;
+  for (let i = 0; i < n; i++) {
+    const u = P[i * 3] * c + P[i * 3 + 1] * s, v = P[i * 3 + 1] * c - P[i * 3] * s;
+    re += min(u - a0, a1 - u, v - b0, b1 - v) / min(W, H);
+    ee += abs(hypot((u - cu) / (W / 2), (v - cv) / (H / 2)) - 1) / 2;
+  }
+  re /= n; ee /= n;
+  const back = (u, v) => [u * c - v * s, u * s + v * c, .45];
+  if (re < ee && re < 0.09) return { g: 'R', P: [].concat(back(a0, b0), back(a1, b0), back(a1, b1), back(a0, b1)) };
+  if (ee < 0.1) {
+    let rx = W / 2, ry = H / 2; if (abs(rx - ry) < 0.12 * max(rx, ry)) rx = ry = (rx + ry) / 2;
+    const Q = []; for (let i = 0; i < 48; i++) Q.push(...back(cu + rx * Math.cos(i * PI / 24), cv + ry * Math.sin(i * PI / 24)));
+    Q.push(Q[0], Q[1], .45); return { g: 'E', P: Q };
+  }
+  return null;
+}
+
+/* ── 표식 알아보기 ────────────────────────────────────
+   글씨 속 'ㅁ' 이나 도면의 기둥 네모와 헷갈리지 않도록
+   ① 네 변이 다 있고 속이 빈 네모  ② 앞뒤 획과 붙어 있지 않고  ③ 옆에 글이 있을 때만 할 일로 본다 */
+function sample(ss, step) {
+  const o = [];
+  for (const s of ss) {
+    const P = s.P; if (P.length === 3) { o.push(P[0], P[1]); continue; }
+    const m = s.g === 'R' || s.g === 'E' ? P.length : P.length - 3;
+    for (let i = 0; i < m; i += 3) {
+      const j = (i + 3) % P.length, l = hypot(P[j] - P[i], P[j + 1] - P[i + 1]), k = max(1, ceil(l / step));
+      for (let q = 0; q < k; q++) o.push(P[i] + (P[j] - P[i]) * q / k, P[i + 1] + (P[j + 1] - P[i + 1]) * q / k);
+    }
+    if (m < P.length) o.push(P[P.length - 3], P[P.length - 2]);
+  }
+  return o;
+}
+const uni = (a, b) => [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])];
+const gapX = (a, b) => max(a[0], b[0]) - min(a[2], b[2]);
+const gapY = (a, b) => max(a[1], b[1]) - min(a[3], b[3]);
+
+function isBox(ss, b) {
+  const w = b[2] - b[0], h = b[3] - b[1], z = max(w, h);
+  if (z < 2.4 || z > 12 || w / h > 1.75 || h / w > 1.75) return false;
+  const S = sample(ss, z / 26), N = 10, bins = [0, 0, 0, 0].map(() => new Uint8Array(N)); let mid = 0;
+  for (let i = 0; i < S.length; i += 2) {
+    const u = (S[i] - b[0]) / w, v = (S[i + 1] - b[1]) / h, t = 0.2; let on = false;
+    const bin = q => max(0, min(N - 1, floor(q * N)));
+    if (u < t) { bins[0][bin(v)] = 1; on = true; } if (u > 1 - t) { bins[1][bin(v)] = 1; on = true; }
+    if (v < t) { bins[2][bin(u)] = 1; on = true; } if (v > 1 - t) { bins[3][bin(u)] = 1; on = true; }
+    if (!on) mid++;
+  }
+  if (mid / (S.length / 2) > 0.06) return false;
+  for (const q of bins) { let c = 0; for (const v of q) c += v; if (c < N - 1) return false; }
+  // 동그라미는 귀퉁이가 비어 있다
+  let cor = 0; for (const [cu, cv] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+    let d = 9; for (let i = 0; i < S.length; i += 2) d = min(d, hypot((S[i] - b[0]) / w - cu, (S[i + 1] - b[1]) / h - cv)); if (d < 0.155) cor++;
+  }
+  return cor >= 3;
+}
+function isStar(s) {
+  const b = s.b, w = b[2] - b[0], h = b[3] - b[1], z = max(w, h), n = s.P.length / 3;
+  if (z < 3 || z > 18 || w / h > 1.7 || h / w > 1.7 || n < 5 || s.g) return false;
+  const Q = simplify(s.P, z * 0.11, 9), m = Q.length / 3; if (m < 5 || m > 8) return false;
+  if (hypot(Q[0] - Q[m * 3 - 3], Q[1] - Q[m * 3 - 2]) > z * 0.42) return false;
+  let tot = 0, big = 0, sg = 0;
+  for (let i = 1; i < m - 1; i++) {
+    const a = atan2(Q[i * 3 + 1] - Q[i * 3 - 2], Q[i * 3] - Q[i * 3 - 3]), c = atan2(Q[i * 3 + 4] - Q[i * 3 + 1], Q[i * 3 + 3] - Q[i * 3]);
+    let d = (c - a) * 180 / PI; while (d > 180) d -= 360; while (d < -180) d += 360;
+    if (abs(d) > 100) { big++; sg += Math.sign(d); } tot += d;
+  }
+  return big >= 4 && abs(sg) === big && abs(tot) > 470 && abs(tot) < 760;
+}
+const HOOKS = [
+  [.02, .3, .12, .1, .38, 0, .7, .06, .86, .26, .78, .46, .56, .6, .44, .74, .42, 1],
+  [.05, .22, .3, .03, .6, .02, .82, .18, .84, .38, .66, .56, .48, .68, .46, .84, .47, 1],
+  [0, .12, .3, 0, .62, .06, .72, .24, .62, .44, .42, .6, .34, .78, .34, 1]];
+function resample(P, st, n) {
+  const m = P.length / st, D = [0]; for (let i = 1; i < m; i++) D.push(D[i - 1] + hypot(P[i * st] - P[i * st - st], P[i * st + 1] - P[i * st - st + 1]));
+  const T = D[m - 1] || 1, o = []; let j = 0;
+  for (let i = 0; i < n; i++) { const d = T * i / (n - 1); while (j < m - 2 && D[j + 1] < d) j++; const u = (d - D[j]) / ((D[j + 1] - D[j]) || 1); o.push(P[j * st] + (P[j * st + st] - P[j * st]) * u, P[j * st + 1] + (P[j * st + st + 1] - P[j * st + 1]) * u); }
+  return o;
+}
+const norm = o => { let y0 = 1e9, y1 = -1e9, cx = 0, cy = 0; const n = o.length / 2; for (let i = 0; i < o.length; i += 2) { cx += o[i] / n; cy += o[i + 1] / n; y0 = min(y0, o[i + 1]); y1 = max(y1, o[i + 1]); } const h = y1 - y0 || 1; return o.map((v, i) => (v - (i % 2 ? cy : cx)) / h); };
+const HN = HOOKS.map(h => norm(resample(h, 2, 24)));
+function isHook(s) {
+  const b = s.b, w = b[2] - b[0], h = b[3] - b[1]; if (h < 1.8 || h > 16 || w / h < 0.28 || w / h > 1.05 || s.g) return false;
+  const A = norm(resample(s.P, 3, 24)); let bd = 9;
+  for (const T of HN) { let d = 0; for (let i = 0; i < A.length; i += 2) d += hypot(A[i] - T[i], A[i + 1] - T[i + 1]) / 24; bd = min(bd, d); }
+  return bd < 0.145;
+}
+
+/* list: 한 장에 살아 있는 펜 획(시간순), all: 종이 전체의 살아 있는 획(체크 확인용) */
+function findMarks(list, all) {
+  const L = list.filter(s => s.k === 'p'), out = [], used = new Set(), n = L.length;
+  for (let i = 0; i < n; i++) {
+    const s = L[i]; if (used.has(s)) continue;
+    // 네모: 한 번에 그어도, 두세 번에 나눠 그어도
+    let b = s.b, ss = [s], ok = false;
+    const z0 = max(b[2] - b[0], b[3] - b[1]);
+    if (z0 >= 1.8 && z0 <= 12) for (let m = 1; m <= 4; m++) {
+      if (m > 1) { const t = L[i + m - 1]; if (!t || used.has(t) || t.t0 - (L[i + m - 2].t0 + L[i + m - 2].du) > 1600) break; b = uni(b, t.b); ss = ss.concat(t); if (max(b[2] - b[0], b[3] - b[1]) > 12) break; }
+      if (isBox(ss, b)) { ok = true; break; }
+    }
+    if (ok) {
+      const z = max(b[2] - b[0], b[3] - b[1]), pv = L[i - 1], nx = L[i + ss.length];
+      const touch = (q, gx, gy) => (gapX(b, q.b) < gx * z && gapY(b, q.b) < -0.25 * min(z, q.b[3] - q.b[1] + .3)) || (gapY(b, q.b) < gy * z && gapX(b, q.b) < -0.25 * min(z, q.b[2] - q.b[0] + .3));
+      const inside = q => { const cx = (q.b[0] + q.b[2]) / 2, cy = (q.b[1] + q.b[3]) / 2; return cx > b[0] && cx < b[2] + z * .4 && cy > b[1] - z * .5 && cy < b[3] && q.P[0] > b[0] - z * .1 && q.P[0] < b[2]; };
+      if (pv && s.t0 - pv.t0 - pv.du < 2500 && touch(pv, .22, .32) && !inside(pv)) continue;
+      if (nx && nx.t0 - s.t0 < 4000 && touch(nx, .22, .32) && !inside(nx)) continue;
+      const text = lineOf(b, L, ss, all, 1);
+      if (text.length >= 2 && !(text.length <= 4 && isBox(text, text.reduce((a, t) => uni(a, t.b), text[0].b)))) {
+        ss.forEach(t => used.add(t));
+        const chk = checksOn(b, all, ss, text);
+        out.push({ k: 'todo', b, t: s.t0, ink: ss, text: text.filter(t => !chk.includes(t)), chk, done: chk.length > 0 });
+        i += ss.length - 1; continue;
+      }
+    }
+    if (isStar(s)) {
+      const text = lineOf(s.b, L, [s], all, 1); used.add(s);
+      out.push({ k: 'star', b: s.b, t: s.t0, ink: [s], text, chk: [], done: false }); continue;
+    }
+    const d = L[i + 1];
+    if (d && d.t0 - s.t0 - s.du < 1800 && isHook(s)) {
+      // 점은 갈고리 끝보다 분명히 아래에 있어야 한다 ('7.' '2,' 와 구별), 갈고리는 아래로 끝난다
+      const h = s.b[3] - s.b[1] - s.w, dz = max(d.b[2] - d.b[0], d.b[3] - d.b[1]) - d.w, P = s.P, m = P.length, ex = P[m - 3], ey = P[m - 2], q = floor(m / 3 * .75) * 3, dy = d.b[1] + d.w / 2 - ey;
+      if (dz < 0.26 * h && abs((d.b[0] + d.b[2]) / 2 - ex) < 0.4 * h && dy > 0.07 * h && dy < 0.7 * h && ey - P[q + 1] > abs(ex - P[q]) * .9) {
+        const b2 = uni(s.b, d.b), lt = lineOf(b2, L, [s, d], all, -1), rt = lineOf(b2, L, [s, d], all, 1), text = lt.length >= 2 ? lt : rt;
+        used.add(s); used.add(d);
+        const chk = checksOn(b2, all, [s, d], text, true);
+        if (text.length >= 2) out.push({ k: 'ask', b: b2, t: s.t0, ink: [s, d], text: text.filter(t => !chk.includes(t)), chk, done: chk.length > 0 });
+      }
+    }
+  }
+  return out;
+}
+/* 표식과 같은 줄에 이어진 글씨 */
+function lineOf(b, L, self, all, dir) {
+  const h = max(b[3] - b[1], 3.2), y0 = b[1] - .5 * h, y1 = b[3] + .5 * h, o = [];
+  const C = L.filter(s => { if (self.includes(s)) return false; const cy = (s.b[1] + s.b[3]) / 2; return cy > y0 && cy < y1 && s.b[3] - s.b[1] < 2.6 * h && (dir > 0 ? s.b[2] > b[2] : s.b[0] < b[0]); });
+  C.sort((p, q) => dir > 0 ? p.b[0] - q.b[0] : q.b[2] - p.b[2]);
+  let e = dir > 0 ? b[2] : b[0];
+  for (const s of C) { const g = dir > 0 ? s.b[0] - e : e - s.b[2]; if (g > (o.length ? 1.9 : 2.4) * h) break; o.push(s); e = dir > 0 ? max(e, s.b[2]) : min(e, s.b[0]); }
+  return o;
+}
+/* 표식 위에 그은 ✓ 나 줄: 끝난 것으로 본다 */
+function checksOn(b, all, self, text, loose) {
+  const w = b[2] - b[0], h = b[3] - b[1], z = max(w, h), t0 = self[self.length - 1].t0, i = loose ? 0 : .14, o = [];
+  for (const s of all) {
+    if (s.t0 <= t0 || self.includes(s) || s.k !== 'p' || s.b[0] > b[2] || s.b[2] < b[0] || s.b[1] > b[3] || s.b[3] < b[1]) continue;
+    const S = sample([s], z / 12); let c = 0;
+    for (let k = 0; k < S.length; k += 2) if (S[k] > b[0] + i * w && S[k] < b[2] - i * w && S[k + 1] > b[1] + i * h && S[k + 1] < b[3] - i * h) c++;
+    if (c * z / 12 > .3 * z) o.push(s);
+  }
+  return o;
+}
+
+HY.ink = { bboxOf, outlinePath, centerPath, drawStroke, soften, simplify, enc, dec, lengthOf, areaOf, segDist, hitStroke, inPoly, inLasso, fitShape, findMarks, isBox, isStar, isHook, uni, gapX, gapY, rad };
+})();
