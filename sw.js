@@ -1,5 +1,5 @@
 /* 합격노트 설치형: 앱 파일을 기기에 담아 두어 인터넷이 없어도 열리게 해요. 온라인이면 항상 새 판을 먼저 받아요. */
-const V='hapnote-20261225-0337', FONT='hapnote-fonts';
+const V='hapnote-20261225-0337-1', FONT='hapnote-fonts';
 const CORE=["./", "index.html", "app.bin", "manifest.webmanifest", "version.json", "data/arch.json.bin", "data/archp.json.bin", "data/astudy.json.bin", "data/banks.json.bin", "data/comp.json.bin", "data/cstudy.json.bin", "data/fstudy.json.bin", "data/gfx-c.json.bin", "data/gfx-d.json.bin", "data/gfx-f.json.bin", "data/history.json.bin", "data/khist.json.bin", "data/ncs.json.bin", "data/nstudy.json.bin", "data/rc.json.bin", "data/sched.json.bin", "data/toeic.json.bin", "data/xlab.json.bin", "data/xlab.xlsx.bin", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('hapnote-')&&k!==V&&k!==FONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -7,7 +7,7 @@ const net=(req,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error
 self.addEventListener('fetch',e=>{
  const req=e.request; if(req.method!=='GET') return;
  let u; try{u=new URL(req.url)}catch(err){return}
- if(u.origin===self.location.origin&&u.pathname.startsWith(new URL('jobs/',self.registration.scope).pathname)) return; // 같은 주소 아래의 다른 앱
+ if(u.origin===self.location.origin&&['jobs/','gyeop/'].some(d=>u.pathname.startsWith(new URL(d,self.registration.scope).pathname))) return; // 같은 주소 아래의 다른 앱
  if(u.origin===self.location.origin){
   e.respondWith((async()=>{
    const cache=await caches.open(V);
