@@ -20,6 +20,7 @@ const ago = t => { const n = dayNo(now()) - dayNo(t); return n <= 0 ? '오늘' :
 let st = null, pi = 0, pg = null, cut = null, V = { s: 2, x: 0, y: 0 }, cw = 0, ch = 0, peek = 0, sel = null, flash = null;
 const DEF = { pens: [{ c: '#17181A', w: .55 }, { c: '#CF2A1E', w: .6 }, { c: '#1D55B0', w: .55 }], hi: { c: '#FFD400', w: 5 }, tp: { c: '#F2CB52', w: 7 } };
 const T = Object.assign({ tool: 'pen', i: 0, lock: false, left: false, finger: false }, DEF, LS.get('tool', {})); if (T.tool !== 'pen') T.tool = 'pen'; T.er = Object.assign({ r: 10, whole: false, back: false }, T.er);
+if (T.neat === undefined) T.neat = .5;
 if (!T.v) { T.v = 2; [[.45, .55], [.55, .6], [.5, .55]].forEach(([a, b], i) => { if (T.pens[i] && T.pens[i].w === a) T.pens[i].w = b; }); }   // 처음 굵기 그대로 쓰던 펜만 새 처음 굵기로
 const saveT = () => LS.set('tool', { i: T.i, pens: T.pens, hi: T.hi, left: T.left, finger: T.finger, tp: T.tp, er: T.er, even: T.even, neat: T.neat, v: T.v });
 const U = [], R = []; const push = op => { U.push(op); if (U.length > 200) U.shift(); R.length = 0; tools(); };
@@ -78,7 +79,7 @@ function placeAdd() { const b = $('addPage'), y = (top(st.pages.length - 1) + st
 let cur = null, hover = null, lasso = null, tape = null; const SK = HY.stick;
 function live() {
   const r = dpr(), g = g1; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c1.width, c1.height); if (!pg) return; mm(g, pi); const px = V.s;
-  if (cur && cur.P.length) { const s = cur.snap ? { ...cur.snap, k: cur.k, c: cur.c, w: cur.w } : { P: K.settle(cur.F ? cur.P.concat(cur.F) : cur.P, 1.6 / V.s), k: cur.k, c: cur.c, w: cur.w }; K.drawStroke(g, s, 0, HY.paper.dark(pg)); if (cur.snap && pg.scale) tagLen(g, cur.snap, px); }
+  if (cur && cur.P.length) { const s = cur.snap ? { ...cur.snap, k: cur.k, c: cur.c, w: cur.w } : { P: K.settle(cur.F ? cur.P.concat(cur.F) : cur.P, 1.6 / V.s, cur.k === 'h' && cur.w), k: cur.k, c: cur.c, w: cur.w }; K.drawStroke(g, s, 0, HY.paper.dark(pg)); if (cur.snap && pg.scale) tagLen(g, cur.snap, px); }
   if (eTrail && eTrail.parts.size) { const dk = HY.paper.dark(pg); for (const [o, L] of eTrail.parts) for (const q of L) K.drawStroke(g, { k: o.k, c: o.c, w: o.w, g: q.g, P: q.P }, 0, dk); }
   if (tape) K.drawStroke(g, { k: 'm', c: T.tp.c, w: 0, P: SK.strip(tape, T.tp.w, pg) });
   if (lasso) { g.beginPath(); g.moveTo(lasso[0], lasso[1]); for (let i = 2; i < lasso.length; i += 2) g.lineTo(lasso[i], lasso[i + 1]); g.strokeStyle = '#1C4E8F'; g.lineWidth = 1.6 / px; g.setLineDash([6 / px, 5 / px]); g.stroke(); g.setLineDash([]); g.fillStyle = 'rgba(28,78,143,.07)'; g.fill(); }
@@ -382,7 +383,7 @@ function neatSel() {
   const K_ = new Set(N.kill); push(M.edit(pg, N.add, N.kill)); neatShow(N); select(o.sh, o.ss.filter(s => !K_.has(s)).concat(N.add));
 }
 function putStroke(c) {
-  const s0 = act(), P = c.snap ? c.snap.P : K.settle(c.P, 1.6 / V.s), s = M.mkStroke({ sh: s0.id, k: c.k, c: c.c, w: c.w, P, g: c.snap ? c.snap.g : undefined, t0: c.t, du: now() - c.t });
+  const s0 = act(), P = c.snap ? c.snap.P : K.settle(c.P, 1.6 / V.s, c.k === 'h' && c.w), s = M.mkStroke({ sh: s0.id, k: c.k, c: c.c, w: c.w, P, g: c.snap ? c.snap.g : undefined, t0: c.t, du: now() - c.t });
   const op = M.edit(pg, [s], []), at = pg; push(op); neatLater(s); if (HY.hap) HY.hap.wrote(pg, s); const l = vis(), nx = HY.book.grow(st) || HY.book.is(st) && pg.S.length < 2; if (nx) { st.bv = (st.bv || 0) + 1; title(); }
   if (!nx && l[l.length - 1] === s0 && !peek && Vp && Vp.s === V.s && Vp.x === V.x && Vp.y === V.y && c.k !== 'h') { mm(g0, pi); K.drawStroke(g0, s, 0, HY.paper.dark(pg)); } else req();
   clearTimeout(putStroke.t); putStroke.t = setTimeout(() => {

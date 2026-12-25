@@ -36,56 +36,65 @@ function centerPath(P, smooth, closed, q = new Path2D()) {      // q 를 주면 
   return q;
 }
 
-/* 필압에 따라 굵기가 변하는 겉선 */
+/* 필압에 따라 굵기가 변하는 겉선.
+   홱 꺾이거나 굵기보다 좁게 도는 데서는 겉선이 뒤집혀 속이 빈다. 그래서 거기서 토막을 내고, 토막마다 양 끝을 둥글게 막아 겹쳐 칠한다 */
 function outlinePath(P, w, q = new Path2D()) {
   const n = P.length / 3;
   if (n === 1 || (n === 2 && hypot(P[3] - P[0], P[4] - P[1]) < 0.05)) {
     q.arc(P[0], P[1], rad(w, max(P[2], 0.35)), 0, PI * 2); return q;
   }
-  const L = new Float32Array(n * 2), R = new Float32Array(n * 2), sharp = [];
-  let a0 = 0, a1 = 0, ptx = 0, pty = 0;
+  let a = 0;
+  for (let i = 1; i < n; i++) {
+    let cut = i === n - 1;
+    if (!cut) {
+      const ax = P[i * 3] - P[i * 3 - 3], ay = P[i * 3 + 1] - P[i * 3 - 2], bx = P[i * 3 + 3] - P[i * 3], by = P[i * 3 + 4] - P[i * 3 + 1], A = hypot(ax, ay), B = hypot(bx, by);
+      if (A && B) { const c = (ax * bx + ay * by) / (A * B); cut = c < 0.45 || Math.sqrt(max(0, (1 - c) / (1 + c))) * rad(w, P[i * 3 + 2]) > min(A, B) * .5; }
+    }
+    if (cut) { piece(P, w, a, i, q); a = i; }
+  }
+  return q;
+}
+function piece(P, w, i0, i1, q) {
+  const X = [], n0 = i0 * 3; for (let i = n0; i <= i1 * 3; i += 3) { const m = X.length; if (!m || hypot(P[i] - X[m - 3], P[i + 1] - X[m - 2]) > 1e-4) X.push(P[i], P[i + 1], P[i + 2]); }
+  const n = X.length / 3; if (n === 1) { const r = rad(w, X[2]); q.moveTo(X[0] + r, X[1]); q.arc(X[0], X[1], r, 0, PI * 2); return; }
+  const L = new Float32Array(n * 2), R = new Float32Array(n * 2); let a0 = 0, a1 = 0;
   for (let i = 0; i < n; i++) {
-    const x = P[i * 3], y = P[i * 3 + 1];
-    let ix = x - (i ? P[i * 3 - 3] : x), iy = y - (i ? P[i * 3 - 2] : y);
-    let ox = (i < n - 1 ? P[i * 3 + 3] : x) - x, oy = (i < n - 1 ? P[i * 3 + 4] : y) - y;
-    const il = hypot(ix, iy), ol = hypot(ox, oy);
-    if (il) { ix /= il; iy /= il; } if (ol) { ox /= ol; oy /= ol; }
-    let tx = ix + ox, ty = iy + oy, tl = hypot(tx, ty);
-    if (tl < 1e-3) { tx = ox || ix || ptx || 1; ty = oy || iy || pty; tl = hypot(tx, ty) || 1; }
-    tx /= tl; ty /= tl;
-    const r = rad(w, P[i * 3 + 2]);
-    if (il && ol && ix * ox + iy * oy < 0.45) sharp.push(x, y, r);
-    L[i * 2] = x + ty * r; L[i * 2 + 1] = y - tx * r;
-    R[i * 2] = x - ty * r; R[i * 2 + 1] = y + tx * r;
-    if (i === 0) a0 = atan2(-tx, ty);
-    if (i === n - 1) a1 = atan2(-tx, ty);
-    ptx = tx; pty = ty;
+    const x = X[i * 3], y = X[i * 3 + 1]; let tx = 0, ty = 0;
+    if (i) { const ix = x - X[i * 3 - 3], iy = y - X[i * 3 - 2], l = hypot(ix, iy); tx += ix / l; ty += iy / l; }
+    if (i < n - 1) { const ox = X[i * 3 + 3] - x, oy = X[i * 3 + 4] - y, l = hypot(ox, oy); tx += ox / l; ty += oy / l; }
+    const l = hypot(tx, ty) || 1, r = rad(w, X[i * 3 + 2]); tx /= l; ty /= l;
+    L[i * 2] = x + ty * r; L[i * 2 + 1] = y - tx * r; R[i * 2] = x - ty * r; R[i * 2 + 1] = y + tx * r;
+    if (i === 0) a0 = atan2(-tx, ty); if (i === n - 1) a1 = atan2(-tx, ty);
   }
   const side = (A, i0, i1, st) => {
-    for (let i = i0; i !== i1; i += st) {
-      const j = i + st;
-      q.quadraticCurveTo(A[i * 2], A[i * 2 + 1], (A[i * 2] + A[j * 2]) / 2, (A[i * 2 + 1] + A[j * 2 + 1]) / 2);
-    }
+    for (let i = i0; i !== i1; i += st) { const j = i + st; q.quadraticCurveTo(A[i * 2], A[i * 2 + 1], (A[i * 2] + A[j * 2]) / 2, (A[i * 2 + 1] + A[j * 2 + 1]) / 2); }
     q.lineTo(A[i1 * 2], A[i1 * 2 + 1]);
   };
-  q.moveTo(L[0], L[1]);
-  side(L, 0, n - 1, 1);
-  q.arc(P[n * 3 - 3], P[n * 3 - 2], rad(w, P[n * 3 - 1]), a1, a1 + PI);
+  q.moveTo(L[0], L[1]); side(L, 0, n - 1, 1);
+  q.arc(X[n * 3 - 3], X[n * 3 - 2], rad(w, X[n * 3 - 1]), a1, a1 + PI);
   side(R, n - 1, 0, -1);
-  q.arc(P[0], P[1], rad(w, P[2]), a0 + PI, a0 + PI * 2);
-  q.closePath();
-  for (let i = 0; i < sharp.length; i += 3) { q.moveTo(sharp[i] + sharp[i + 2], sharp[i + 1]); q.arc(sharp[i], sharp[i + 1], sharp[i + 2], 0, PI * 2); }
-  return q;
+  q.arc(X[0], X[1], rad(w, X[2]), a0 + PI, a0 + PI * 2); q.closePath();
+}
+
+/* 형광펜이 지나갈 가운데 줄. 끝은 둥글게 칠하므로, 칠한 길이가 그은 길이와 같게 양 끝을 반 굵기씩 줄인다 */
+function hiPath(P, w, q) {
+  const len = lengthOf(P), c = min(w / 2, len * .49); let A = P.slice();
+  for (let t = 0; t < 2; t++) {
+    let left = c; while (A.length > 6) { const d = hypot(A[3] - A[0], A[4] - A[1]); if (d > left) break; left -= d; A.splice(0, 3); }
+    const d = hypot(A[3] - A[0], A[4] - A[1]) || 1, u = min(.98, left / d); A[0] += (A[3] - A[0]) * u; A[1] += (A[4] - A[1]) * u;
+    const B = []; for (let i = A.length - 3; i >= 0; i -= 3) B.push(A[i], A[i + 1], A[i + 2]); A = B;
+  }
+  return centerPath(A, true, false, q);
 }
 
 /* 획을 캔버스에 (좌표계는 이미 mm) */
 function drawStroke(g, s, color, dark) {
   if (s.k === 'l') return; if (s.k === 'm' || s.k === 'i' || s.k === 't') return HY.stick.draw(g, s, dark);
-  if (!s.path) s.path = s.k === 'h' || s.g ? centerPath(s.P, s.g !== 'L' && s.g !== 'R', s.g === 'R' || s.g === 'E') : outlinePath(s.P, s.w);
+  if (!s.path) s.path = s.k === 'h' && !s.g && s.P.length > 3 ? hiPath(s.P, s.w) : s.k === 'h' || s.g ? centerPath(s.P, s.g !== 'L' && s.g !== 'R', s.g === 'R' || s.g === 'E') : outlinePath(s.P, s.w);
   const c = color || (dark ? HY.paper.lift(s.c) : s.c);
   if (s.k === 'h') {
     g.save(); if (!dark) g.globalCompositeOperation = 'multiply'; g.globalAlpha *= dark ? .3 : .42;
-    g.strokeStyle = c; g.lineWidth = s.w; g.lineCap = 'butt'; g.lineJoin = 'round'; g.stroke(s.path); g.restore();
+    g.strokeStyle = c; g.lineWidth = s.w; g.lineCap = s.g ? 'butt' : 'round'; g.lineJoin = 'round'; g.stroke(s.path); g.restore();
   } else if (s.g) { g.strokeStyle = c; g.lineWidth = s.w; g.lineCap = g.lineJoin = 'round'; g.stroke(s.path); }
   else { g.fillStyle = c; g.fill(s.path); }
 }
@@ -110,7 +119,31 @@ function soften(P, h = 0.6) {
   return A;
 }
 /* 쓰는 동안 보이는 모양과 떼고 나서 남는 모양은 이것 하나로 만든다. 둘이 다르면 떼는 순간 글씨가 바뀌어 보인다 */
-const settle = (P, h) => simplify(soften(P, h), 0.018, 0.035);
+/* 펜이 닿을 때와 떨어질 때는 제자리에서 잠깐 떨린다. 그 떨림이 점이나 갈고리로 남지 않게, 양 끝에서 e(mm) 안에 뭉친 점은 하나로 본다 */
+function ends(P, e) {
+  const n = P.length / 3; if (n < 3) return P;
+  const D = (i, j) => hypot(P[i * 3] - P[j * 3], P[i * 3 + 1] - P[j * 3 + 1]);
+  let far = 0, top = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < n; i++) { far = max(far, D(0, i)); top = max(top, P[i * 3 + 2]); x0 = min(x0, P[i * 3]); x1 = max(x1, P[i * 3]); y0 = min(y0, P[i * 3 + 1]); y1 = max(y1, P[i * 3 + 1]); }
+  if (far <= e) return [P[0], P[1], top];   // 톡 찍은 점
+  e = min(e, hypot(x1 - x0, y1 - y0) * .13);   // 작은 글자는 조금만 본다
+  /* 한쪽 끝: 뭉친 점이 많으면(머물렀으면) 더 넓게 보고, 뻗어 나간 방향에 맞춰 끝점을 다시 놓는다 */
+  const one = (o, st) => {
+    let k = 1; while (k < n && D(o, o + st * k) <= e) k++;
+    /* 떨고 있는 동안은 거의 매 점마다 방향이 홱홱 바뀐다. 작은 ㅇ이나 ㄱ은 바뀌어도 한두 번이다. 그 떨림이 끝나는 데까지만 본다 */
+    let c = 0, w = 0, go = 0; for (let i = 1; i < n - 1 && go < e * 1.8 && D(o, o + st * i) <= e * 2.4; i++) {
+      const p = (o + st * i) * 3, a = p - st * 3, b = p + st * 3, ax = P[p] - P[a], ay = P[p + 1] - P[a + 1], bx = P[b] - P[p], by = P[b + 1] - P[p + 1];
+      if (ax * bx + ay * by < .35 * hypot(ax, ay) * hypot(bx, by)) { c++; go = 0; if (c > 2 && c > i * .4) w = i + 1; } else go += hypot(ax, ay);
+    }
+    k = max(k, w); const r = w ? e * 1.2 : e;
+    if (k >= n) return null;
+    const a = o + st * k, h = [P[o * 3], P[o * 3 + 1], min(P[o * 3 + 2], P[a * 3 + 2] * 1.05)]; if (!w) return [k, h];
+    let m = k; while (m < n - 1 && D(a, o + st * m) < r * 1.6) m++; const b = o + st * m, dx = P[a * 3] - P[b * 3], dy = P[a * 3 + 1] - P[b * 3 + 1], l = hypot(dx, dy); if (l < r * .5) return [k, h];
+    const hx = h[0] - P[a * 3], hy = h[1] - P[a * 3 + 1], u = (hx * dx + hy * dy) / l; if (u > 0) { h[0] = P[a * 3] + dx / l * u; h[1] = P[a * 3 + 1] + dy / l * u; } else { h[0] = P[a * 3]; h[1] = P[a * 3 + 1]; } return [k, h];
+  };
+  const A = one(0, 1), B = one(n - 1, -1);
+  const a = A ? A[0] : 1, b = n - 1 - (B ? B[0] : 1), h = A ? A[1] : P.slice(0, 3), t = B ? B[1] : P.slice(-3); return a <= b ? h.concat(P.slice(a * 3, (b + 1) * 3), t) : h.concat(t);
+}
+const settle = (P, h, w) => simplify(soften(ends(P, min(.75, h * (w ? 1.8 : 1.25))), h), 0.018, 0.035);   // h: 화면 1.6점이 몇 mm인지, w: 형광펜인지
 
 /* 지우개가 지나간 토막 (a→b, 반지름 r) 에 닿은 데만 덜어 낸다. 안 닿았으면 null, 닿았으면 남은 조각들 */
 function rubOut(P, ax, ay, bx, by, r) {
@@ -383,5 +416,5 @@ function checksOn(b, all, self, text, loose) {
   return o;
 }
 
-HY.ink = { feel, settle, rubOut, openUp, bboxOf, outlinePath, centerPath, drawStroke, soften, simplify, enc, dec, lengthOf, areaOf, segDist, hitStroke, inPoly, inLasso, fitShape, findMarks, isBox, isStar, isHook, uni, gapX, gapY, rad };
+HY.ink = { hiPath, ends, feel, settle, rubOut, openUp, bboxOf, outlinePath, centerPath, drawStroke, soften, simplify, enc, dec, lengthOf, areaOf, segDist, hitStroke, inPoly, inLasso, fitShape, findMarks, isBox, isStar, isHook, uni, gapX, gapY, rad };
 })();

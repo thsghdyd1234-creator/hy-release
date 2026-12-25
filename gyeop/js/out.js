@@ -23,7 +23,7 @@ function inkOf(pg, gs, notes, ST) {
     const T = dk && HY.paper.VEIL[sh.type] ? HY.paper.VEIL[sh.type].split(',').map(Number) : W.TINT[sh.type]; if (T && sh.type !== 'ai') { const a = W.veil(pg, sh); if (a > .004) s += `q /${gs(a, 0)} gs ${T.map(v => f(v / 255)).join(' ')} rg 0 0 ${f(pg.w)} ${f(pg.h)} re f Q\n`; }
     const L = M.events(pg, sh).filter(e => !e.d && e.s.t1 === 0).map(e => e.s), I = L.filter(q => q.P);
     for (const q of I) if (q.k === 'i') s += ST.get(q) || '';
-    for (const q of I) if (q.k === 'h') { const p = K.centerPath(q.P, q.g !== 'L' && q.g !== 'R', q.g === 'R' || q.g === 'E', new Path()); s += `q /${dk ? gs(.3, 0) : gs(.42, 1)} gs ${pen(q.c)} RG ${f(q.w)} w 0 J 1 j\n${p.s}S Q\n`; }
+    for (const q of I) if (q.k === 'h') { const p = !q.g && q.P.length > 3 ? K.hiPath(q.P, q.w, new Path()) : K.centerPath(q.P, q.g !== 'L' && q.g !== 'R', q.g === 'R' || q.g === 'E', new Path()); s += `q /${dk ? gs(.3, 0) : gs(.42, 1)} gs ${pen(q.c)} RG ${f(q.w)} w ${q.g ? 0 : 1} J 1 j\n${p.s}S Q\n`; }
     for (const q of I) if (q.k === 't') s += ST.get(q) || ''; else if (q.k === 'm') s += strip(q, gs); else if (q.k !== 'h' && q.k !== 'i' && q.k !== 'l') { if (q.g) { const p = K.centerPath(q.P, q.g !== 'L' && q.g !== 'R', q.g === 'R' || q.g === 'E', new Path()); s += `${pen(q.c)} RG ${f(q.w)} w 1 J 1 j\n${p.s}S\n`; } else s += `${pen(q.c)} rg\n${K.outlinePath(q.P, q.w, new Path()).s}f\n`; }
     if (HY.link) for (const q of I) if (q.k === 'l') s += HY.link.pdf(pg, q, Path, rgb);
     for (const q of L) if (q.q) notes.push(q);
