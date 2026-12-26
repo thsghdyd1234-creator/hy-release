@@ -4,12 +4,13 @@
 'use strict';
 const HY = window.HY, K = HY.ink, M = HY.store, { min, max, abs, round, hypot, atan2, cos, sin, PI, floor } = Math, now = Date.now, $ = id => document.getElementById(id), A = () => HY.app, S = () => HY.app.s, el = (...a) => HY.app.el(...a);
 
-/* ── 문질러 지우기 ── 긴 쪽으로 다섯 번 넘게 오가고, 이미 쓴 획을 덮었을 때만 */
+/* ── 문질러 지우기 ── 긴 쪽으로 다섯 번 넘게, 또는 위아래로 여섯 번 넘게 오가며 나아가고, 이미 쓴 획을 덮었을 때만 */
 function zig(P) {
   const n = P.length / 3; if (n < 10) return false; let mx = 0, my = 0; for (let i = 0; i < n; i++) { mx += P[i * 3]; my += P[i * 3 + 1]; } mx /= n; my /= n; let xx = 0, xy = 0, yy = 0; for (let i = 0; i < n; i++) { const x = P[i * 3] - mx, y = P[i * 3 + 1] - my; xx += x * x; xy += x * y; yy += y * y; }
-  const a = atan2(2 * xy, xx - yy) / 2, c = cos(a), s = sin(a), U = []; for (let i = 0; i < n; i++) U.push((P[i * 3] - mx) * c + (P[i * 3 + 1] - my) * s); const lo = min(...U), hi = max(...U), w = hi - lo; if (w < 3) return false;
+  const a = atan2(2 * xy, xx - yy) / 2, go = (c, s, N, F) => { const U = []; for (let i = 0; i < n; i++) U.push((P[i * 3] - mx) * c + (P[i * 3 + 1] - my) * s); const lo = min(...U), hi = max(...U), w = hi - lo; if (w < 3) return false;
   let t = 0, d = 0, e = U[0]; for (const u of U) { if (d >= 0 && u > e || d <= 0 && u < e) { if (!d && abs(u - U[0]) > w * .3) d = u > U[0] ? 1 : -1; if (d) e = u; continue; } if (abs(u - e) > w * .42) { t++; d = -d; e = u; } }
-  return t >= 5 && K.lengthOf(P) > w * 3.6;
+  return t >= N && K.lengthOf(P) > w * F; };
+  return go(cos(a), sin(a), 5, 3.6) || go(-sin(a), cos(a), 6, 5);
 }
 function rubbed(c, pg, sh) {
   if (!S().T.rub || c.k !== 'p' || c.f || c.snap || !zig(c.P)) return null; const P = c.P, B = K.bboxOf(P, 1), r = 2.2;

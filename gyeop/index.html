@@ -5,7 +5,7 @@
 <title>hy note</title>
 <meta name="hy:drive" content="https://hy-note.thsghdyd1234.workers.dev">
 <meta name="hy:fresh" content="1">
-<meta name="hy:guide" content="3b7b9661|44|8651020|guide/manual.pdf|guide/manual-cover.jpg|hy note 사용설명서|guide;9c8fcbed|9|2085527|guide/hap.pdf|guide/hap-cover.jpg|합격노트 사용법|guide-hap;2b5558d7|8|2176822|guide/link.pdf|guide/link-cover.jpg|합격노트 연동 활용법|guide-link">
+<meta name="hy:guide" content="efa5cd01|44|8756474|guide/manual.pdf|guide/manual-cover.jpg|hy note 사용설명서|guide;9c8fcbed|9|2085527|guide/hap.pdf|guide/hap-cover.jpg|합격노트 사용법|guide-hap;2b5558d7|8|2176822|guide/link.pdf|guide/link-cover.jpg|합격노트 연동 활용법|guide-link">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="content-security-policy" content="default-src 'none'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src 'self' blob: data:; connect-src 'self' https://www.googleapis.com https://hy-note.thsghdyd1234.workers.dev; frame-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'">
@@ -35,11 +35,13 @@
   <button id="bNew" class="row"><i><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M5 11h30v17l-3-1.500-3 1.800-4-1.600-4 1.500-4-1.700-4 1.700-4-1.500-4 1.300z" fill="var(--sheet)" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/><path d="M5 4h31a5 5 0 0 1 0 10H5a5 5 0 0 1 0-10z" fill="var(--sheet)" stroke="currentColor" stroke-width="1.400"/><path d="M36 14a5 5 0 0 1 0-10 3.500 3.500 0 0 1 .5 7 2 2 0 0 1-.2-4" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/></svg></i><b>새 장</b></button>
   <button id="bHap" class="row"><i><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M4 5h17v20H4zM23 5h17v20H23z" fill="var(--sheet)" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/><path d="M7.500 10h7M7.500 14h10M7.500 18h8" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/><path d="M27 20c2-6 4-7 5-4s2 4 4-2" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg></i><b>합격노트</b></button>
   <div id="edge">
+    <div id="mini" role="img" aria-label="이 쪽 미리보기"><canvas></canvas><i hidden></i></div>
     <canvas id="strata" aria-hidden="true"></canvas>
     <div id="labs"></div>
     <div id="tabs"></div>
     <div id="grip" role="slider" tabindex="0" aria-label="되감기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="gripT">지금</span></div>
   </div>
+  <button id="bEdge"></button>
   <div id="tools" role="toolbar" aria-label="펜과 지우개"></div>
 </nav>
 
@@ -96,6 +98,7 @@
 <script src="js/link.js"></script>
 <script src="js/rec.js"></script>
 <script src="js/hand.js"></script>
+<script src="js/tour.js"></script>
 <script src="js/off.js"></script>
 </body>
 </html>
