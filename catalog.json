@@ -3417,22 +3417,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.219.1",
+        "version": "1.220.0",
         "date": "2026-12-26",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.219.1.exe",
-        "sha256": "1ec2ae505690e75d0be9d2baf0c32500da327966fca9905aa352a9a07802b661",
-        "size": 67575907,
-        "notes": "- 문 넣기: 위치를 [자유]로 두면 코너 · 벽 가운데에 붙지 않고 누른 자리에 그대로 들어가요 (둥근 벽 · P 로 자리 옮기기도). 코너에 붙이려면 [코너에서].",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.220.0.exe",
+        "sha256": "eabe357a9a4e907d443cbf9ae91e18226e94bed77739da9b37f3c5f6ed9d775c",
+        "size": 67588487,
+        "notes": "강의 영상을 찍으며 찾은 것들 — 말없이 안 바뀌거나 안 눌리던 것:\n\n- 캐드 닫기를 취소한 뒤로 단면도 · 입면도 · 아래층 실루엣 · 문/창 맞춤이 저절로 안 따라오던 것.\n- [바로잡기]: 양 끝이 다른 선에 닿은 틀어진 선도 바로잡아요 (닿은 선 끝이 같이 따라옴) — [잇기]를 먼저 해도 돼요.\n- 경사로 · 난간: 명령 안에서 바꾼 높이차 · 폭 · 높이가 패널 칸에도 보여요. 너무 가파르면 놓기 전에 커서 옆에 알려요.\n- 입면 작업판(EV): 블록 없이 선으로만 그린 창 · 문은 회색 자리로 보이고, 그 위에 새 창을 그리면 넣지 않고 까닭을 알려요. 도곽 밖에서 써도 반영 뒤 평면으로 돌아와요.\n- 줄자(TT): 한글 자판으로 친 P · N · C 도 먹어요 (ㅔ = P).\n- 인식 보기 [되돌리기]: 문을 지워 메워진 벽을 되돌리면 구멍이 다시 뚫려요 (메운 토막이 남아 있었음).\n- 패널: 도면을 만진 직후 · 알림 줄이 뜬 직후 단추 첫 클릭이 사라지던 것. 숫자 칸은 누르면 통째로 골라져 바로 치면 돼요. 펼친 목록에서 휠이 먹어요.\n- 면적 라벨이 도면의 실 이름과 안 겹치게 자리를 잡아요 (새로 넣을 때 · [라벨 정리]). 개요표 · 면적표 · 도면 목록표 글자가 칸을 안 넘어요 (이미 놓은 표는 [고치기]를 눌러야 새로 그려요).\n- 내보내기 창 등 떠 있는 창이 화면 밖으로 안 나가요. 작은 화면에서도 [내보내기]가 보여요.\n- 정리 단계 '짧은 잔선'에 길이 칸.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.219.1.exe.part1",
-            "sha256": "e92021ae8f85400f47763eafa5fcfba86db72af6f4b210c7f7b29f798fbb7b88",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.220.0.exe.part1",
+            "sha256": "51c7a9de648e58e325668c02d4173435fcaac4692fd49c46003fdb7e775bca5a",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.219.1.exe.part2",
-            "sha256": "5d99533e5676c241d60dd50481dfc6748f996603865ebdf680800180983ba76c",
-            "size": 20389987
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.220.0.exe.part2",
+            "sha256": "3bc9de282550e0c9fd1102898dfba3710964b464ca7ce24721929e737897821d",
+            "size": 20402567
           }
         ],
         "min_hub": "0.11.0"
