@@ -54,7 +54,7 @@ async function unzip(f) {
 }
 
 /* ── 백업과 되살리기 ── */
-const EXT = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
+const EXT = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'audio/mp4': 'm4a', 'audio/webm': 'webm' };
 function heavy(L) { const K = new Map(); for (const s of L) { for (const k in s.files || {}) if (!s.files[k].site) K.set(k, s.files[k].asset || null); for (const p of M.every(s)) for (const b of [p.base, ...(p.hist || []).map(h => h.base)]) if (b && b.key && !b.seed && b.type !== 'pdf') K.set(b.key, b.asset || K.get(b.key) || null); } return K; }
 const heavyOf = async (k, asset) => { let v = await M.kv.get('im:' + k); if (!v && asset) { v = await HY.files.get(asset).catch(() => null); if (v && /json/.test(v.type)) v = JSON.parse(await v.text()); } return v; };
 async function pack(L, prog) {

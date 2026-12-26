@@ -150,7 +150,7 @@ function mergeStack(r) {
   if ((r.fm || 0) > (st.fm || 0)) { st.fo = r.fo || ''; st.fm = r.fm; }
   if ((r.pm || 0) > (st.pm || 0)) { st.pin = r.pin || 0; st.lk = r.lk || 0; st.pm = r.pm; }   // 맨 앞에 두기, 잠그기
   if (r.src && !st.src) st.src = r.src; if (r.from && !st.from) st.from = r.from; for (const k in r.subs || {}) { const c = (st.subs = st.subs || {})[k]; if (!c || r.subs[k].t > c.t) st.subs[k] = r.subs[k]; }   // 받은 종이
-  for (const k in r.files || {}) { const c = st.files[k], n = r.files[k]; if (!c) st.files[k] = { ...n }; else for (const q in n) if (!c[q]) c[q] = n[q]; }
+  for (const k in r.files || {}) { const c = st.files[k], n = r.files[k]; if (!c) st.files[k] = { ...n }; else { if ((n.gm || 0) > (c.gm || 0)) { c.gone = n.gone || 0; c.gm = n.gm; if (n.src) c.src = { ...n.src }; } for (const q in n) if (!c[q] && q !== 'gone') c[q] = n[q]; } }
   const has = new Map(every(st).map(p => [p.id, p]));
   for (const p of r.pages || []) { const pg = has.get(p.id); if (!pg) { const n = openPg(p, r.made); has.set(n.id, n); st.pages.push(n); continue; } if ((p.gm || 0) > (pg.gm || 0)) { pg.gone = p.gone || 0; pg.gm = p.gm; } if ((p.bt || 0) > (pg.bt || 0)) { pg.bk = p.bk || 0; pg.bt = p.bt; } if (p.ord !== undefined && (pg.ord === undefined || (p.om || 0) > (pg.om || 0))) { pg.ord = p.ord; pg.om = p.om || 0; } if (p.base && p.base.asset && pg.base && !pg.base.asset) pg.base.asset = p.base.asset; if (newer && !pg.base) pg.kind = p.kind || 'plain'; }
   return arrange(st);
@@ -158,7 +158,7 @@ function mergeStack(r) {
 /* 내 것이 계정에 적힌 묶음보다 앞서 있나 (앞서 있으면 올려야 다른 기기가 안다) */
 function ahead(st, r) {
   if ((st.m || 0) > (r.m || 0) || (st.fm || 0) > (r.fm || 0) || (st.pm || 0) > (r.pm || 0)) return true; const o = new Map((r.pages || []).map(p => [p.id, p])), F = r.files || {};
-  for (const k in st.files) if (!F[k] || st.files[k].asset && !F[k].asset || st.files[k].cover && !F[k].cover) return true;
+  for (const k in st.files) if (!F[k] || st.files[k].asset && !F[k].asset || st.files[k].cover && !F[k].cover || (st.files[k].gm || 0) > (F[k].gm || 0)) return true;
   return every(st).some(p => { const q = o.get(p.id); return !q || (p.gm || 0) > (q.gm || 0) || (p.om || 0) > (q.om || 0) || (p.bt || 0) > (q.bt || 0); });
 }
 

@@ -160,7 +160,7 @@ const db = {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake && wake(); }); addEventListener('online', () => wake && wake()); addEventListener('focus', () => wake && wake());
 
 /* ── PDF · 사진 · 도면 ── 이름표는 내용의 지문이라 같은 파일은 한 번만 올라간다 */
-const EXT = { 'application/pdf': '.pdf', 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp', 'application/json': '.json' };
+const EXT = { 'application/pdf': '.pdf', 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp', 'application/json': '.json', 'audio/mp4': '.m4a', 'audio/webm': '.webm' };
 async function big(meta, blob, key, prog) {
   let at = 0, u = await M.kv.get('gu:' + key) || ''; const n = blob.size, type = blob.type || 'application/octet-stream';
   const begin = async () => { const r = await g('POST', '/upload/drive/v3/files', { q: { uploadType: 'resumable', fields: FL }, json: meta, head: { 'x-upload-content-type': type, 'x-upload-content-length': String(n) }, raw: 'head' }); u = r.headers.get('location'); at = 0; await M.kv.put('gu:' + key, u); };
@@ -217,7 +217,24 @@ async function revive() {
 }
 async function conf() { try { const c = await ask('conf', 'GET', 8000); await M.base.put('conf', c); S.conf = c; } catch (e) { S.conf = S.conf || await M.base.get('conf') || null; if (!S.conf) throw e; } return S.conf; }
 
+/* ── 오피스 문서 ── 내 드라이브에 구글 문서로 바꿔 두고 PDF로 받는다. 고치는 것은 구글 문서나 시트에서 하고, 여기는 새 PDF만 받는다 */
+const GA = 'application/vnd.google-apps.', OF = 'application/vnd.openxmlformats-officedocument.', KIND = {
+  doc: { t: 'document', w: '구글 문서', x: 'docx', m: OF + 'wordprocessingml.document', u: 'document' }, sheet: { t: 'spreadsheet', w: '구글 시트', x: 'xlsx', m: OF + 'spreadsheetml.sheet', u: 'spreadsheets' }, slide: { t: 'presentation', w: '구글 슬라이드', x: 'pptx', m: OF + 'presentationml.presentation', u: 'presentation' } };
+const FROM = { docx: ['doc', KIND.doc.m], doc: ['doc', 'application/msword'], odt: ['doc', 'application/vnd.oasis.opendocument.text'], rtf: ['doc', 'application/rtf'], xlsx: ['sheet', KIND.sheet.m], xls: ['sheet', 'application/vnd.ms-excel'], xlsm: ['sheet', 'application/vnd.ms-excel.sheet.macroenabled.12'], ods: ['sheet', 'application/vnd.oasis.opendocument.spreadsheet'], csv: ['sheet', 'text/csv'], pptx: ['slide', KIND.slide.m], ppt: ['slide', 'application/vnd.ms-powerpoint'], ppsx: ['slide', OF + 'presentationml.slideshow'], odp: ['slide', 'application/vnd.oasis.opendocument.presentation'], hwp: ['doc', 'application/x-hwp'], hwpx: ['doc', 'application/haansofthwpx'] };
+let imp = null;
+const office = {
+  KIND, FROM, url: d => `https://docs.google.com/${KIND[d.k].u}/d/${d.id}/edit`,
+  async pdf(d) { try { const b = await g('GET', `files/${d.id}/export`, { q: { mimeType: 'application/pdf' }, raw: true, ms: 180000 }); return new Blob([b], { type: 'application/pdf' }); } catch (e) { if (/exportSize/i.test(e.why || '')) throw { say: 'PDF로 바꾸면 10MB가 넘어서 구글이 내주지 않아요. 원래 앱에서 PDF로 저장해서 열어 주세요' }; if (e.code === 'not_found') throw { say: '드라이브에서 원본을 찾지 못했어요. 지웠거나 옮긴 것 같아요' }; throw e; } },
+  meta: d => g('GET', 'files/' + d.id, { q: { fields: 'modifiedTime,name,trashed' } }).catch(e => { if (e.code === 'not_found') return { trashed: true }; throw e; }),
+  async add(f, x) {
+    let [k, m] = FROM[x]; if (/^hwpx?$/.test(x)) { imp = imp || (await g('GET', 'about', { q: { fields: 'importFormats' } })).importFormats || {}; m = Object.keys(imp).find(t => /hwp/i.test(t) && /x$/i.test(t) === (x === 'hwpx')) || ''; if (!m) throw { say: '한글 파일은 구글이 바꿔 주지 않아요. 한글에서 PDF로 저장해서 열어 주세요' }; }
+    const r = await inDir('file', p => { const b = new Blob([f], { type: m }), meta = { name: f.name.replace(/\.[^.]+$/, ''), mimeType: GA + KIND[k].t, parents: [p], appProperties: { hy: 'o' } }; return f.size > 5e6 ? big(meta, b, 'o' + f.name + f.size + f.lastModified, p => S.onsend && S.onsend(p)) : g('POST', '/upload/drive/v3/files', { q: { uploadType: 'multipart', fields: 'id' }, ...multi(meta, b, m), ms: 180000 }); }); S.onsend && S.onsend(0);
+    const d = { id: r.id, k }; try { const b = await office.pdf(d), i = await office.meta(d); return { d: { ...d, at: i.modifiedTime }, b }; } catch (e) { await g('DELETE', 'files/' + r.id).catch(() => { }); throw e; }
+  },
+  async back(d) { return new Blob([await g('GET', `files/${d.id}/export`, { q: { mimeType: KIND[d.k].m }, raw: true, ms: 180000 })], { type: KIND[d.k].m }); }
+};
 HY.gd = {
+  office,
   DOOR, ses, S, X, F, token, ask, conf, g, link, revive, wakeUp, commit, get tokenMe() { return T && T.me; }, about: () => g('GET', 'about', { q: { fields: 'storageQuota(limit,usage),user(emailAddress)' } }), folder: () => dir('root'), here: h => X.a[h],
   cloud: { where: 'drive', commit, async use(k) { if (k === 'db') return db; if (k === 'user') return { id: async () => S.me.id }; if (k === 'assets') return assets; throw { code: 'capability' }; } }
 };
