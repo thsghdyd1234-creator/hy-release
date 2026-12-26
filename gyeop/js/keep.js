@@ -55,10 +55,10 @@ async function unzip(f) {
 
 /* ── 백업과 되살리기 ── */
 const EXT = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
-function heavy(L) { const K = new Map(); for (const s of L) { for (const k in s.files || {}) K.set(k, s.files[k].asset || null); for (const p of M.every(s)) for (const b of [p.base, ...(p.hist || []).map(h => h.base)]) if (b && b.key && !b.seed && b.type !== 'pdf') K.set(b.key, b.asset || K.get(b.key) || null); } return K; }
+function heavy(L) { const K = new Map(); for (const s of L) { for (const k in s.files || {}) if (!s.files[k].site) K.set(k, s.files[k].asset || null); for (const p of M.every(s)) for (const b of [p.base, ...(p.hist || []).map(h => h.base)]) if (b && b.key && !b.seed && b.type !== 'pdf') K.set(b.key, b.asset || K.get(b.key) || null); } return K; }
 const heavyOf = async (k, asset) => { let v = await M.kv.get('im:' + k); if (!v && asset) { v = await HY.files.get(asset).catch(() => null); if (v && /json/.test(v.type)) v = JSON.parse(await v.text()); } return v; };
 async function pack(L, prog) {
-  const list = [], miss = [], o = { app: 'hy-gyeop', v: 2, at: new Date().toISOString(), stacks: L.map(s => ({ s: M.packStack(s), p: Object.fromEntries(M.every(s).filter(p => p.rev || !p.auto).map(p => [p.id, M.packPage(p)])) })) };
+  const list = [], miss = [], o = { app: 'hy-gyeop', v: 2, at: new Date().toISOString(), folds: (() => { const o = {}; for (const s of L) for (let k = s.fo, f; k && !o[k] && (f = M.D.folds[k]); k = f.up) o[k] = f; return o; })(), stacks: L.map(s => ({ s: M.packStack(s), p: Object.fromEntries(M.every(s).filter(p => p.rev || !p.auto).map(p => [p.id, M.packPage(p)])) })) };
   list.push({ name: '읽어 보세요.txt', data: '\uFEFF이 압축 파일은 풀지 말고 그대로 두세요.\r\n앱의 책상에서 "백업 되살리기"로 고르면 필기와 노트, PDF, 사진이 모두 돌아옵니다.\r\n압축을 풀면 files 폴더에서 원본 PDF와 사진만 따로 꺼내 볼 수도 있습니다.\r\n' }, { name: 'gyeop.json', data: JSON.stringify(o) });
   for (const [k, a] of heavy(L)) { const v = await heavyOf(k, a); if (!v) { miss.push(k); continue; } const blob = v instanceof Blob; list.push({ name: `files/${k}.${blob ? EXT[v.type] || 'bin' : 'json'}`, data: blob ? v : JSON.stringify(v) }); }
   const z = await zip(list, prog); z.miss = miss.length; return z;

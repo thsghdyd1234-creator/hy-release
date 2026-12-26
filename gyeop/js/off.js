@@ -16,3 +16,11 @@ navigator.serviceWorker.register('sw.js').then(r => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => { }); });
 }).catch(() => { });
 })();
+
+/* 공유로 받은 파일과 '연결 프로그램'으로 연 파일을 편다 */
+(() => {
+  const up = f => new Promise(ok => { const go = () => window.HY && HY.ready && HY.app ? ok(HY.app.take(f)) : setTimeout(go, 120); go(); });
+  const pull = async () => { if (!window.caches) return; const c = await caches.open('gyeop-in'), F = []; for (const k of await c.keys()) { const r = await c.match(k); await c.delete(k); if (r) F.push(new File([await r.blob()], decodeURIComponent(r.headers.get('x-name') || '받은 파일'), { type: r.headers.get('content-type') || '' })); } if (F.length) up(F); };
+  if (/[?&]in=1/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); pull().catch(() => { });
+  if (window.launchQueue) launchQueue.setConsumer(async p => { if (p.files && p.files.length) up(await Promise.all(p.files.map(h => h.getFile()))); });
+})();

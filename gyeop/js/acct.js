@@ -39,7 +39,7 @@ async function boot() {
 async function carry(merge) {
   if (!me) return; const st = await M.base.all('st:'), K = Object.keys(st); if (!K.length) return; const pg = await M.base.all('pg:');
   for (const p of ['im:', 'th:', 'tx:']) for (const k of await M.base.keys(p)) if (await M.kv.get(k) === undefined) await M.kv.put(k, await M.base.get(k));
-  merge({ stacks: K.map(k => ({ s: st[k], p: Object.fromEntries(st[k].pages.filter(p => pg['pg:' + p.id]).map(p => [p.id, pg['pg:' + p.id]])) })) });
+  merge({ folds: await M.base.get('fold') || {}, stacks: K.map(k => ({ s: st[k], p: Object.fromEntries(st[k].pages.filter(p => pg['pg:' + p.id]).map(p => [p.id, pg['pg:' + p.id]])) })) });
   await M.flushLocal(); const c = await M.base.get('conf'), s = await G.ses.get(); await M.base.wipe(); await M.base.put('who', me); await G.ses.set(s); if (c) await M.base.put('conf', c);
 }
 

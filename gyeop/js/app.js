@@ -465,7 +465,8 @@ c1.addEventListener('pointerleave', () => { hover = null; if (!mode) live(); });
 const keyOf = e => { const k = e.key.toLowerCase(), m = /^Key([A-Z])$/.exec(e.code || ''); return m && !/^[a-z]$/.test(k) ? m[1].toLowerCase() : k; };
 addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA/.test(e.target.tagName)) { if (e.key === 'Enter' && !e.target.form) e.target.blur(); return; } const c = e.ctrlKey || e.metaKey, k = keyOf(e);
-  if (c && k === 'z') { e.preventDefault(); return e.shiftKey ? redo() : undo(); } if (c && k === 'y') { e.preventDefault(); return redo(); } if (c) return; if (!$('desk').hidden) { if (k === 'escape' && st) openStack(st); return; }
+  if (c && k === 'z' && !$('desk').hidden) { e.preventDefault(); return deskUndo(); }
+  if (c && k === 'z') { e.preventDefault(); return e.shiftKey ? redo() : undo(); } if (c && k === 'y') { e.preventDefault(); return redo(); } if (c) return; if (!$('desk').hidden) return deskKey(e, k);
   if (e.key === ' ' && e.target === document.body) { space = true; c1.style.cursor = 'grab'; e.preventDefault(); } if (k === 'x' && !e.repeat && mode === null) startPeek();
   if ('123'.includes(k) && k) pick('pen', +k - 1); if (k === 'h' || k === '4') pick('hi'); if (k === 'e') pick('er'); if (k === 'l') pick('la'); if (k === 'n') newSheet(); if (k === 'f') glide(fitView()); if (k === '[') step(-1); if (k === ']') step(1);
   if (k === 'escape') { if (!$('pop').hidden) hidePop(); else if (sel) clearSel(); else if (cut) setCut(null); } if ((k === 'delete' || k === 'backspace') && sel && !cut) { const s = sel.ss; clearSel(); wipe(s); } else if (k === 'backspace' && HY.link && HY.link.far) HY.link.back(); if (k === 'k' && sel && !cut && HY.link) { e.preventDefault(); return HY.link.tap(); }
@@ -482,11 +483,12 @@ $('cName').onclick = e => {
   const ins = st.pages[0].base && st.pages[0].base.type === 'q' ? null : el('button', { cls: 'li', on: { click: () => { hidePop(); $('fImg').at_ = pg; $('fImg').click(); } } }, '이 쪽 뒤에 끼우기', el('small', {}, 'PDF, 사진, 도면'));
   pop(a, [inp, ...(st.pages.length > 1 || (st.hid || []).length ? pageGrid(a) : []), ...(bk ? bookSet(bump) : [!pg.base && el('button', { cls: 'li', on: { click: () => HY.pick.open('page', pg) } }, '종이 바꾸기', el('small', {}, HY.paper.label(pg.kind)))]), !bk && el('button', { cls: 'li', on: { click: () => { hidePop(); addPage(); } } }, '다음 쪽 붙이기'), !pg.base && HY.paper.parse(pg.kind).t === 'day' && el('button', { cls: 'li', on: { click: () => { hidePop(); HY.time.set(!HY.time.on()); toast(HY.time.on() ? '쓴 시각과 합격노트를 푼 시각으로 칸을 채워요' : '칸을 비워 뒀어요. 손으로 칠하세요'); } } }, '공부 시간 저절로 칠하기', el('small', {}, HY.time.on() ? '켜짐' : '꺼짐')), pg.kind !== 'cover' && el('div', { cls: 'pair' }, el('span', {}, '이 쪽 한 장 더'), el('button', { on: { click: () => twin(false) } }, '빈 것'), el('button', { on: { click: () => twin(true) } }, '쓴 것까지')), ins,
     st.pages[0].base && st.pages[0].base.type === 'q' ? null : el('button', { cls: 'li', on: { click: () => { bk ? HY.book.unbind(st) : HY.book.bind(st); st.bv = (st.bv || 0) + 1; hidePop(); setPage(bk ? max(0, st.pages.indexOf(pg)) : 0); V = fitView(); req(); toast(bk ? '노트를 낱장으로 풀었어요. 쓴 것은 그대로예요' : '표지를 씌워 노트로 묶었어요. 표지에 이름을 써 보세요'); } } }, bk ? '낱장으로 풀기' : '노트로 묶기'), hereRow(),
-    el('button', { cls: 'li', on: { click: () => { T.left = !T.left; saveT(); hands(); hidePop(); } } }, '왼손으로 쓰기', el('small', {}, T.left ? '켜짐' : '꺼짐')), el('button', { cls: 'li', on: { click: () => { T.finger = !T.finger; T.sawPen = false; saveT(); hidePop(); toast(T.finger ? '손가락으로도 써져요' : '손가락은 종이를 옮기는 데만 써요'); } } }, '손가락으로 쓰기', el('small', {}, T.finger ? '켜짐' : '꺼짐')), li('쓰는 법', () => how(a)) ]);
+    el('button', { cls: 'li', on: { click: () => putPop(a, ['s:' + st.id]) } }, '폴더에 넣기', el('small', {}, foName(M.homeOf(st.fo)))),
+    el('button', { cls: 'li', on: { click: () => { T.left = !T.left; saveT(); hands(); hidePop(); } } }, '왼손으로 쓰기', el('small', {}, T.left ? '켜짐' : '꺼짐')), el('button', { cls: 'li', on: { click: () => { T.finger = !T.finger; T.sawPen = false; saveT(); hidePop(); toast(T.finger ? '손가락으로도 써져요' : '손가락은 종이를 옮기는 데만 써요'); } } }, '손가락으로 쓰기', el('small', {}, T.finger ? '켜짐' : '꺼짐')), li('쓰는 법', () => how(a)), D.stacks.concat([...D.seed.values()]).some(s => s.id === 'guide') && st.id !== 'guide' && li('사용설명서', () => { hidePop(); openGuide(); }), el('button', { cls: 'li due', on: { click: () => { const s = st; hidePop(); toDesk(); setTimeout(() => del(['s:' + s.id]), calm ? 0 : 520); } } }, bk ? '이 노트 지우기' : '이 종이 지우기') ]);
 };
 /* PDF가 든 묶음: 인터넷 없이도 펴 보게 이 기기에 늘 두기 */
 function hereRow() {
-  const n = Object.values(st.files || {}).filter(f => !f.im).length, R = HY.room; if (!n || !M.S.cloud) return null; const s = st, sm = el('small', {}), b = el('button', { cls: 'li', on: { click: async () => { hidePop(); const on = !(R.pin || {})[s.id]; try { const k = await R.keep(s, on, (i, n) => toast(`PDF를 이 기기에 받는 중이에요 ${i}/${n}`)); toast(on ? '인터넷이 없어도 펴 볼 수 있어요' : '자리가 모자라면 이 기기에서만 치워요'); } catch (e) { toast('다 받지 못했어요. 인터넷이 이어지면 다시 해 주세요'); } } } }, 'PDF를 이 기기에 늘 두기', sm);
+  const n = Object.values(st.files || {}).filter(f => !f.im && !f.site).length, R = HY.room; if (!n || !M.S.cloud) return null; const s = st, sm = el('small', {}), b = el('button', { cls: 'li', on: { click: async () => { hidePop(); const on = !(R.pin || {})[s.id]; try { const k = await R.keep(s, on, (i, n) => toast(`PDF를 이 기기에 받는 중이에요 ${i}/${n}`)); toast(on ? '인터넷이 없어도 펴 볼 수 있어요' : '자리가 모자라면 이 기기에서만 치워요'); } catch (e) { toast('다 받지 못했어요. 인터넷이 이어지면 다시 해 주세요'); } } } }, 'PDF를 이 기기에 늘 두기', sm);
   R.load().then(() => sm.textContent = `${size_(R.size(s))}, ${R.pin[s.id] ? '켜짐' : '꺼짐'}`); return b;
 }
 const size_ = n => n < 1e6 ? '1MB' : n < 1e9 ? `${round(n / 1e6)}MB` : `${(n / 1e9).toFixed(1)}GB`;
@@ -529,11 +531,11 @@ function pageGrid(a) {
 
 /* ── 책상 ── */
 let fading = false, gf = 'all', showDone = false;
-function adopt(s, i) { D.stacks.push(s); M.touchStack(s); desk(); openStack(s, $('desk').querySelector(`[data-st="${s.id}"] .im`), s.pages[i || 0]); }
+function adopt(s, i) { putNew(s); M.touchStack(s); desk(); openStack(s, $('desk').querySelector(`[data-st="${s.id}"] .im`), s.pages[i || 0]); }
 function newBook() { adopt(HY.book.make(`${new Date().getMonth() + 1}월 ${new Date().getDate()}일 노트`), 1); }
 function toDesk(focus) {
   if (!st || !$('desk').hidden) return; if (cut) setCut(null, true); clearSel(); hidePop(); coach(false); endPeek(); const [x, y] = P2S(0, 0), from = { x, y, w: pg.w * V.s, h: pg.h * V.s }; for (const p of st.pages) p._thumb = null;
-  fading = true; desk(); const D_ = $('desk'); D_.hidden = false; HY.hap && HY.hap.bar(); const im = D_.querySelector(`[data-st="${st.id}"] .im`), done = () => { fading = false; }; if (calm || !im) return done(); im.scrollIntoView && im.scrollIntoView({ block: 'nearest' }); fly2(from, im, true, done);
+  fading = true; at_ = M.homeOf(st.fo); picks = null; desk(); const D_ = $('desk'); D_.hidden = false; HY.hap && HY.hap.bar(); const im = D_.querySelector(`[data-st="${st.id}"] .im`), done = () => { fading = false; }; if (calm || !im) return done(); im.scrollIntoView && im.scrollIntoView({ block: 'nearest' }); fly2(from, im, true, done);
 }
 function fly2(from, im, out, done) {
   const r = box(im), gh = document.createElement('canvas'); W.thumb(gh, pg, min(900, max(r.width, from.w))); gh.style.cssText = `position:absolute;left:0;top:0;width:${r.width}px;height:${r.height}px;transform-origin:0 0;z-index:6;border:1px solid rgba(0,0,0,.4)`; APP.append(gh);
@@ -542,42 +544,159 @@ function fly2(from, im, out, done) {
 }
 function openStack(s, im, page, then) {
   coach(false); const same = st === s; st = s; U.length = R.length = 0; const back = HY.book.is(s) ? HY.book.last(s) : s.pages.find(p => p.id === AT[s.id]); pi = page || back ? max(0, s.pages.indexOf(page || back)) : same ? min(pi, s.pages.length - 1) : 0; pg = st.pages[pi]; cut = null; sel = null; document.body.classList.remove('past'); act(); if (HY.hap) HY.hap.moved(s); size(); V = fitView(); tools(); title(); LS.set('last', s.id); if (HY.ready && !same) HY.share.news(s);
+  if (FRESH && HY.ready && !LS.get('how', 0)) setTimeout(() => { if ($('pop').hidden && $('desk').hidden && !mode && !document.querySelector('dialog[open]')) how($('cName')); }, 1200);
   const [x, y] = P2S(0, 0), to = { x, y, w: pg.w * V.s, h: pg.h * V.s }, end = () => { $('desk').hidden = true; edge(); paint(); pg._mk = new Set(M.marks(pg).map(m => m.id + m.done)); then && then(); if (!then) setTimeout(() => coach(true), 500); }; im = im || $('desk').querySelector(`[data-st="${s.id}"] .im`);
   if ($('desk').hidden || calm || !im) return end(); fading = true; edge(); paint(); fly2(to, im, false, () => { fading = false; end(); });
 }
-function desk() {
-  const P = $('piles'), z = APP.clientWidth < 760 ? .62 : 1, H = round(206 * z); P.textContent = ''; const list = D.stacks.filter(s => !s.gone).sort((a, b) => b.seen - a.seen);
-  const mk = el('div', { cls: 'pile make' }, el('div', { cls: 'tk' }, [...HY.pick.recent().slice(0, 3), 'more', 'img'].map(k => el('button', { cls: k === 'more' ? 'mr' : '', on: { click: () => k === 'img' ? $('fImg').click() : k === 'more' ? HY.pick.open('new') : (HY.pick.note(k), create(HY.pick.now(k), null, null, 210, 297, null, HY.pick.scaleOf(k))) } }, k.length > 4 && k !== 'more' || !['more', 'img'].includes(k) ? HY.pick.strip(k, 138, 38) : null, el('span', {}, k === 'img' ? '파일 열기' : k === 'more' ? '종이 고르기' : HY.paper.label(k).replace(/,.*/, '')), k === 'img' && el('small', {}, '캐드, PDF, 합격노트')))), el('strong', {}, '새 종이')); P.append(mk, el('button', { cls: 'pile nb', 'aria-label': '새 노트 만들기', on: { click: newBook } }, el('span', { cls: 'tk', css: `height:${H}px;width:${round(186 * z * 182 / 257) + 4}px` }, el('span', { cls: 'nbk', css: `width:${round(186 * z * 182 / 257)}px;height:${186 * z}px` }, el('i', {}, el('span', {}, '새 노트')))), el('strong', {}, '새 노트'), el('small', {}, '쓰면 다음 쪽이 저절로')));
-  if (HY.hap && HY.hap.have) P.append(el('button', { cls: 'pile hapt', 'aria-label': '합격노트를 옆에 펴기', on: { click: () => HY.hap.open() } }, el('span', { cls: 'tk', css: `height:${H}px;width:${round(196 * z)}px`, html: `<svg viewBox="0 0 196 186" style="width:${196 * z}px;height:${186 * z}px" aria-hidden="true"><path d="M1 1h92v184H1zM103 1h92v184h-92z" fill="var(--sheet)" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M12 22h62M12 32h40" stroke="var(--ink)" stroke-width="3"/>${[56, 78, 100, 122].map(y => `<path d="M12.7 ${y - .3}h68.600v15h-68.600z" fill="none" stroke="var(--mut)" stroke-width="1.300"/>`).join('')}<path d="M95.500 82h5v22h-5z" fill="var(--ink)"/><path d="M114 22h40M114 60h30M114 80h36M114 100h26M114 120h32" stroke="var(--soft)" stroke-width="3"/><path d="M106.500 80c0-10 12-13 27-12s27 4 26 13-14 12-28 11-26-4-24-14 9-11 14-11" fill="none" stroke="#B92C1B" stroke-width="2.400" stroke-linecap="round"/></svg>` }), el('strong', {}, '합격노트'), el('small', {}, '옆에 펴고 종이에 풀기')));
-  for (const s of list) {
-    const bk = HY.book.is(s), p = s.pages[0], r = p.w / p.h, h = (r > 1 ? 156 : 186) * z, w = h * r, n = bk ? 3 : min(6, s.pages.slice(0, 8).reduce((a, q) => a + M.sheetsOf(q).length, 0) + min(8, s.pages.length) - 1), cv = el('canvas', { cls: 'im' }), ms = s.pages.flatMap(q => M.marks(q)).filter(m => !m.done), tk = el('span', { cls: 'tk', css: `height:${H}px;width:${w + (n - 1) * 2.6 + (ms.length ? 20 : 2)}px` });
-    if (bk) tk.append(el('span', { cls: 'pb', css: `width:${w}px;height:${h}px;transform:translate(${min(9, 3 + s.pages.length / 14)}px,${-min(6, 2 + s.pages.length / 20)}px)` })); else for (let i = n - 1; i > 0; i--) tk.append(el('span', { cls: 'sh', css: `width:${w}px;height:${h}px;transform:translate(${i * 2.6}px,${-i * 2.6}px)` })); W.thumb(cv, p, w, { night: false }); tk.append(cv);
-    if (ms.length) tk.append(el('span', { cls: 'ix', css: `left:${w + (n - 1) * 2.6 + 1}px;bottom:auto;top:${H - h + (z < 1 ? 2 : 8)}px` }, ms.slice(0, z < 1 ? 4 : 6).map(m => el('i', { html: ICON[m.k] }))));
-    const nm = bk ? `쓴 것 ${s.pages.filter(q => q._no && HY.book.inked(q)).length}쪽` : s.pages.length > 1 ? s.pages.length + '쪽' : (c => c > 1 ? `${c}장 겹침` : '한 장')(M.sheetsOf(p).length);
-    P.append(el('button', { cls: 'pile', 'data-st': s.id, 'aria-label': s.title + ' 열기', on: { click: e => openStack(s, e.currentTarget.querySelector('.im')) } }, tk, el('strong', { css: `max-width:${max(w, z < 1 ? 150 : 180)}px` }, s.title), el('small', {}, `${nm}, ${ago(s.seen)}`)));
-  }
-  const gone = D.stacks.filter(s => s.gone); P.append(el('div', { id: 'deskfoot' }, el('button', { id: 'keep', on: { click: e => keepPop(e.currentTarget) } }), st && el('button', { on: { click: () => { const s = st; s.gone = now(); M.touchStack(s); st = D.stacks.find(x => !x.gone) || st; desk(); toast(`"${s.title}"을 치웠어요`, '무르기', () => { s.gone = 0; M.touchStack(s); st = s; desk(); }); } } }, `"${st.title}" 치우기`), gone.length ? el('button', { on: { click: () => { gone.forEach(s => { s.gone = 0; M.touchStack(s); }); desk(); } } }, `치운 종이 ${gone.length}개 되돌리기`) : null, HY.gd ? el('button', { on: { click: e => HY.share.paste(e.currentTarget) } }, '받은 링크 열기') : null, D.stacks.some(s => s.sample && !s.gone) ? el('span', {}, '필기는 보기용이에요') : null)); keepMark();
-  gather();
+/* ── 책상과 폴더 ──
+   at_: 지금 펴 놓은 폴더('' 책상, '*' 지운 것) · picks: 정리하는 동안 고른 것 · 하나는 's:묶음' 이나 'f:폴더' 로 가리킨다 */
+let at_ = '', picks = null, held_ = null, redrawn = false, gag = 0, popWas = false; const DU = [];
+const live_ = () => D.stacks.filter(s => !s.gone), folds = () => Object.values(D.folds).filter(f => !f.gone), foName = id => id === '*' ? '지운 것' : id && D.folds[id] ? D.folds[id].n : '책상', stackOf = id => D.stacks.find(s => s.id === id);
+const SORT = { seen: ['최근에 본 것부터', (a, b) => b.seen - a.seen], title: ['이름 차례로', (a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true })], made: ['새로 만든 것부터', (a, b) => b.made - a.made] };
+/* 폴더 안의 것 전부 (폴더 안 폴더까지) */
+const inside = (id, F = folds(), L = live_()) => { const sub = F.filter(f => M.upOf(f) === id), r = { s: L.filter(s => M.homeOf(s.fo) === id), f: [...sub] }; for (const f of sub) { const q = inside(f.id, F, L); r.s.push(...q.s); r.f.push(...q.f); } return r; };
+const putNew = s => { const k = $('desk').hidden ? st ? M.homeOf(st.fo) : '' : at_ === '*' ? '' : at_; if (k) { s.fo = k; s.fm = now(); } D.stacks.push(s); };
+const goF = id => { at_ = id; picks = null; hidePop(); if ($('q').value) { $('q').value = ''; } desk(); $('piles').scrollTop = 0; };
+const did = (t, f) => { DU.push(f); if (DU.length > 40) DU.shift(); toast(t, '무르기', () => { if (DU[DU.length - 1] === f) deskUndo(); }); };
+function deskUndo() { const f = DU.pop(); if (!f) return; $('toast').hidden = true; f(); keepSt(); desk(); }
+/* 펴 두었던 것을 지웠으면 다른 것을 편 것으로 친다 */
+function keepSt() { if (st && !st.gone && D.stacks.includes(st)) return; const s = live_().sort(SORT.seen[1])[0]; if (!s) return; st = s; pi = 0; pg = s.pages[0]; U.length = R.length = 0; }
+const each_ = (K, fs, ff) => K.forEach(k => { const o = k[0] === 's' ? stackOf(k.slice(2)) : D.folds[k.slice(2)]; if (o) (k[0] === 's' ? fs : ff)(o); });
+const callOf = K => { if (K.length > 1) return `${K.length}개`; const o = K[0][0] === 's' ? stackOf(K[0].slice(2)).title : foName(K[0].slice(2)); return `"${o.length > 16 ? o.slice(0, 15) + '…' : o}"`; };
+const setFo = (s, k) => { s.fo = k; s.fm = max(now(), (s.fm || 0) + 1); M.touchStack(s); }, setUp = (f, k) => { f.up = k; M.touchFold(f); };
+function moveTo(K, to, say_) {
+  const was = []; each_(K, s => { was.push([setFo, s, s.fo]); setFo(s, to); }, f => { was.push([setUp, f, f.up]); setUp(f, to); }); picks = null; desk();
+  did(say_ || (K.length > 1 ? `${K.length}개를 ` : "") + (to ? `폴더 "${foName(to)}"에 넣었어요` : "책상에 꺼냈어요"), () => was.forEach(([fn, o, k]) => fn(o, k)));
 }
+function del(K, all) {
+  const FF = K.filter(k => k[0] === 'f').map(k => k.slice(2)), n = FF.reduce((n, k) => { const q = inside(k); return n + q.s.length; }, 0);
+  if (n && all === undefined) { const a = $('piles').querySelector(`[data-fo="${FF[0]}"]`) || $('dh'); return pop(a, [el('h2', {}, FF.length > 1 ? `폴더 ${FF.length}개 지우기` : `폴더 "${foName(FF[0])}" 지우기`), el('p', { css: 'margin-bottom:10px' }, `안에 종이와 노트가 ${n}개 있어요.`), el('button', { cls: 'li', on: { click: () => { hidePop(); del(K, false); } } }, '폴더만 없애기', el('small', {}, '안의 것은 밖으로')), el('button', { cls: 'li due', on: { click: () => { hidePop(); del(K, true); } } }, '안의 것까지 지우기', el('small', {}, `${n}개`))]); }
+  const t = now(), S_ = new Set(), F_ = new Set(); each_(K, s => S_.add(s), f => { F_.add(f); if (all) { const q = inside(f.id); q.s.forEach(s => S_.add(s)); q.f.forEach(g => F_.add(g)); } });
+  const what = callOf(K); S_.forEach(s => { s.gone = t; M.touchStack(s); }); F_.forEach(f => { f.gone = t; M.touchFold(f); }); if (at_ !== '*' && at_) at_ = M.homeOf(at_); picks = null; keepSt(); desk();
+  did(!S_.size ? `폴더 ${what}만 없앴어요` : `${what} 지웠어요`, () => { S_.forEach(s => { s.gone = 0; M.touchStack(s); }); F_.forEach(f => { f.gone = 0; M.touchFold(f); }); });
+}
+/* 되살리기. 폴더째 지운 것이면 그 폴더도 함께 돌아온다 */
+function alive_(L) {
+  const was = L.map(s => [s, s.gone]), F_ = []; for (const [s, t] of was) { for (let k = s.fo, f; k && (f = D.folds[k]); k = f.up) if (f.gone === t) { F_.push([f, t]); f.gone = 0; M.touchFold(f); } s.gone = 0; M.touchStack(s); }
+  picks = null; if (!D.stacks.some(s => s.gone)) at_ = ''; keepSt(); desk(); later(L.flatMap(s => s.pages)); did(L.length > 1 ? `${L.length}개를 되살렸어요` : M.homeOf(L[0].fo) ? `폴더 "${foName(M.homeOf(L[0].fo))}"에 되살렸어요` : "책상에 되살렸어요", () => { was.forEach(([s, t]) => { s.gone = t; M.touchStack(s); }); F_.forEach(([f, t]) => { f.gone = t; M.touchFold(f); }); });
+}
+function askName(a, head, val, btn, fn) {
+  const inp = el('input', { type: 'text', value: val, 'aria-label': head, maxlength: 40, placeholder: val ? '' : '예: 건축구조', autocomplete: 'off', enterkeyhint: 'done' }), ok = () => { const v = inp.value.trim(); hidePop(); fn(v); };
+  inp.addEventListener('keydown', e => { if (e.isComposing) return; if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); ok(); } if (e.key === 'Escape') { e.stopPropagation(); hidePop(); } });
+  pop(a, [el('h2', {}, head), inp, el('button', { cls: 'main', on: { click: ok } }, btn)]); inp.focus(); inp.select();
+}
+function rename(k, a) {
+  const s = k[0] === 's' && stackOf(k.slice(2)), f = !s && D.folds[k.slice(2)], old = s ? s.title : f.n, set = v => { if (s) { s.title = v; s.bv = (s.bv || 0) + 1; M.touchStack(s); if (s === st) title(); } else { f.n = v; M.touchFold(f); } };
+  askName(a, '이름 바꾸기', old, '바꾸기', v => { if (!v || v === old) return; set(v); desk(); did(`"${v}"로 바꿨어요`, () => set(old)); });
+}
+function newFold(a, K, up = at_ === '*' ? '' : at_) {
+  askName(a, '새 폴더', '', K ? `만들고 ${K.length}개 넣기` : '만들기', v => { const f = M.mkFold(v || '새 폴더', up); if (K) { moveTo(K, f.id); const u = DU.pop(), g = () => { u(); f.gone = now(); M.touchFold(f); }; did(`폴더 "${f.n}"에 ${K.length}개를 넣었어요`, g); } else { desk(); did(`폴더 "${f.n}"을 만들었어요`, () => { f.gone = now(); M.touchFold(f); }); const i = $('piles').querySelector(`[data-fo="${f.id}"]`); i && i.scrollIntoView({ block: 'nearest' }); } });
+}
+/* 어느 폴더에 넣을지 고르기. 자기 안으로는 들어갈 수 없다 */
+function putPop(a, K) {
+  const no = new Set(K.filter(k => k[0] === 'f').flatMap(k => [k.slice(2), ...inside(k.slice(2)).f.map(f => f.id)])), at = new Set(); each_(K, s => at.add(M.homeOf(s.fo)), f => at.add(M.upOf(f))); const one = at.size === 1 ? [...at][0] : null, rows = [], F = folds().sort((x, y) => x.n.localeCompare(y.n, 'ko', { numeric: true }));
+  const row = (id, d) => rows.push(el('button', { cls: 'li to_', css: `padding-left:${d * 18}px`, disabled: one === id ? '' : undefined, on: { click: () => { hidePop(); $('desk').hidden ? (each_(K, s => setFo(s, id), f => setUp(f, id)), toast(id ? `폴더 "${foName(id)}"에 넣었어요` : '책상에 꺼냈어요')) : moveTo(K, id); } } }, el('span', {}, foName(id)), one === id ? el('small', {}, '지금 여기') : null)), walk = (id, d) => F.filter(f => M.upOf(f) === id && !no.has(f.id)).forEach(f => { row(f.id, d); walk(f.id, d + 1); });
+  row('', 0); walk('', 1); pop(a, [el('h2', {}, `${callOf(K)} 넣을 곳`), ...rows, el('button', { cls: 'li hot', on: { click: () => { if ($('desk').hidden) askName(a, '새 폴더', '', '만들고 넣기', v => { const f = M.mkFold(v || '새 폴더', ''); each_(K, s => setFo(s, f.id), () => { }); toast(`폴더 "${f.n}"에 넣었어요`); }); else newFold(a, K); } } }, '새 폴더 만들어 넣기')]);
+}
+/* 똑같은 것 하나 더. 쓴 것과 지난 기록까지 함께 */
+function dupe(s) {
+  const id = M.uid(), bare = o => o ? Object.fromEntries(Object.entries(o).filter(([k]) => k[0] !== '_')) : null, names = new Set(live_().map(x => x.title)), base_ = s.title.replace(/ 사본( \d+)?$/, ''); let n = 1, nm = base_ + ' 사본'; while (names.has(nm)) nm = `${base_} 사본 ${++n}`;
+  const pages = s.pages.map((p, i) => { const pid = p.id.startsWith(s.id + '-') ? id + p.id.slice(s.id.length) : M.uid(), re = k => k && k.startsWith(p.id) ? pid + k.slice(p.id.length) : k; return M.mkPage({ id: pid, w: p.w, h: p.h, kind: p.kind, scale: p.scale, name: p.name, auto: p.auto || 0, ord: i, base: bare(p.base), bm: p.bm || 0, hist: (p.hist || []).map(h => ({ until: h.until, base: bare(h.base) })), cloud: p.cloud, tm: p.tm, sheets: p.sheets.map(x => ({ ...x, id: re(x.id) })), S: p.S.map(x => M.mkStroke({ ...x, path: null, sh: re(x.sh), dev: M.dev })), N: p.N.map(x => ({ ...bare(x), sh: re(x.sh) })), dd: { ...p.dd }, tx: { ...p.tx }, ...(p.sr ? { sr: { ...p.sr } } : {}) }); });
+  const c = M.arrange(M.mkStack({ id, title: nm, pages, files: JSON.parse(JSON.stringify(s.files || {})), book: s.book ? { ...s.book } : null, fo: s.fo, fm: s.fo ? now() : 0 })); D.stacks.push(c); pages.forEach(p => (p.S.length || p.N.length || !p.auto || p.bm) && M.touchPage(p)); M.touchStack(c); later(pages); desk(); did(`"${nm}"을 만들었어요`, () => { c.gone = now(); M.touchStack(c); });
+}
+/* 길게 누르거나 오른쪽 누름 */
+function menu(k, a) {
+  const s = k[0] === 's' && stackOf(k.slice(2)), row = (t, f, sm, c) => el('button', { cls: 'li' + (c ? ' ' + c : ''), on: { click: () => { hidePop(); f(); } } }, t, sm ? el('small', {}, sm) : null); if (!s && !D.folds[k.slice(2)]) return;
+  if (at_ === '*') return pop(a, [el('h2', {}, s.title), row('되살리기', () => alive_([s])), row('여러 개 고르기', () => { picks = new Set([k]); desk(); })]);
+  pop(a, [el('h2', {}, s ? s.title : foName(k.slice(2))), row('이름 바꾸기', () => rename(k, a)), row('폴더에 넣기', () => putPop(a, [k]), foName(s ? M.homeOf(s.fo) : M.upOf(D.folds[k.slice(2)]))), s && !s.sample ? row('사본 만들기', () => dupe(s)) : null, row('여러 개 고르기', () => { picks = new Set([k]); desk(); }), row('지우기', () => del([k]), '', 'due')]);
+}
+function deskKey(e, k) {
+  const b = e.target.closest && e.target.closest('.pile[data-st],.pile[data-fo]'), id = b && keyOf_(b);
+  if (k === 'escape') { if (!$('pop').hidden) return hidePop(); if (picks) { picks = null; return desk(); } if (at_) return goF(at_ === '*' ? '' : M.upOf(D.folds[at_])); if (st && !st.gone && D.stacks.includes(st)) openStack(st); return; }
+  if (!id || at_ === '*') return; if (k === 'delete' || k === 'backspace') { e.preventDefault(); del(picks && picks.size ? [...picks] : [id]); } if (k === 'f2') { e.preventDefault(); rename(id, b); }
+}
+const keyOf_ = b => b.dataset.fo ? 'f:' + b.dataset.fo : 's:' + b.dataset.st;
+function desk() {
+  if (held_ && held_.on) { redrawn = true; return; } if (at_ && at_ !== '*') at_ = M.homeOf(at_); if (at_ === '*' && !D.stacks.some(s => s.gone)) at_ = '';
+  const P = $('piles'), z = APP.clientWidth < 760 ? .62 : 1, H = round(206 * z), bin = at_ === '*', keepY = P.scrollTop, F = folds(), all = live_(), by = SORT[LS.get('sort', 'seen')] || SORT.seen;
+  const list = bin ? D.stacks.filter(s => s.gone).sort((a, b) => b.gone - a.gone) : all.filter(s => M.homeOf(s.fo) === at_).sort(by[1]), boxes = bin ? [] : F.filter(f => M.upOf(f) === at_).map(f => { const q = inside(f.id, F, all); return { id: f.id, title: f.n, made: f.made, seen: max(f.made, ...q.s.map(s => s.seen)), q }; }).sort(by[1]);
+  if (picks) picks = new Set([...picks].filter(k => k[0] === 's' ? list.some(s => 's:' + s.id === k) : boxes.some(f => 'f:' + f.id === k)));
+  P.textContent = ''; P.className = picks ? 'sorting' : ''; P.append(deskHead(list, boxes));
+  if (!bin) {
+    const mk = el('div', { cls: 'pile make' }, el('div', { cls: 'tk' }, [...HY.pick.recent().slice(0, 3), 'more', 'img'].map(k => el('button', { cls: k === 'more' ? 'mr' : '', on: { click: () => k === 'img' ? $('fImg').click() : k === 'more' ? HY.pick.open('new') : (HY.pick.note(k), create(HY.pick.now(k), null, null, 210, 297, null, HY.pick.scaleOf(k))) } }, k.length > 4 && k !== 'more' || !['more', 'img'].includes(k) ? HY.pick.strip(k, 138, 38) : null, el('span', {}, k === 'img' ? '파일 열기' : k === 'more' ? '종이 고르기' : HY.paper.label(k).replace(/,.*/, '')), k === 'img' && el('small', {}, '캐드, PDF, 합격노트')))), el('strong', {}, '새 종이')); P.append(mk, el('button', { cls: 'pile nb', 'aria-label': '새 노트 만들기', on: { click: newBook } }, el('span', { cls: 'tk', css: `height:${H}px;width:${round(186 * z * 182 / 257) + 4}px` }, el('span', { cls: 'nbk', css: `width:${round(186 * z * 182 / 257)}px;height:${186 * z}px` }, el('i', {}, el('span', {}, '새 노트')))), el('strong', {}, '새 노트'), el('small', {}, '쓰면 다음 쪽이 저절로')));
+    if (!at_ && HY.hap && HY.hap.have) P.append(el('button', { cls: 'pile hapt', 'aria-label': '합격노트를 옆에 펴기', on: { click: () => HY.hap.open() } }, el('span', { cls: 'tk', css: `height:${H}px;width:${round(196 * z)}px`, html: `<svg viewBox="0 0 196 186" style="width:${196 * z}px;height:${186 * z}px" aria-hidden="true"><path d="M1 1h92v184H1zM103 1h92v184h-92z" fill="var(--sheet)" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M12 22h62M12 32h40" stroke="var(--ink)" stroke-width="3"/>${[56, 78, 100, 122].map(y => `<path d="M12.7 ${y - .3}h68.600v15h-68.600z" fill="none" stroke="var(--mut)" stroke-width="1.300"/>`).join('')}<path d="M95.500 82h5v22h-5z" fill="var(--ink)"/><path d="M114 22h40M114 60h30M114 80h36M114 100h26M114 120h32" stroke="var(--soft)" stroke-width="3"/><path d="M106.500 80c0-10 12-13 27-12s27 4 26 13-14 12-28 11-26-4-24-14 9-11 14-11" fill="none" stroke="#B92C1B" stroke-width="2.400" stroke-linecap="round"/></svg>` }), el('strong', {}, '합격노트'), el('small', {}, '옆에 펴고 종이에 풀기')));
+  }
+  const X_ = (k, nm, w, h) => bin ? null : el('button', { cls: 'x', 'aria-label': nm + ' 지우기', css: `left:${-15}px;top:${H - h - 15}px`, html: '<svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg>', on: { click: () => { const K = picks; del([k]); if (K && $('pop').hidden) { K.delete(k); picks = K; const T_ = $('toast').hidden; desk(); $('toast').hidden = T_; } } } });
+  const tick = (k, w, h) => picks ? el('span', { cls: 'ck' + (picks.has(k) ? ' on' : ''), css: `left:${w - 34}px;top:${H - h + 8}px`, html: '<svg viewBox="0 0 16 16"><path d="m3 8.500 3.500 3.500L13 4.500"/></svg>' }) : null;
+  const tap = (k, f) => e => { if (picks) { picks.has(k) ? picks.delete(k) : picks.add(k); return desk(); } f(e); };
+  for (const f of boxes) {
+    const w = round(184 * z), h = round(166 * z), k = 'f:' + f.id, L = f.q.s.slice().sort(SORT.seen[1]).slice(0, 3), tk = el('span', { cls: 'tk', css: `height:${H}px;width:${w}px` }), nm = f.q.s.reduce((n, s) => n + s.pages.reduce((n, p) => n + M.marks(p).filter(m => !m.done).length, 0), 0), bx = el('span', { cls: 'fd', css: `width:${w}px;height:${h}px`, html: '<svg viewBox="0 0 184 166" preserveAspectRatio="none" aria-hidden="true"><path class="bk" d="M1 165V7q0-4 4-4h54q3 0 5 2l9 12h106q4 0 4 4v144z"/></svg>' });
+    L.reverse().forEach((s, i) => { const p = s.pages[0], r = p.w / p.h, pw = round((r > 1 ? 78 : 56) * z), c = el('canvas', { css: `left:${round((L.length === 1 ? 20 : [14, 58, 104][3 - L.length + i] - (r > 1 ? 6 : 0)) * z)}px;top:${round((34 - [6, 2, 9][i % 3]) * z)}px` }); W.thumb(c, p, pw, { night: false }); bx.append(c); });
+    bx.append(el('span', { cls: 'fr' })); tk.append(bx); const t = tick(k, w, h); if (t) tk.append(t);
+    P.append(el('div', { cls: 'pile fo' + (picks && picks.has(k) ? ' on' : ''), 'data-fo': f.id }, el('button', { cls: 'op', 'aria-label': `폴더 ${f.title} ` + (picks ? '고르기' : '열기'), 'aria-pressed': picks ? String(picks.has(k)) : undefined, on: { click: tap(k, () => goF(f.id)) } }, tk, el('strong', { css: `max-width:${max(w, z < 1 ? 150 : 180)}px` }, f.title), el('small', {}, f.q.s.length ? `${f.q.s.length}개${nm ? `, 남은 것 ${nm}` : ''}` : '비어 있음')), X_(k, '폴더 ' + f.title, w, h)));
+  }
+  for (const s of list) {
+    const key = 's:' + s.id, bk = HY.book.is(s), p = s.pages[0], r = p.w / p.h, h = (r > 1 ? 156 : 186) * z, w = h * r, n = bk ? 3 : min(6, s.pages.slice(0, 8).reduce((a, q) => a + M.sheetsOf(q).length, 0) + min(8, s.pages.length) - 1), cv = el('canvas', { cls: 'im' }), ms = bin ? [] : s.pages.flatMap(q => M.marks(q)).filter(m => !m.done), tk = el('span', { cls: 'tk', css: `height:${H}px;width:${w + (n - 1) * 2.6 + (ms.length ? 20 : 2)}px` });
+    if (bk) tk.append(el('span', { cls: 'pb', css: `width:${w}px;height:${h}px;transform:translate(${min(9, 3 + s.pages.length / 14)}px,${-min(6, 2 + s.pages.length / 20)}px)` })); else for (let i = n - 1; i > 0; i--) tk.append(el('span', { cls: 'sh', css: `width:${w}px;height:${h}px;transform:translate(${i * 2.6}px,${-i * 2.6}px)` })); W.thumb(cv, p, w, { night: false }); tk.append(cv);
+    if (ms.length) tk.append(el('span', { cls: 'ix', css: `left:${w + (n - 1) * 2.6 + 1}px;bottom:auto;top:${H - h + (z < 1 ? 2 : 8)}px` }, ms.slice(0, z < 1 ? 4 : 6).map(m => el('i', { html: ICON[m.k] })))); const t = tick(key, w, h); if (t) tk.append(t);
+    const nm = bk ? `쓴 것 ${s.pages.filter(q => q._no && HY.book.inked(q)).length}쪽` : s.pages.length > 1 ? s.pages.length + '쪽' : (c => c > 1 ? `${c}장 겹침` : '한 장')(M.sheetsOf(p).length);
+    P.append(el('div', { cls: 'pile' + (picks && picks.has(key) ? ' on' : ''), 'data-st': s.id }, el('button', { cls: 'op', 'aria-label': s.title + (picks ? ' 고르기' : bin ? ' 되살리기' : ' 열기'), 'aria-pressed': picks ? String(picks.has(key)) : undefined, on: { click: tap(key, e => bin ? menu(key, e.currentTarget) : openStack(s, e.currentTarget.querySelector('.im'))) } }, tk, el('strong', { css: `max-width:${max(w, z < 1 ? 150 : 180)}px` }, s.title), el('small', {}, bin ? `${ago(s.gone)} 지움` : s.id === 'guide' ? nm : `${nm}, ${ago(s.seen)}`)), X_(key, s.title, w, h)));
+  }
+  if (at_ && !bin && !list.length && !boxes.length) P.append(el('p', { cls: 'none' }, '비어 있어요. 여기서 새로 만들거나, 책상에서 끌어다 넣으세요.'));
+  const gone = D.stacks.filter(s => s.gone); P.append(el('div', { id: 'deskfoot' }, el('button', { id: 'keep', on: { click: e => keepPop(e.currentTarget) } }), gone.length && !bin ? el('button', { on: { click: () => goF('*') } }, `지운 것 ${gone.length}개`) : null, HY.gd ? el('button', { on: { click: e => HY.share.paste(e.currentTarget) } }, '받은 링크 열기') : null, !FRESH && D.stacks.some(s => s.sample && !s.gone) ? el('span', {}, '필기는 보기용이에요') : null)); keepMark();
+  P.scrollTop = keepY; gather();
+}
+/* 맨 위 한 줄: 지금 어디인지, 그리고 정리 */
+function deskHead(list, boxes) {
+  const bin = at_ === '*', path = []; for (let k = bin ? '' : at_; k; k = M.upOf(D.folds[k])) path.unshift(k); const B = (t, f, c, dis) => el('button', { cls: c || '', disabled: dis ? '' : undefined, on: { click: e => f(e.currentTarget) } }, t);
+  if (picks) { const n = picks.size, K = [...picks], full = n === list.length + boxes.length; return el('div', { id: 'dh', cls: 'pk' }, el('b', {}, n ? `${n}개 고름` : bin ? '되살릴 것을 누르세요' : '고를 것을 누르세요'), el('span', { cls: 'sp' }), B(full ? '모두 풀기' : '모두', () => { picks = new Set(full ? [] : [...boxes.map(f => 'f:' + f.id), ...list.map(s => 's:' + s.id)]); desk(); }), bin ? B('되살리기', () => alive_(K.map(k => stackOf(k.slice(2)))), '', !n) : B('폴더에 넣기', a => putPop(a, K), '', !n), bin ? null : B('지우기', () => del(K), 'due', !n), B('끝', () => { picks = null; desk(); }, 'end')); }
+  const cr = [['', '책상'], ...path.map(k => [k, foName(k)]), ...(bin ? [['*', '지운 것']] : [])];
+  return el('div', { id: 'dh' }, el('nav', { 'aria-label': '지금 자리' }, cr.flatMap(([k, t], i) => i === cr.length - 1 ? [i ? el('i', {}) : null, el('b', {}, t)] : [i ? el('i', {}) : null, el('button', { 'data-to': k, on: { click: () => goF(k) } }, t)])), el('span', { cls: 'sp' }),
+    bin ? null : B('차례', a => pop(a, [el('h2', {}, '놓는 차례'), ...Object.entries(SORT).map(([k, [t]]) => el('button', { cls: 'li', on: { click: () => { LS.set('sort', k); hidePop(); desk(); } } }, t, LS.get('sort', 'seen') === k ? el('small', {}, '지금') : null))])), bin ? null : B('새 폴더', a => newFold(a)), list.length + boxes.length ? B(bin ? '고르기' : '정리', () => { picks = new Set(); hidePop(); desk(); }) : null);
+}
+/* ── 길게 누르기와 끌어다 넣기 ──
+   길게 누르면 할 일이 나오고, 그대로 끌면 옮긴다. 마우스는 바로 끌면 된다. 놓기 전에 어디로 가는지 글로 보여 준다 */
+(() => {
+  const P = $('piles'), own = e => { const b = e.target.closest && e.target.closest('.pile[data-st],.pile[data-fo]'); return b && !e.target.closest('.x') ? b : null; };
+  window.addEventListener('pointerdown', e => { popWas = !$('pop').hidden && !(e.target.closest && e.target.closest('#pop')); }, true);
+  const drop_ = () => { const h = held_; if (!h) return; clearTimeout(h.t); held_ = null; if (h.g) h.g.remove(); if (h.to) h.to.classList.remove('into'); h.b.classList.remove('up'); P.classList.remove('drag'); if (redrawn) { redrawn = false; desk(); } };
+  P.addEventListener('pointerdown', e => { const b = own(e); drop_(); if (!b || e.button || !e.isPrimary) return; const h = held_ = { b, k: keyOf_(b), x: e.clientX, y: e.clientY, id: e.pointerId, ms: e.pointerType === 'mouse', t: 0, on: false, g: null, to: null }; if (popWas) return; h.t = setTimeout(() => { if (held_ !== h) return; h.on = true; b.classList.add('up'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (x) { } if (!picks) menu(h.k, b); }, 430); });
+  const where = (h, x, y) => { const K = h.K, o = document.elementFromPoint(x, y), c = o && o.closest && o.closest('#dh [data-to]'), b = o && o.closest && o.closest('.pile[data-st],.pile[data-fo]'); if (c) return [c, c.dataset.to, `"${foName(c.dataset.to)}"로 꺼내기`]; if (!b || at_ === '*' || K.includes(keyOf_(b))) return null; if (b.dataset.fo) return [b, b.dataset.fo, `"${foName(b.dataset.fo)}"에 넣기`]; return K.every(k => k[0] === 's') ? [b, null, '새 폴더로 묶기'] : null; };
+  const move = e => {
+    const h = held_; if (!h || h.id !== e.pointerId) return; const far = Math.hypot(e.clientX - h.x, e.clientY - h.y);
+    if (!h.g) { if (far < (h.ms ? 6 : 10)) return; if (!h.on && !h.ms || at_ === '*') { clearTimeout(h.t); if (!h.on) held_ = null; return; } clearTimeout(h.t); h.on = true; hidePop(); h.K = picks && picks.has(h.k) ? [...picks] : [h.k]; try { P.setPointerCapture(h.id); } catch (x) { }
+      const src = h.b.querySelector('canvas'), g = h.g = el('div', { id: 'dgh' }); if (src) { const c = el('canvas', { width: src.width, height: src.height }), k = 96 / max(src.width, src.height); c.style.cssText = `width:${src.width * k}px;height:${src.height * k}px`; c.getContext('2d').drawImage(src, 0, 0); g.append(c); } g.append(h.lb = el('span', {})); APP.append(g); h.b.classList.add('up'); P.classList.add('drag'); }
+    const r = APP.getBoundingClientRect(), w = where(h, e.clientX, e.clientY); h.g.style.transform = `translate(${e.clientX - r.left + 10}px,${e.clientY - r.top + 8}px)`; if (e.clientX - r.left > r.width - 190) h.g.classList.add('l'); else h.g.classList.remove('l'); if (h.to !== (w && w[0])) { if (h.to) h.to.classList.remove('into'); h.to = w && w[0]; if (h.to) h.to.classList.add('into'); } h.w = w; h.lb.textContent = w ? w[2] : `${callOf(h.K)} 옮기는 중`; h.lb.className = w ? 'ok' : '';
+    const q = P.scrollHeight > P.clientHeight + 4 && getComputedStyle(P).overflowY !== 'visible' ? P : $('desk'), v = box(q); const y = e.clientY - r.top; h.sy = y < v.top + 60 ? -9 : y > v.bottom - 60 ? 9 : 0; if (h.sy && !h.roll) { const f = () => { if (held_ !== h || !h.sy) { h.roll = 0; return; } q.scrollTop += h.sy; h.roll = requestAnimationFrame(f); }; h.roll = requestAnimationFrame(f); }
+  };
+  P.addEventListener('pointermove', move);
+  const up = e => { const h = held_; if (!h || h.id !== e.pointerId) return; const w = h.w, K = h.K, on = h.on, g = h.g; if (on) gag = now() + 500; drop_(); if (!g || !w || e.type === 'pointercancel') return; if (w[1] !== null) moveTo(K, w[1]); else newFold($('piles').querySelector(`[data-st="${w[0].dataset.st}"]`) || $('dh'), [w[0], ...K].map(k => typeof k === 'string' ? k : keyOf_(k))); };
+  P.addEventListener('pointerup', up); P.addEventListener('pointercancel', up);
+  P.addEventListener('touchmove', e => { if (held_ && held_.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  P.addEventListener('click', e => { if (own(e) && (now() < gag || popWas)) { popWas = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  P.addEventListener('contextmenu', e => { const b = own(e); if (!b || e.pointerType && e.pointerType !== 'mouse' || picks) return; menu(keyOf_(b), b); });
+})();
 function gather() {
   const all = D.stacks.filter(s => !s.gone).flatMap(s => s.pages.flatMap(p => M.marks(p).map(m => Object.assign(m, { st: s })))), open = all.filter(m => !m.done).sort((a, b) => a.at - b.at), F = $('gf'); F.textContent = '';
   for (const [k, n] of [['all', '전부'], ['todo', '할 일'], ['ask', '물음'], ['star', '중요']]) F.append(el('button', { role: 'tab', cls: gf === k ? 'on' : '', 'aria-selected': gf === k, on: { click: () => { gf = k; gather(); } } }, `${n} ${k === 'all' ? open.length : open.filter(m => m.k === k).length}`));
-  const X = $('gl'), sc_ = X.scrollTop; X.textContent = ''; const W_ = max(180, X.clientWidth - 100 || 250), qq = plain($('q').value); $('qx').hidden = !qq; $('gf').hidden = !!qq;
+  const X = $('gl'), sc_ = X.scrollTop; X.textContent = ''; $('gather').classList.toggle('new', FRESH && !all.length); const W_ = max(180, X.clientWidth - 100 || 250), qq = plain($('q').value); $('qx').hidden = !qq; $('gf').hidden = !!qq;
   if (qq) return found(X, qq, W_);
   const row = m => { const a = el('canvas'), b = el('canvas'), n = dayNo(now()) - dayNo(m.at); W.inkImage(a, m.ink.concat(m.chk), 30, 40); const t = m.text; W.inkImage(b, t, 34, W_); return el('div', { cls: 'g' + (m.done ? ' done' : '') }, el('button', { cls: 'm', 'aria-label': m.k === 'star' ? '중요 표시' : m.done ? '끝냄 지우기' : '끝냄', on: { click: () => { if (m.k === 'star') return goMark(m); const o = toggle(m); if (m.pg === pg) push(o); gather(); const i = $('piles').querySelector(`[data-st="${m.st.id}"] canvas.im`); if (i) W.thumb(i, m.st.pages[0], i.offsetWidth - 2); toast(o && !m.done ? '원래 종이에도 ✓ 를 그었어요' : '다시 남은 것으로 돌렸어요', '무르기', () => { o.undo(); desk(); }); } } }, a), el('button', { cls: 'tx', 'aria-label': '쓴 자리로 가기', on: { click: () => goMark(m) } }, b), el('small', {}, m.st.title + ', ', n > 2 && !m.done && m.k !== 'star' ? el('b', {}, n + '일째 남아 있음') : ago(m.at))); };
+  const fs = firstSteps(); if (fs) X.append(fs);
   const li = open.filter(m => gf === 'all' || m.k === gf), dn = all.filter(m => m.done && (gf === 'all' || m.k === gf)); li.forEach(m => X.append(row(m)));
-  if (!li.length) X.append(el('p', {}, gf === 'todo' || gf === 'all' ? '남은 것이 없어요. 글 앞에 네모를 그리면 할 일이 되고 여기에 모여요.' : gf === 'ask' ? '물음표로 끝나는 줄을 쓰면 여기에 모여요.' : '별을 그리고 쓰면 여기에 모여요.'));
+  if (!li.length && !fs) X.append(el('p', {}, gf === 'todo' || gf === 'all' ? '남은 것이 없어요. 글 앞에 네모를 그리면 할 일이 되고 여기에 모여요.' : gf === 'ask' ? '물음표로 끝나는 줄을 쓰면 여기에 모여요.' : '별을 그리고 쓰면 여기에 모여요.'));
   if (dn.length) { X.append(el('button', { cls: 'more', on: { click: () => { showDone = !showDone; gather(); } } }, showDone ? '끝난 것 접기' : `끝난 것 ${dn.length}개 보기`)); if (showDone) dn.forEach(m => X.append(row(m))); } X.scrollTop = sc_;
 }
 /* 찾기: 손글씨를 글자로 읽어 두고, 결과는 내 글씨 그대로 보여 준다 */
 const plain = t => String(t || '').toLowerCase().replace(/[\s.,!?'"~:;()]/g, '');
 function found(X, q, w) {
   const all = D.stacks.filter(s => !s.gone).flatMap(s => s.pages.flatMap(p => M.lines(p).map(l => Object.assign(l, { st: s })))), hit = all.filter(l => l.t && plain(l.t).includes(q)).sort((a, b) => b.at - a.at), un = all.filter(l => l.t === undefined), nm = D.stacks.filter(s => !s.gone && plain(s.title).includes(q));
-  for (const s of nm) X.append(el('button', { cls: 'more', css: 'color:#17181A;font-weight:700;font-size:16px', on: { click: () => openStack(s) } }, s.title));
+  for (const s of nm) X.append(el('button', { cls: 'more', css: 'color:#17181A;font-weight:700;font-size:16px', on: { click: () => openStack(s) } }, s.title, M.homeOf(s.fo) && el('small', { css: 'color:var(--mut);font-weight:400;margin-left:8px' }, foName(M.homeOf(s.fo)))));
+  for (const f of folds().filter(f => plain(f.n).includes(q))) X.append(el('button', { cls: 'more', css: 'color:#17181A;font-weight:700;font-size:16px', on: { click: () => goF(f.id) } }, f.n, el('small', { css: 'color:var(--mut);font-weight:400;margin-left:8px' }, '폴더')));
   for (const l of hit) { const c = el('canvas'); W.inkImage(c, l.ss, 34, w + 44); X.append(el('div', { cls: 'g', css: 'grid-template-columns:1fr' }, el('button', { cls: 'tx', 'aria-label': l.t + ' 쓴 자리로 가기', on: { click: () => goMark({ pg: l.pg, b: l.b, text: [] }) } }, c), el('small', { css: 'grid-column:1' }, `${l.st.title}, ${ago(l.at)}`))); }
   const tx = D.stacks.filter(s => !s.gone).flatMap(s => s.pages.filter(p => !p.gone).flatMap(p => p.S.filter(b => b.k === 't' && b.t1 === 0 && plain(b.g).includes(q)).map(b => ({ b, p, s })))).sort((a, b) => b.b.t0 - a.b.t0).slice(0, 60);
   for (const { b, p, s } of tx) X.append(el('div', { cls: 'g', css: 'grid-template-columns:1fr' }, el('button', { cls: 'tx', css: 'text-align:left;font-size:16px;line-height:1.4', 'aria-label': b.g.slice(0, 40) + ' 쓴 자리로 가기', on: { click: () => goMark({ pg: p, b: b.b, text: [] }) } }, b.g.replace(/\s+/g, ' ').slice(0, 70)), el('small', { css: 'grid-column:1' }, `${s.title}, ${ago(b.t0)}`)));
-  const by = HY.link ? HY.link.found(X, q, w, new Set(hit.flatMap(l => l.ss))) : 0, no = !hit.length && !nm.length && !by && !tx.length ? el('p', {}, '읽어 둔 글씨 중에는 없어요.') : null; if (no) X.append(no); foundPdf(X, q, no);
+  const by = HY.link ? HY.link.found(X, q, w, new Set(hit.flatMap(l => l.ss))) : 0, no = !hit.length && !nm.length && !folds().some(f => plain(f.n).includes(q)) && !by && !tx.length ? el('p', {}, '읽어 둔 글씨 중에는 없어요.') : null; if (no) X.append(no); foundPdf(X, q, no);
   if (un.length) X.append(ai ? el('button', { cls: 'more', css: 'color:#1C4E8F;font-weight:700', on: { click: e => readLines(un, e.currentTarget) } }, `아직 안 읽은 글씨 ${un.length}줄 읽기`) : el('p', { css: 'font-size:14px' }, HY.home ? '손글씨는 아직 글자로 읽지 못해요. 종이 이름, 글 상자, PDF 글자, 이어 둔 곳의 이름을 찾아요.' : `새로 쓴 ${un.length}줄은 아직 글자로 읽지 않았어요. 이 페이지를 Claude 안에서 열면 읽어서 찾을 수 있어요.`));
 }
 /* PDF 안 글자. 처음 한 번만 읽어 두고, 다음부터는 바로 찾는다 */
@@ -602,7 +721,7 @@ async function readLines(un, b) {
   gather();
 }
 $('q').addEventListener('input', () => { clearTimeout(gather.t); gather.t = setTimeout(gather, 120); }); $('qx').onclick = () => { $('q').value = ''; gather(); };
-function create(kind, base, title_, w = 210, h = 297, more, scale) { const pgs = more || [M.mkPage({ kind, base: base || null, w, h, scale: scale || 0 })]; pgs.forEach(p => { if (!p.sheets.length) p.sheets.push(M.mkSheet({ name: '첫 장', type: base || more ? 'white' : 'direct', a: base || more ? .12 : 0, z: 1 })); }); const s = M.arrange(M.mkStack({ title: title_ || day(now()) + ' 종이', pages: pgs, m: now() })); D.stacks.push(s); pgs.forEach(p => M.touchPage(p)); M.touchStack(s); later(pgs); desk(); openStack(s, $('desk').querySelector(`[data-st="${s.id}"] .im`)); }
+function create(kind, base, title_, w = 210, h = 297, more, scale) { const pgs = more || [M.mkPage({ kind, base: base || null, w, h, scale: scale || 0 })]; pgs.forEach(p => { if (!p.sheets.length) p.sheets.push(M.mkSheet({ name: '첫 장', type: base || more ? 'white' : 'direct', a: base || more ? .12 : 0, z: 1 })); }); const s = M.arrange(M.mkStack({ title: title_ || day(now()) + ' 종이', pages: pgs, m: now() })); putNew(s); pgs.forEach(p => M.touchPage(p)); M.touchStack(s); later(pgs); desk(); openStack(s, $('desk').querySelector(`[data-st="${s.id}"] .im`)); }
 
 /* 사진 · PDF를 밑그림으로 */
 async function putImage(blob, name) { const key = M.uid(), bm = await loadImg(blob); W.img.set(key, bm.im); await M.kv.put('im:' + key, blob); const r = bm.w / bm.h, w = r > 1 ? 297 : 210, h = r > 1 ? 210 : 297, iw = min(w, h * r), ih = iw / r; return M.mkPage({ kind: 'plain', w: round(iw), h: round(ih), bm: now(), base: { type: 'img', key, x: 0, y: 0, w: round(iw), h: round(ih) } }); }
@@ -627,7 +746,7 @@ async function takePdf(list, to, after) {
     if (after) { Object.assign(after._st.files, fileRec(r)); slip(r.pages.map((_, i) => pdfPg(r, i + 1)), after); n += r.n; continue; }
     /* 이름과 크기(종이)가 같고 쪽수도 비슷하면 고쳐서 다시 뽑은 도면이다. 필기는 두고 밑그림만 새 판으로 */
     const prev = f.anew ? null : has(q => q.name === f.name && abs(q.n - r.n) <= max(1, q.n * .2)), k0 = prev && Object.keys(prev.files).filter(k => prev.files[k].name === f.name && prev.pages.some(p => p.base && p.base.key === k)).pop(), p0 = k0 && prev.pages.find(p => p.base && p.base.key === k0); if (p0 && abs(p0.w - r.pages[0].w) < 2 && abs(p0.h - r.pages[0].h) < 2 && prev.pages.some(p => p.S.length)) { redraw(prev, k0, r, f); return; }
-    const s = M.arrange(M.mkStack({ title: stem(f.name || 'PDF'), files: fileRec(r), pages: r.pages.map((_, i) => pdfPg(r, i + 1)), m: now() })); D.stacks.push(s); M.touchStack(s); later(s.pages); first = first || s; n += r.n;
+    const s = M.arrange(M.mkStack({ title: stem(f.name || 'PDF'), files: fileRec(r), pages: r.pages.map((_, i) => pdfPg(r, i + 1)), m: now() })); putNew(s); M.touchStack(s); later(s.pages); first = first || s; n += r.n;
   }
   if (to || after) { if (after) toast(`${n}쪽을 끼웠어요`, '무르기', undo); return; } if (got && !first) return; desk(); if (!first) return; if (list.length > 1) { if (open_) toDesk(); return toast(`PDF ${list.length}개를 책상에 폈어요`); }
   if (st !== first || !$('desk').hidden) openStack(first, $('desk').querySelector(`[data-st="${first.id}"] .im`)); if (old) toast('이미 펴 둔 PDF예요. 필기도 그대로 있어요', '새로 펴기', () => { const f = old.f; Object.defineProperty(f, 'anew', { value: true, configurable: true }); take([f]); });
@@ -703,7 +822,7 @@ const line_ = (k, go, big) => { if (!SEND.some(q => q.k === k)) SEND.push({ k, g
 const kept_ = a => a && !(HY.gd && HY.gd.S.synced && !HY.gd.S.lost && !HY.gd.here(a));
 function later(pages) {
   for (const p of pages) for (const b of [p.base, ...(p.hist || []).map(h => h.base)]) if (b && (b.type === 'img' || b.type === 'cad') && !kept_(b.asset) && !b.seed) line_(b.key, async () => { const s = p._st, a = await up_(b.key, `${s ? s.title : '종이'} ${b.type === 'cad' ? '도면' : '사진'}`, b.type === 'cad' ? v => new Blob([JSON.stringify({ ...v, P: undefined })], { type: 'application/json' }) : null); if (a && a !== b.asset) { b.asset = a; p.bm = max(now(), (p.bm || 0) + 1); M.touchPage(p); } });
-  for (const s of new Set(pages.map(p => p._st).filter(Boolean))) for (const k in s.files || {}) { const f = s.files[k], one = s.pages.find(p => p.base && p.base.key === k && p.base.n === 1);
+  for (const s of new Set(pages.map(p => p._st).filter(Boolean))) for (const k in s.files || {}) { if (s.files[k].site) continue; const f = s.files[k], one = s.pages.find(p => p.base && p.base.key === k && p.base.n === 1);
     if (one && !f.cover && !f.lock) line_('c:' + k, async () => { const v = await HY.pdf.sharp(one.base, one.w, one.h, 520 / max(one.w, one.h)); if (!v) return; const b = await new Promise(r => { const c = document.createElement('canvas'), z = 520 / max(v.cv.width, v.cv.height); c.width = round(v.cv.width * z); c.height = round(v.cv.height * z); c.getContext('2d').drawImage(v.cv, 0, 0, c.width, c.height); if (!v.keep) v.cv.width = v.cv.height = 0; c.toBlob(r, 'image/jpeg', .82); }), a = await HY.files.put(b, '표지 ' + (f.name || ''), 'c'); if (a) { f.cover = a; M.touchStack(s); } });
     if (!kept_(f.asset) && !f.big) line_(k, async () => { const a = await up_(k, f.name); if (a && a !== f.asset) { f.asset = a; M.touchStack(s); } }, () => { f.big = 1; M.touchStack(s); }); }
   pump();
@@ -856,7 +975,31 @@ async function backup(one) {
   try { const z = await HY.keep.pack(L_, (i, n) => { if (n > 8) toast(`백업에 담는 중이에요 ${i}/${n}`); }); await save((one ? fileName('_백업') : `hy note_백업_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`) + '.zip', z); if (z.miss) toast(`백업을 받았어요. 파일 ${z.miss}개는 아직 이 기기에 없어서 빠졌어요`); } catch (e) { console.error(e); toast('백업이 너무 커요. 종이를 하나씩 열어 "보내기"에서 따로 받아 주세요'); }
 }
 /* 백업에 있는 것은 치웠던 것이어도 되살린다 */
+/* ── 처음 쓰는 사람 ──
+   나눠 쓰는 판은 빈 책상에서 시작한다. 할 일 목록 자리에 첫걸음을 놓고, 해 보면 저절로 체크된다. 설명서는 앱에 딸려 와서 늘 최신이다 */
+const FRESH = !!document.querySelector('meta[name="hy:fresh"]') && !LS.get('demo', 0), GUIDE = ((document.querySelector('meta[name="hy:guide"]') || {}).content || '').split('|');
+const own_ = () => live_().filter(s => !s.sample);
+function guide() {
+  const [v, n, size] = GUIDE; if (!v) return null; const key = 'guide-' + v, t = Date.UTC(2026, 11, 26); return M.arrange(M.mkStack({ id: 'guide', title: 'hy note 사용설명서', sample: 1, made: t, seen: t, files: { [key]: { name: 'hy note 사용설명서.pdf', size: +size, n: +n, site: 'guide/manual.pdf', face: 'guide/cover.jpg' } },
+    pages: Array.from({ length: +n }, (_, i) => M.lay(M.mkPage({ id: 'guide-' + (i + 1), kind: 'plain', w: 210, h: 297, auto: 2, ord: i, base: { type: 'pdf', key, n: i + 1, x: 0, y: 0, w: 210, h: 297 } }), t)) }));
+}
+/* 설명서가 새로 나오면 쓴 것은 그대로 두고 바탕만 새것으로 */
+async function tidyGuide() { const g = D.stacks.find(s => s.id === 'guide'), key = 'guide-' + GUIDE[0]; if (!g) return; for (const p of M.every(g)) if (p.base && p.base.key !== key) { if (p.S.some(s => !s.t1)) p.base = null; else p.gone = p.gone || 1; } M.arrange(g); for (const k in g.files) if (k !== key) delete g.files[k]; for (const q of ['im:', 'th:', 'tx:']) for (const k of await M.kv.keys(q + 'guide-')) if (!k.startsWith(q + key)) await M.kv.del(k); }
+function openGuide() { let g = D.stacks.find(s => s.id === 'guide'); if (!g) D.stacks.push(g = D.seed.get('guide')); if (g.gone) { g.gone = 0; M.touchStack(g); } openStack(g); }
+const STEP = {
+  note: ['새 노트 만들기', '펜으로 바로 써 보세요', () => newBook(), () => own_().some(s => s.pages.some(p => p.S.some(q => !q.t1)))],
+  mark: ['할 일 적기', '네모를 그리고 옆에 쓰면 여기에 모여요', () => { const s = own_().sort(SORT.seen[1])[0]; if (!s) return newBook(); openStack(s); setTimeout(() => toast('네모를 하나 그리고 그 옆에 할 일을 써 보세요'), 900); }, () => own_().some(s => s.pages.some(p => M.marks(p).length))],
+  pdf: ['강의 자료 펴기', 'PDF, 사진, 도면 위에 써요', () => $('fImg').click(), () => own_().some(s => Object.keys(s.files || {}).length || s.pages.some(p => p.base))],
+  hap: ['합격노트와 나란히 놓기', '문제는 저쪽, 풀이는 이쪽', () => HY.hap.open(), () => HY.hap && HY.hap.on, () => HY.hap && HY.hap.have],
+  drive: ['구글 드라이브에 잇기', '다른 기기에서도 이어 쓰고 지워지지 않아요', () => HY.acct.login(), () => HY.acct && HY.acct.me, () => HY.acct && HY.acct.login],
+  fold: ['폴더로 묶기', '종이를 길게 눌러 끌어다 넣으세요', () => newFold($('dh')), () => folds().length]
+};
+function firstSteps() {
+  if (!FRESH) return null; const w = LS.get('steps', {}); if (w.off) return null; let ch = false; const L = Object.entries(STEP).filter(([, s]) => !s[4] || s[4]()); for (const [k, s] of L) if (!w[k] && s[3]()) { w[k] = 1; ch = true; } if (L.every(([k]) => w[k])) { w.off = 1; ch = true; } if (ch) LS.set('steps', w); if (w.off) return null;
+  return el('div', { cls: 'steps' }, el('h2', {}, '첫걸음', el('button', { on: { click: () => { w.off = 1; LS.set('steps', w); gather(); toast('사용설명서는 책상에 있어요'); } } }, '그만 보기')), L.map(([k, [t, d, f]]) => el('button', { cls: 'sp1' + (w[k] ? ' done' : ''), 'aria-label': t + (w[k] ? ' 해 봤어요' : ''), on: { click: () => f() } }, el('i', { html: '<svg viewBox="0 0 26 26" aria-hidden="true"><path class="q" d="M4.500 5.200c5-.9 11-.8 16.800-.4.7 5.200.6 10.600.2 16.200-5.600.7-11.200.6-16.700.2-.6-5.200-.7-10.600-.3-16z"/><path class="v" d="M7.500 13.500c1.800 1.900 3 3.600 4.200 5.700C14.500 13 18 7.500 24 2.500"/></svg>' }), el('b', {}, t), el('small', {}, d))));
+}
 function restore(o, say_ = true) {
+  M.mergeFolds(o.folds); for (const { s } of o.stacks) for (let k = s.fo, f; k && (f = D.folds[k]); k = f.up) { const b = (o.folds || {})[k]; if (f.gone && b && !b.gone) f.gone = 0; M.touchFold(f); }
   for (const { s, p } of o.stacks) { const k = M.mergeStack(s), t = now(), R_ = new Map((s.pages || []).map(q => [q.id, q])); if (k.gone && !s.gone) { k.gone = 0; k.m = max(t, (k.m || 0) + 1); } for (const g of M.every(k)) { const q = R_.get(g.id); if (g.gone && q && !q.gone) { g.gone = 0; g.gm = max(t, (g.gm || 0) + 1); } if (p[g.id]) { const had = new Set(g.S.map(x => x.id)); M.mergePage(g, p[g.id]); g.S.forEach(x => { if (!had.has(x.id)) x.dev = M.dev; }); M.touchPage(g); } } M.arrange(k); M.touchStack(k); k.bv = (k.bv || 0) + 1; }
   if (!$('desk').hidden) desk(); else { act(); edge(); title(); req(); } loadBases(); later(D.stacks.flatMap(s => s.pages)); if (say_) $('desk').hidden ? toast(`종이 ${o.stacks.length}묶음을 되살렸어요`, '책상 보기', () => toDesk()) : toast(`종이 ${o.stacks.length}묶음을 되살렸어요`);
 }
@@ -878,7 +1021,7 @@ new MutationObserver(() => { if (st) { edge(); req(); } }).observe(document.docu
   if (HY.gd) HY.gd.S.onmissing = () => setTimeout(() => later(D.stacks.filter(s => !s.gone).flatMap(s => s.pages)), 500 + Math.random() * 6000);   // 드라이브에서 지운 파일은 가지고 있는 기기가 다시 올린다
   if (HY.gd) HY.gd.S.onprog = (k, n) => { Object.assign(HY.keep.got, { k, n }); keepMark(); };
   if (HY.acct) await HY.acct.boot().catch(() => { });
-  D.stacks = HY.buildSample(hand, plan, quiz, note); await M.loadLocal().catch(() => { }); const last = LS.get('last', 'sA'); size(); document.body.classList.toggle('lefty', T.left); openStack(D.stacks.find(s => s.id === last && !s.gone) || D.stacks.find(s => !s.gone)); loadBases();
+  const seeds = HY.buildSample(hand, plan, quiz, note), gd_ = guide(); D.stacks = FRESH ? [] : seeds; if (FRESH) seeds.forEach(s => D.seed.set(s.id, s)); if (gd_) D.stacks.push(gd_); await M.loadLocal().catch(() => { }); if (gd_) await tidyGuide().catch(() => { }); const last = LS.get('last', 'sA'); size(); document.body.classList.toggle('lefty', T.left); { const s = D.stacks.find(s => s.id === last && !s.gone) || own_().sort(SORT.seen[1])[0] || (FRESH ? null : live_()[0]); openStack(s || D.seed.get('sD') || D.stacks[0]); if (!s) { desk(); $('desk').hidden = false; } } loadBases();
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load(`500 16px "Pretendard Variable"`, '가나다 m'), document.fonts.load(`700 16px "Pretendard Variable"`, '벽돌')]).then(() => { HY.quiz.clear(); D.stacks.forEach(s => s.bv = (s.bv || 0) + 1); edge(); title(); req(); }).catch(() => { });
   M.S.onchange = () => { loadBases(); if (!$('desk').hidden) desk(); else { st.bv = (st.bv || 0) + 1; if (st.pages[pi] !== pg) { const i = st.pages.indexOf(pg); setPage(i >= 0 ? i : max(0, min(pi, st.pages.length - 1))); } act(); edge(); title(); req(); } }; M.S.eye = () => { const L_ = []; if (st && $('desk').hidden) each(p => L_.push(p.id)); return L_; }; let ks = ''; M.S.onstate = s => { keepMark(); if (s === ks) return; ks = s; if (s === 'none' || s === 'full') toast(HY.keep.now().d); if (s === 'cloud') pump(); }; keepMark(); if (HY.acct) await HY.acct.carry(o => restore(o, false)).catch(() => { });
   M.connect().then(() => { if (M.S.cloud) later(D.stacks.filter(s => !s.gone).flatMap(s => s.pages)); }).catch(() => { });

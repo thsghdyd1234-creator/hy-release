@@ -42,9 +42,9 @@ const slot = async () => { if (WIN.n < 0) { let n = 0; while (n < 40 && !await g
 const own_ = k => WIN.n > 0 ? k + ':' + WIN.n : k, solo = fn => hasL ? navigator.locks.request('hy-put:' + kv.name, fn) : fn();
 const putPg = pg => WIN.mate ? solo(async () => { const r = await kv.get('pg:' + pg.id); if (r && mergePage(pg, r)) WIN.new = true; return kv.put('pg:' + pg.id, packPage(pg)); }) : kv.put('pg:' + pg.id, packPage(pg));
 const putSt = st => WIN.mate ? solo(async () => { const r = await kv.get('st:' + st.id); if (r) mergeStack(r); return kv.put('st:' + st.id, packStack(st)); }) : kv.put('st:' + st.id, packStack(st));
-const told = (pg, st) => { if (WIN.ch && (pg.length || st.length)) WIN.ch.postMessage({ pg, st }); if (WIN.new) { WIN.new = false; S.onchange && S.onchange(); } };
+const told = (pg, st, fo) => { if (WIN.ch && (pg.length || st.length || fo)) WIN.ch.postMessage({ pg, st, fo }); if (WIN.new) { WIN.new = false; S.onchange && S.onchange(); } };
 async function hear(m) {
-  let any = false; for (const id of m.st) { const r = await kv.get('st:' + id); if (r) { mergeStack(r); any = true; } }
+  let any = !!m.fo && mergeFolds(await kv.get('fold')); for (const id of m.st) { const r = await kv.get('st:' + id); if (r) { mergeStack(r); any = true; } }
   const P = allPages(); for (const id of m.pg) { const pg = P.get(id), r = pg && await kv.get('pg:' + id); if (r && mergePage(pg, r)) any = true; } if (any && S.onchange) S.onchange();
 }
 function chat() { if (WIN.ch || typeof BroadcastChannel !== 'function') return; WIN.ch = new BroadcastChannel('hy:' + kv.name); WIN.ch.onmessage = e => { const m = e.data; WIN.mate = true; if (m.bye) return m.bye === 1 ? flushLocal().finally(() => location.reload()) : location.reload(); if (m.hi) WIN.ch.postMessage({ yo: 1 }); if (m.pg) hear(m).catch(() => { }); }; WIN.ch.postMessage({ hi: 1 }); }
@@ -56,14 +56,20 @@ async function adopt() {
 }
 
 /* ── 모형 ── */
-const D = { stacks: [] };
+const D = { stacks: [], folds: {}, seed: new Map() };   // seed: 보기용 종이. 손댄 적이 있는 것만 책상에 나온다
 function mkStroke(o) { const s = Object.assign({ id: uid(), k: 'p', c: '#17181A', w: .45, t0: now(), du: 0, t1: 0, dev }, o); s.b = bboxOf(s.P, s.w / 2); s.path = null; return s; }
 function mkSheet(o) { return Object.assign({ id: uid(), name: '', t: now(), type: 'white', a: .4, z: 0, off: false, gone: 0, m: 0 }, o); }
 function mkPage(o) { return Object.assign({ id: uid(), w: 210, h: 297, kind: 'grid', scale: 0, base: null, sheets: [], S: [], N: [], dd: {}, tx: {}, rev: 0 }, o); }
 /* PDF 쪽과 노트 속지는 첫 장이 쪽 번호에서 저절로 정해진다(auto 1 = 종이에 바로, 2 = 원본 위에 얹은 한 장).
    그래서 손대기 전에는 쪽 기록을 따로 만들지 않아도 어느 기기에서나 같은 종이가 된다. 천 쪽짜리 PDF도 묶음 기록 하나면 된다 */
 const lay = (pg, t) => { if (pg.auto && !pg.sheets.length) pg.sheets.push(mkSheet({ id: pg.id + 'a', name: '첫 장', type: pg.auto === 2 ? 'white' : 'direct', a: 0, z: 1, t: t || 0 })); return pg; };
-function mkStack(o) { return Object.assign({ id: uid(), title: '새 종이', pages: [], files: {}, book: null, made: now(), seen: now(), gone: 0, m: 0 }, o); }
+function mkStack(o) { return Object.assign({ id: uid(), title: '새 종이', pages: [], files: {}, book: null, made: now(), seen: now(), gone: 0, m: 0, fo: '', fm: 0 }, o); }
+/* 폴더. 묶음은 자기가 든 폴더의 번호(fo)와 옮긴 시각(fm)만 안다. 폴더를 없애도 안의 것은 건드리지 않고, 한 칸 위에 있는 것으로 친다 */
+const upOf = f => { const seen = [f.id]; for (let k = f.up; k;) { const q = D.folds[k]; if (!q) return ''; if (k === f.id) return f.id === seen.slice().sort()[0] ? '' : homeOf(f.up); if (seen.includes(k)) break; seen.push(k); k = q.up; } return homeOf(f.up); };   // 두 기기에서 서로를 서로에게 넣었으면 하나를 밖으로 꺼낸다
+const homeOf = id => { for (let n = 0; id && n < 60; n++) { const f = D.folds[id]; if (!f) return ''; if (!f.gone) return id; id = f.up; } return ''; };
+function mergeFolds(r) { let ch = false; for (const id in r || {}) { const v = r[id], c = D.folds[id]; if (!c || (v.m || 0) > (c.m || 0)) { D.folds[id] = { ...v, id }; ch = true; } } return ch; }
+function touchFold(f) { f.m = Math.max(now(), (f.m || 0) + 1); foN++; Q.fo = true; mark('f'); arm(); } let foN = 0;
+function mkFold(n, up) { const f = { id: uid(), n, up: up || '', made: now(), gone: 0, m: 0 }; D.folds[f.id] = f; touchFold(f); return f; }
 /* 쪽의 순서(ord)와 치운 쪽(gone). 치워도 지우지 않고 hid 에 둔다. 두 기기에서 따로 고치면 나중에 고친 쪽이 이긴다 */
 const every = st => st.hid && st.hid.length ? st.pages.concat(st.hid) : st.pages;
 function arrange(st) { const a = every(st); let n = a.reduce((m, p) => p.ord === undefined ? m : Math.max(m, p.ord), -1); a.forEach(p => { p._st = st; if (p.ord === undefined) p.ord = ++n; }); st.pages = a.filter(p => !p.gone).sort((x, y) => x.ord - y.ord || (x.id < y.id ? -1 : 1)); st.hid = a.filter(p => p.gone); if (!st.pages.length && st.hid.length) { const p = st.hid.shift(); p.gone = 0; st.pages.push(p); } st.pages.forEach((p, i) => p._no = i); st.av = (st.av || 0) + 1; return st; }
@@ -119,7 +125,7 @@ const packPg = p => {
   if (b) { if (b.type === 'pdf' && b.tone === undefined) o.pdf = [b.key, b.n]; else o.base = b.type === 'q' ? { type: 'q', n: b.n, w: b.w, from: b.from, q: { id: b.q.id, exam: b.q.exam, subject: b.q.subject, stem: '문제를 불러오는 중이에요' } } : packBase(b); } if (p.tm) o.tm = p.tm; return o; // 문제 글은 쪽 기록에 — 묶음 기록 하나가 너무 커지지 않게
 };
 const openPg = (p, t) => lay(mkPage({ id: p.id, w: p.w, h: p.h, kind: p.kind || 'plain', scale: p.scale || 0, name: p.name || '', base: p.pdf ? { type: 'pdf', key: p.pdf[0], n: p.pdf[1], x: 0, y: 0, w: p.w, h: p.h } : p.base || null, auto: p.auto || 0, rev: 0, ord: p.ord, om: p.om || 0, gone: p.gone || 0, gm: p.gm || 0, ...(p.src ? { src: p.src } : {}), ...(p.tm ? { tm: p.tm } : {}) }), t);
-const packStack = st => ({ id: st.id, title: st.title, made: st.made, seen: st.seen, gone: st.gone, m: st.m, sample: st.sample || 0, rv: 1, files: st.files && Object.keys(st.files).length ? st.files : undefined, book: st.book || undefined, src: st.src || undefined, from: st.from || undefined, subs: st.subs || undefined, pages: every(arrange(st)).map(packPg) });
+const packStack = st => ({ id: st.id, title: st.title, made: st.made, seen: st.seen, gone: st.gone, m: st.m, sample: st.sample || 0, rv: 1, files: st.files && Object.keys(st.files).length ? st.files : undefined, book: st.book || undefined, src: st.src || undefined, from: st.from || undefined, subs: st.subs || undefined, fo: st.fo || undefined, fm: st.fm || undefined, pages: every(arrange(st)).map(packPg) });
 
 /* 다른 곳에서 온 기록을 합치기 — 획은 합집합, 지움은 나중 것, 장은 나중에 고친 것 */
 function mergePage(pg, r) {
@@ -138,9 +144,10 @@ function mergePage(pg, r) {
   return ch;
 }
 function mergeStack(r) {
-  let st = D.stacks.find(s => s.id === r.id); const newer = st && (r.m || 0) > (st.m || 0);
+  let st = D.stacks.find(s => s.id === r.id); if (!st && D.seed.has(r.id)) D.stacks.push(st = D.seed.get(r.id)); const newer = st && (r.m || 0) > (st.m || 0);
   if (!st) { st = mkStack({ id: r.id, title: r.title, made: r.made, seen: r.seen, gone: r.gone, m: r.m, sample: r.sample || 0, book: r.book || null, pages: [] }); D.stacks.push(st); }
   else { if ((r.m || 0) > (st.m || 0)) { st.title = r.title; st.gone = r.gone; st.m = r.m; if (r.book) st.book = r.book; } st.seen = Math.max(st.seen, r.seen || 0); }
+  if ((r.fm || 0) > (st.fm || 0)) { st.fo = r.fo || ''; st.fm = r.fm; }
   if (r.src && !st.src) st.src = r.src; if (r.from && !st.from) st.from = r.from; for (const k in r.subs || {}) { const c = (st.subs = st.subs || {})[k]; if (!c || r.subs[k].t > c.t) st.subs[k] = r.subs[k]; }   // 받은 종이
   for (const k in r.files || {}) { const c = st.files[k], n = r.files[k]; if (!c) st.files[k] = { ...n }; else for (const q in n) if (!c[q]) c[q] = n[q]; }
   const has = new Map(every(st).map(p => [p.id, p]));
@@ -149,7 +156,7 @@ function mergeStack(r) {
 }
 /* 내 것이 계정에 적힌 묶음보다 앞서 있나 (앞서 있으면 올려야 다른 기기가 안다) */
 function ahead(st, r) {
-  if ((st.m || 0) > (r.m || 0)) return true; const o = new Map((r.pages || []).map(p => [p.id, p])), F = r.files || {};
+  if ((st.m || 0) > (r.m || 0) || (st.fm || 0) > (r.fm || 0)) return true; const o = new Map((r.pages || []).map(p => [p.id, p])), F = r.files || {};
   for (const k in st.files) if (!F[k] || st.files[k].asset && !F[k].asset || st.files[k].cover && !F[k].cover) return true;
   return every(st).some(p => { const q = o.get(p.id); return !q || (p.gm || 0) > (q.gm || 0) || (p.om || 0) > (q.om || 0); });
 }
@@ -173,15 +180,16 @@ function arm() {
 }
 const later2 = ms => { clearTimeout(t2); t2 = setTimeout(flushCloud, ms); };
 async function flushLocal() {
-  const a = [...Q.st], b = [...Q.pg]; Q.st.clear(); Q.pg.clear(); if (Q.up) { Q.up = false; await kv.put(own_('up'), { ids: [...up] }); }   // 이름표를 먼저 — 도중에 꺼져도 '못 올린 것'이 '올린 것'이 되지 않게
-  for (const pg of b) await putPg(pg); for (const st of a) await putSt(st); told(b.map(p => p.id), a.map(s => s.id)); tell();
+  const a = [...Q.st], b = [...Q.pg], fo = Q.fo; Q.st.clear(); Q.pg.clear(); Q.fo = false; if (Q.up) { Q.up = false; await kv.put(own_('up'), { ids: [...up] }); }   // 이름표를 먼저 — 도중에 꺼져도 '못 올린 것'이 '올린 것'이 되지 않게
+  if (fo) await putFo(); for (const pg of b) await putPg(pg); for (const st of a) await putSt(st); told(b.map(p => p.id), a.map(s => s.id), fo); tell();
 }
+const putFo = () => WIN.mate ? solo(async () => { mergeFolds(await kv.get('fold')); return kv.put('fold', D.folds); }) : kv.put('fold', D.folds);
 const allPages = () => { const m = new Map(); for (const s of D.stacks) for (const p of every(s)) m.set(p.id, p); return m; };
 async function flushCloud() {
   if (!S.cloud || busy) return; busy = true; since = 0; clearTimeout(t2); let bad = null; const P = allPages(), done = [];   // 쪽, 시각, 묶음이 모두 닿은 뒤에야 이름표를 뗀다. 도중에 끊기면 처음부터 다시 올린다
   try {
     for (const k of [...up]) if (k[0] === 'p') { const pg = P.get(k.slice(1)); if (!pg) { up.delete(k); continue; } const r = await S.cloud.pushPage(pg); done.push(() => pg.rev === r && up.delete(k)); part = done.length; tell(); }
-    await S.cloud.pushRev();
+    await S.cloud.pushRev(); if (up.has('f')) { const n = foN; await S.cloud.pushFolds(); done.push(() => foN === n && up.delete('f')); }
     for (const k of [...up]) if (k[0] === 'k') { const st = D.stacks.find(s => s.id === k.slice(1)); if (!st) { up.delete(k); continue; } const n = st._n; await S.cloud.pushStack(st); done.push(() => st._n === n && up.delete(k)); }
     if (S.cloud.commit) await S.cloud.commit(); done.forEach(f => f());
   } catch (e) { bad = e || {}; }
@@ -217,6 +225,7 @@ async function connect(c = HY.cloud || window.claude) {   // c 는 보관하는 
   };
   S.cloud = {
     commit: c.commit,
+    pushFolds: () => put(stC.doc('fo-' + dev), 'fo', { j: JSON.stringify(D.folds) }),
     async pushStack(st) { const j = JSON.stringify(packStack(st)); seen.set('st-' + st.id, hash(j)); await put(stC.doc('st-' + st.id), 'st' + st.id, { j, m: st.m || 0, rev: every(st).reduce((m, p) => Math.max(m, p.rev || 0), 0) }); },
     async pushPage(pg) {
       const k = pg.id, my = RV.get(dev); if (my && my[k] > ((got[dev] || {})[k] || 0)) await pull(pg);        // 내 이름으로 이미 적힌 것이 있으면 먼저 합친다
@@ -239,7 +248,9 @@ async function connect(c = HY.cloud || window.claude) {   // c 는 보관하는 
   };
   let first = true, docs = [], again = 0, chain = Promise.resolve(), tries = 0;
   const take = async cached => {
-    let any = false; const D_ = docs, old = {};
+    let any = false; const D_ = docs, old = {}, FO = {};
+    for (const d of D_) if (d.id.startsWith('fo-')) { const v = d.data(), r = JSON.parse(v.j), h = hash(v.j); for (const k in r) FO[k] = Math.max(FO[k] || 0, r[k].m || 0); if (seen.get(d.id) !== h) { seen.set(d.id, h); if (mergeFolds(r)) { any = true; await putFo(); } } }
+    if (!cached && Object.keys(D.folds).some(k => D.folds[k].m > (FO[k] || 0))) mark('f');
     for (const d of D_) if (d.id.startsWith('rv-')) { const n = d.id.slice(3).split('.')[0], j = JSON.parse(d.data().j); RV.set(n, Object.assign(RV.get(n) || {}, j)); }
     for (const [k, v] of Object.entries(RV.get(dev) || {})) if (!(mine[k] >= v)) mine[k] = v;
     for (const d of D_) if (d.id.startsWith('st-')) {
@@ -262,12 +273,13 @@ async function connect(c = HY.cloud || window.claude) {   // c 는 보관하는 
   sub();
 }
 /* 맡긴 곳에서 기록이 없어졌을 때: 이 기기에 있는 것을 모두 '아직 못 올린 것'으로 (다시 켜면 올라간다) */
-async function reseed() { for (const s of D.stacks) { const w = every(s).filter(p => p.rev); if (s.sample && !s.m && !w.length) continue; mark('k' + s.id); w.forEach(p => mark('p' + p.id)); } await flushLocal(); await kv.del('got'); }
+async function reseed() { if (Object.keys(D.folds).length) mark('f'); for (const s of D.stacks) { const w = every(s).filter(p => p.rev); if (s.sample && !s.m && !w.length) continue; mark('k' + s.id); w.forEach(p => mark('p' + p.id)); } await flushLocal(); await kv.del('got'); }
 async function loadLocal() {
   await slot(); chat(); const st = await kv.all('st:'), pg = await kv.all('pg:'), u = await kv.get(own_('up')); let d = await kv.get(own_('dev'));
   if (!d && !WIN.n && Object.keys(pg).length) try { d = localStorage.getItem('hy-gyeop-dev'); } catch (e) { }
   if (d) dev = d; kv.put(own_('dev'), dev); Object.assign(got, await kv.get('got') || {}); mine = { ...(got[dev] || {}) };
   for (const k in st) { const s = mergeStack(st[k]); for (const p of every(s)) if (pg['pg:' + p.id]) { p.rev = 0; mergePage(p, pg['pg:' + p.id]); } }
+  mergeFolds(await kv.get('fold'));
   if (u && u.ids) u.ids.forEach(k => up.add(k)); else if (!WIN.n) for (const k in st) { const s = D.stacks.find(x => 'st:' + x.id === k); mark('k' + s.id); every(s).forEach(p => p.rev && mark('p' + p.id)); }
   await adopt();
 }
@@ -287,5 +299,5 @@ function sheetEdit(pg, fn) {
   return { undo: () => put(old), redo: () => put(neu.map(s => ({ ...s, gone: s.gone }))), pg, t };
 }
 
-HY.store = { D, S, get kv() { return kv; }, base, use, now, get dev() { return dev; }, uid, every, arrange, lay, mkStroke, mkSheet, mkPage, mkStack, sheetsOf, events, alive, marks, lines, dirtyCache, touchPage, touchStack, edit, sheetEdit, packPage, packStack, mergePage, mergeStack, slot, bye, loadLocal, connect, reseed, flushLocal, flushCloud, openS, packS, openPg, hash };
+HY.store = { D, S, get kv() { return kv; }, base, use, now, get dev() { return dev; }, uid, every, arrange, lay, mkStroke, mkSheet, mkPage, mkStack, sheetsOf, events, alive, marks, lines, dirtyCache, touchPage, touchStack, homeOf, upOf, mkFold, touchFold, mergeFolds, edit, sheetEdit, packPage, packStack, mergePage, mergeStack, slot, bye, loadLocal, connect, reseed, flushLocal, flushCloud, openS, packS, openPg, hash };
 })();

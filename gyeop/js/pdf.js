@@ -33,6 +33,7 @@ const coming = new Map(), pend = new Map(); let tick = 0;
 const show = key => { const n = Date.now(); if (n - tick < 160) return; tick = n; for (const q of todo) if (q.b.key === key) { api.ondraw && api.ondraw(q.b); break; } };
 const blobOf = key => { if (!pend.has(key)) pend.set(key, (async () => {
   let b = await M.kv.get('im:' + key); const f = fileOf(key), R = HY.room; if (!b && f && f.asset && HY.files) { coming.set(key, 0); show(key); try { b = await HY.files.get(f.asset, (k, z) => { coming.set(key, k || (f.size ? min(1, z / f.size) : 0)); show(key); }); } finally { coming.delete(key); } if (b) await M.kv.put('im:' + key, b); else throw { code: 'lost' }; }
+  if (!b && f && f.site) { coming.set(key, 0); show(key); try { const r = await fetch(f.site); if (!r.ok) throw 0; b = await r.blob(); } catch (e) { throw { code: 'unavailable' }; } finally { coming.delete(key); } await M.kv.put('im:' + key, b); }   // 앱에 딸려 온 설명서
   if (b && R) R.seen(key, b.size); return b || null;
 })().finally(() => pend.delete(key))); return pend.get(key); };
 const fileOf = key => { for (const s of M.D.stacks) if (s.files && s.files[key]) return s.files[key]; return null; };
@@ -105,6 +106,7 @@ async function pump() {
   if (sb > 1) return; const j = sq.pop(); if (!j) return; sb++;
   try { await using(j.b.key, async () => {
     let v = await M.kv.get(`th:${j.k}`); const f = fileOf(j.b.key);
+    if (!v && j.b.n === 1 && f && f.face) v = await fetch(f.face).then(r => r.ok ? r.blob() : null).catch(() => null);
     if (!v && j.b.n === 1 && f && f.cover && HY.files && !await M.kv.get('im:' + j.b.key)) { v = await HY.files.get(f.cover); if (v) await M.kv.put(`th:${j.k}`, v); }
     if (!v) { while (run && run.kind === 'hot') await new Promise(r => setTimeout(r, 60)); const cv = await shot(j.b, j.w, j.h, TINY / max(j.w, j.h)); if (cv) { v = await new Promise(r => cv.toBlob(r, 'image/jpeg', .8)); cv.width = cv.height = 0; if (v) await M.kv.put(`th:${j.k}`, v); } }
     if (v) { const im = new Image(), u = URL.createObjectURL(v); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u; }); URL.revokeObjectURL(u); tiny.set(j.k, { im, t: now() }); if (tiny.size > 180) { const [o] = [...tiny].sort((a, b) => a[1].t - b[1].t)[0]; tiny.delete(o); asked.delete(o); } api.onsmall && api.onsmall(j.b); }
