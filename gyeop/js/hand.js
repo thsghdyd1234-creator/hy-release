@@ -4,19 +4,34 @@
 'use strict';
 const HY = window.HY, K = HY.ink, M = HY.store, { min, max, abs, round, hypot, atan2, cos, sin, PI, floor } = Math, now = Date.now, $ = id => document.getElementById(id), A = () => HY.app, S = () => HY.app.s, el = (...a) => HY.app.el(...a);
 
-/* ── 문질러 지우기 ── 긴 쪽으로 다섯 번 넘게, 또는 위아래로 여섯 번 넘게 오가며 나아가고, 이미 쓴 획을 덮었을 때만 */
-function zig(P) {
-  const n = P.length / 3; if (n < 10) return false; let mx = 0, my = 0; for (let i = 0; i < n; i++) { mx += P[i * 3]; my += P[i * 3 + 1]; } mx /= n; my /= n; let xx = 0, xy = 0, yy = 0; for (let i = 0; i < n; i++) { const x = P[i * 3] - mx, y = P[i * 3 + 1] - my; xx += x * x; xy += x * y; yy += y * y; }
-  const a = atan2(2 * xy, xx - yy) / 2, go = (c, s, N, F) => { const U = []; for (let i = 0; i < n; i++) U.push((P[i * 3] - mx) * c + (P[i * 3 + 1] - my) * s); const lo = min(...U), hi = max(...U), w = hi - lo; if (w < 3) return false;
-  let t = 0, d = 0, e = U[0]; for (const u of U) { if (d >= 0 && u > e || d <= 0 && u < e) { if (!d && abs(u - U[0]) > w * .3) d = u > U[0] ? 1 : -1; if (d) e = u; continue; } if (abs(u - e) > w * .42) { t++; d = -d; e = u; } }
-  return t >= N && K.lengthOf(P) > w * F; };
-  return go(cos(a), sin(a), 5, 3.6) || go(-sin(a), cos(a), 6, 5);
+/* ── 문질러 지우기 ── 이미 쓴 글씨를 덮으며 촘촘하게 오간 획. 옆으로, 위아래로, 비스듬히, 뱅글뱅글 어느 쪽이든 */
+/* 어느 쪽으로 몇 번 되돌아왔나(n)와, 테두리에 견준 길이(k). 글자 한 획은 촘촘하지 않아서 k 가 작다 */
+function scrub(P) {
+  const m = P.length / 3; if (m < 8) return null; const len = K.lengthOf(P), b = K.bboxOf(P), w = b[2] - b[0], h = b[3] - b[1]; if (max(w, h) < 3 || len < 14) return null;
+  let best = 0; for (let j = 0; j < 12; j++) { const c = cos(j * PI / 12), s = sin(j * PI / 12); let lo = 1e9, hi = -1e9; for (let i = 0; i < m; i++) { const u = P[i * 3] * c + P[i * 3 + 1] * s; if (u < lo) lo = u; if (u > hi) hi = u; }
+    const g = max(1.6, min((hi - lo) * .3, 4.5)); if (hi - lo < 2.6) continue; let n = 0, d = 0, e = P[0] * c + P[1] * s; for (let i = 1; i < m; i++) { const u = P[i * 3] * c + P[i * 3 + 1] * s; if (!d) { if (abs(u - e) > g) { d = u > e ? 1 : -1; e = u; } } else if ((u - e) * d > 0) e = u; else if (abs(u - e) > g) { n++; d = -d; e = u; } } if (n > best) best = n; }
+  return { n: best, k: len / (2 * (w + h)), b };
 }
+const LV = () => S().T.rl || 2;   // 세기: 1 꼼꼼히 문질러야, 2 보통, 3 살짝만 문질러도
+const wild = q => q && (LV() < 2 ? q.n >= 5 && q.k >= 1.5 || q.n >= 7 && q.k >= 1.15 : q.n >= 3 && q.k >= 1.4 || q.n >= 4 && q.k >= 1.18 || q.n >= 6 && q.k >= .95 || q.n >= 9 && q.k >= .8 || LV() > 2 && q.n >= 3 && q.k >= 1);
+const faint = q => q && LV() > 1 && (q.n >= 2 && q.k >= (LV() > 2 ? .85 : 1) || q.n >= 4 && q.k >= .68);   // 이만큼이면 글씨를 여럿 덮었을 때만
+const zig = P => { const q = scrub(P); return !!(q && q.n >= 6 && q.k >= 1.1); };
+/* 볼록한 테두리: 성글게 오가도 그 안은 문지른 것으로 친다 */
+function hull(P) { const L = []; for (let i = 0; i < P.length; i += 3) L.push([P[i], P[i + 1]]); L.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const f = A => { const o = []; for (const p of A) { while (o.length > 1 && (o[o.length - 1][0] - o[o.length - 2][0]) * (p[1] - o[o.length - 2][1]) - (o[o.length - 1][1] - o[o.length - 2][1]) * (p[0] - o[o.length - 2][0]) <= 0) o.pop(); o.push(p); } o.pop(); return o; }; return f(L).concat(f(L.reverse())); }
+const inH = (H, x, y) => { for (let i = 0, n = H.length; i < n; i++) { const a = H[i], b = H[(i + 1) % n]; if ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) < 0) return false; } return true; };
+let half = null;   // 문지르다 펜이 잠깐 떴으면 앞의 반쪽과 이어서 본다
 function rubbed(c, pg, sh) {
-  if (!S().T.rub || c.k !== 'p' || c.f || c.snap || !zig(c.P)) return null; const P = c.P, B = K.bboxOf(P, 1), r = 2.2;
-  const on = (x, y) => { for (let i = 3; i < P.length; i += 3) if (K.segDist(x, y, P[i - 3], P[i - 2], P[i], P[i + 1]) < r) return true; return false; };
-  const L = pg.S.filter(s => { if (s.t1 !== 0 || s.sh !== sh.id || s.k !== 'p' && s.k !== 'h' || s.f || s.b[0] > B[2] || s.b[2] < B[0] || s.b[1] > B[3] || s.b[3] < B[1] || zig(s.P)) return false; const n = s.P.length / 3; let k = 0, m = 0; for (let i = 0, st = max(1, floor(n / 20)); i < n; i += st) { m++; if (on(s.P[i * 3], s.P[i * 3 + 1])) k++; } if (s.g === 'L') { m = 11; k = 0; for (let i = 0; i < 11; i++) if (on(s.P[0] + (s.P[3] - s.P[0]) * i / 10, s.P[1] + (s.P[4] - s.P[1]) * i / 10)) k++; } return k / m >= .6; });
-  return L.length ? L : null;
+  if (!S().T.rub || c.k !== 'p' || c.f || c.snap) return null; let P = c.P, q = scrub(P), was = null; const prev = pg.S.reduce((m, s) => s.t1 === 0 && s.dev === M.dev && s !== c && s.t0 + (s.du || 0) > m ? s.t0 + (s.du || 0) : m, 0), rest = (c.t0 || c.t || now()) - prev > 300, soft = !wild(q) && rest && faint(q);   // 바로 이어 쓰는 획은 글씨다
+  if (q && !rest && q.n < 7 && q.k < 2.2) return null;
+  if (!wild(q) && !soft) { const o = half, t = now(); half = q && q.n >= 1 && q.k > .7 ? { s: c, t, sh: sh.id } : null; if (!o || !q || q.n < 1 || o.sh !== sh.id || t - o.t > 1300 + (c.du || 0) || o.s.t1 > 0 || !pg.S.includes(o.s)) return null; const b = o.s.b, ox = min(b[2], q.b[2]) - max(b[0], q.b[0]), oy = min(b[3], q.b[3]) - max(b[1], q.b[1]); if (ox < .4 * min(b[2] - b[0], q.b[2] - q.b[0]) || oy < .2 * min(b[3] - b[1], q.b[3] - q.b[1])) return null; P = Array.from(o.s.P).concat(Array.from(P)); q = scrub(P); if (!q || !(q.n >= 4 && q.k >= 1.5 || q.n >= 6 && q.k >= 1.2)) return null; was = o.s; }
+  half = null; const B = K.bboxOf(P, 1.2), H = hull(P), r = 1.8;
+  const on = (x, y) => { if (inH(H, x, y)) return true; for (let i = 3; i < P.length; i += 3) if (K.segDist(x, y, P[i - 3], P[i - 2], P[i], P[i + 1]) < r) return true; return false; };
+  const touch = L => { let k = 0, m = 0; for (const s of L) for (let i = 0; i < s.P.length; i += 9) { m++; for (let j = 3; j < P.length; j += 3) if (K.segDist(s.P[i], s.P[i + 1], P[j - 3], P[j - 2], P[j], P[j + 1]) < r) { k++; break; } } return k / m >= .34; };   // 둘레만 두 번 돈 것은 강조 동그라미다
+  const cover = s => { let k = 0, m = 0; if (s.g === 'L') { for (let i = 0; i < 11; i++, m++) if (on(s.P[0] + (s.P[3] - s.P[0]) * i / 10, s.P[1] + (s.P[4] - s.P[1]) * i / 10)) k++; } else { const n = s.P.length / 3; for (let i = 0, st = max(1, floor(n / 20)); i < n; i += st, m++) if (on(s.P[i * 3], s.P[i * 3 + 1])) k++; } return k / m; };
+  const C = pg.S.filter(s => s !== was && s.t1 === 0 && s.sh === sh.id && (s.k === 'p' || s.k === 'h') && !s.f && !(s.b[2] - s.b[0] > 12 && s.b[3] - s.b[1] > 12 && s.b[0] < q.b[0] + .6 && s.b[1] < q.b[1] + .6 && s.b[2] > q.b[2] - .6 && s.b[3] > q.b[3] - .6) && !(s.b[0] > B[2] || s.b[2] < B[0] || s.b[1] > B[3] || s.b[3] < B[1])).map(s => [s, cover(s)]), fresh = s => zig(s.P) && now() - s.t0 > 25000;   // 예전에 칠해 둔 빗금은 글씨와 같이 지우지 않는다
+  let L = C.filter(([s, v]) => v >= .5 && !fresh(s)).map(([s]) => s); if (!L.some(s => !zig(s.P)) || soft && L.length < (LV() > 2 ? 1 : 2)) return null; if (!touch(L)) return null;
+  const G = L.reduce((a, s) => K.uni(a, s.b), L[0].b); C.forEach(([s, v]) => { if (v >= .12 && v < .5 && !fresh(s)) { const b = s.b, x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2, z = 3; if (x > G[0] - z && x < G[2] + z && y > G[1] - 1 && y < G[3] + 1 && b[2] - b[0] < (G[2] - G[0]) * .7 + 3) L.push(s); } });   // 글자의 끝 획이 조금 삐져나왔어도 같이
+  if (was) L.push(was); return L;
 }
 /* ── 동그라미 치고 고르기 ── */
 const loop = P => { const n = P.length; return n > 24 && hypot(P[0] - P[n - 3], P[1] - P[n - 2]) < K.lengthOf(P) * .2; };

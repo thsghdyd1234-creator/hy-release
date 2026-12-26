@@ -153,7 +153,7 @@ const wait = async (f, ms = 20000) => { for (const t = Date.now(); Date.now() - 
 const web = u => { const a = el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }); document.body.append(a); a.click(); a.remove(); };
 const ready = async () => { if (!HY.hap.on) HY.hap.open(); return wait(() => HY.hap.on && P.classList.contains('up') && HY.hap.hn()); };
 async function go(h) {
-  hush();   if (h.day) return toDay(h); if (h.time) { const f = h.time.to(); if (!f) return A_.toast('이때는 합격노트만 봤어요'); if (f.pg !== h.pg) leave(); return see(f.st, f.pg, f.b); } if (h.from) return sources(h); const t = parse(h.a); if (!t) return A_.toast('이 실은 이어진 곳을 읽을 수 없어요'); if (t.t === 'w') return web(t.url); if (t.t === 'p') return toPage(t, h);
+  if (HY.link.lab) return HY.link.lab.go(h); hush(); if (h.day) return toDay(h); if (h.time) { const f = h.time.to(); if (!f) return A_.toast('이때는 합격노트만 봤어요'); if (f.pg !== h.pg) leave(); return see(f.st, f.pg, f.b); } if (h.from) return sources(h); const t = parse(h.a); if (!t) return A_.toast('이 실은 이어진 곳을 읽을 수 없어요'); if (t.t === 'w') return web(t.url); if (t.t === 'p') return toPage(t, h);
   if (!HY.hap.have) return web(HOME + (t.t === 'u' ? '#study/' + t.id : ''));   // 안에 합격노트가 없는 판에서는 따로 쓰는 합격노트를 연다
   HY.hap.stay($('desk').hidden ? A_.s.st : null, t.t === 'q' ? t.id : null); const n = await ready(); if (!n) return A_.toast('합격노트를 펴지 못했어요. 다시 눌러 주세요');
   if (t.t === 'q') { const a = n.getU().active, i = a ? a.qids.indexOf(t.id) : -1, w = HY.hap.doc().defaultView, q = n.BANK.all.get(t.id); if (!q) return A_.toast('합격노트에 없는 문제예요'); if (i >= 0) { HY.hap.act('resume'); return HY.hap.act('jump', { i }); } w.eval('setExam')(q.exam); return w.eval('start').call(null, 'one', '이어 둔 문제', [t.id]); }
@@ -183,7 +183,7 @@ function sources(h) { if (h.from.length === 1) { const r = h.from[0]; leave(); r
 const boxOf = ss => { let b = null; for (const s of ss) if (s.k !== 'l') b = b ? K.uni(b, s.b) : s.b.slice(); return b; };
 function tie(p, ss, a, n) {
   const ink = ss.filter(s => s.k !== 'l' && s.k !== 'm'), b = boxOf(ink); if (!b || !parse(a)) return; const was = ss.filter(s => s.k === 'l' && s.t1 === 0), s = M.mkStroke({ sh: ink[0].sh, k: 'l', c: INK, w: 0, g: a + '\n' + tidy(n), P: SK.quad(...b) });
-  A_.push(M.edit(p, [s], was)); C.last = [{ a, n: tidy(n) }, ...C.last.filter(q => q.a !== a)].slice(0, 6); save(); A_.clearSel(); A_.refresh(); HY.hap.look(); A_.toast(`"${tidy(called({ a, n }), 24)}"에 이었어요`, '무르기', A_.undo); clear(b); if (A_.s.T.back) A_.pick(A_.s.T.back); return s;
+  A_.push(M.edit(p, [s], was)); if (!HY.link.lab) { C.last = [{ a, n: tidy(n) }, ...C.last.filter(q => q.a !== a)].slice(0, 6); save(); } A_.clearSel(); A_.refresh(); HY.hap.look(); A_.toast(`"${tidy(called({ a, n }), 24)}"에 이었어요`, '무르기', A_.undo); clear(b); if (A_.s.T.back) A_.pick(A_.s.T.back); return s;
 }
 /* 알림이 방금 이은 글씨를 덮으면 아래로 비킨다 */
 function clear(b) { const T = $('toast'), t = T.getBoundingClientRect(), a = APP.getBoundingClientRect(), [x0, y0] = A_.P2S(b[0], b[1]), [x1, y1] = A_.P2S(b[2] + 4, b[3] + 4); if (x0 < t.right - a.left && x1 > t.left - a.left && y0 < t.bottom - a.top && y1 > t.top - a.top) T.classList.add('low'); }
@@ -215,6 +215,7 @@ let aim = null; const mark = e => { if (aim === e) return; if (aim) aim.classLis
 /* 창 좌표에서 놓을 곳 찾기. 합격노트의 위아래 끝에 대면 저절로 넘어간다 */
 function seek(x, y) {
   const r = P.getBoundingClientRect(); if (HY.hap.on && x > r.left && x < r.right && y > r.top && y < r.bottom) { const d = HY.hap.doc(), w = d && d.defaultView, v = y - r.top, H = r.height; if (w) { const s = v < 58 ? v - 58 : v > H - 58 ? v - H + 58 : 0; if (s) w.scrollBy(0, s * .32); } const g = onHap(x - r.left, v); mark(g && g.e); return g; }
+  if (HY.link.lab) { mark(null); return HY.link.lab.at(x, y); }   // 따라 해 보기의 연습 개념
   mark(null); const a = APP.getBoundingClientRect(), { st, pg, V } = A_.s, X = x - a.left, Z = y - a.top; for (let i = 0; i < st.pages.length; i++) { const p = st.pages[i], x0 = V.x, y0 = V.y + A_.top(i) * V.s, w = p.w * V.s, h = p.h * V.s; if (p !== pg && X > x0 && X < x0 + w && Z > max(0, y0) && Z < y0 + h && Z < a.height && X < a.width) return { a: paper(st, p), n: nameOf(st, p), say: near(st, p), box: [a.left + x0, a.top + y0, w, h] }; } return null;
 }
 function yarn(x0, y0, x, y, g) {
@@ -225,7 +226,7 @@ B.addEventListener('pointerdown', e => {
   if (e.button) return; e.preventDefault(); e.stopPropagation(); A_.hidePop(); try { B.setPointerCapture(e.pointerId); } catch (_) { } const { sel, pg } = A_.s; if (!sel) return; const ss = sel.ss, r = B.getBoundingClientRect(), a = APP.getBoundingClientRect(), b = sel.b, lf = B.classList.contains('lf'), [sx, sy] = A_.P2S(lf ? b[0] : b[2], (b[1] + b[3]) / 2), X0 = a.left + sx, Y0 = a.top + sy, x0 = e.clientX, y0 = e.clientY; let on = false, g = null, x = x0, y = y0, raf = 0;
   const loop = () => { g = seek(x, y); yarn(X0, Y0, x, y, g); raf = requestAnimationFrame(loop); };
   const mv = q => { x = q.clientX; y = q.clientY; if (!on && hypot(x - x0, y - y0) < 7) return; if (!on) { on = true; document.body.classList.add('dragging', 'sewing'); Y.style.display = ''; loop(); } };
-  const end = q => { for (const [n, f] of [['pointermove', mv], ['pointerup', end], ['pointercancel', end]]) B.removeEventListener(n, f); cancelAnimationFrame(raf); document.body.classList.remove('dragging', 'sewing'); Y.style.display = 'none'; TAG.hidden = true; mark(null); if (q.type === 'pointercancel') return; if (!on) return tap(); if (g) tie(pg, ss, g.a, g.n); else A_.toast(HY.hap.on ? '개념이나 문제 위에 놓으면 이어져요' : '이을 곳이 옆에 없으면 바늘을 눌러 고르세요'); };
+  const end = q => { for (const [n, f] of [['pointermove', mv], ['pointerup', end], ['pointercancel', end]]) B.removeEventListener(n, f); cancelAnimationFrame(raf); document.body.classList.remove('dragging', 'sewing'); Y.style.display = 'none'; TAG.hidden = true; mark(null); if (q.type === 'pointercancel') return; if (!on) return HY.link.lab ? 0 : tap(); if (g) tie(pg, ss, g.a, g.n); else A_.toast(HY.hap.on ? '개념이나 문제 위에 놓으면 이어져요' : '이을 곳이 옆에 없으면 바늘을 눌러 고르세요'); };
   B.addEventListener('pointermove', mv); B.addEventListener('pointerup', end); B.addEventListener('pointercancel', end);
 });
 B.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); tap(); } });

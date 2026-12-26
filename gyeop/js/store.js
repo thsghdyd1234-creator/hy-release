@@ -92,7 +92,7 @@ function marks(pg) {
   const vis = new Set(sheetsOf(pg).filter(s => !s.off && !s.by).map(s => s.id)), all = pg.S.filter(s => s.t1 === 0 && vis.has(s.sh)), out = [];
   for (const sh of sheetsOf(pg)) if (!sh.off && sh.type !== 'ai') {
     const L = all.filter(s => s.sh === sh.id).sort((a, b) => a.t0 - b.t0);
-    for (const m of HY.ink.findMarks(L, all)) { m.sh = sh; m.pg = pg; m.at = m.ink[0].o || m.t; m.id = m.k + m.ink[0].id; out.push(m); }
+    for (const m of HY.ink.findMarks(L, all)) { if (m.k === 'todo' && S.noTodo) continue; m.sh = sh; m.pg = pg; m.at = m.ink[0].o || m.t; m.id = m.k + m.ink[0].id; out.push(m); }
   }
   return pg._marks = out.sort((a, b) => a.t - b.t);
 }
@@ -173,8 +173,8 @@ function tell(link) {
 }
 const owner = pg => pg._st && every(pg._st).includes(pg) ? pg._st : D.stacks.find(s => every(s).includes(pg));
 const mark = k => { up.add(k); Q.up = true; };
-function touchPage(pg) { dirtyCache(pg); pg.rev = Math.max(now(), (pg.rev || 0) + 1); const st = owner(pg); if (st) { st.seen = now(); st._n = (st._n || 0) + 1; Q.st.add(st); mark('k' + st.id); } Q.pg.add(pg); mark('p' + pg.id); arm(); }
-function touchStack(st) { st.m = Math.max(now(), (st.m || 0) + 1); st._n = (st._n || 0) + 1; Q.st.add(st); mark('k' + st.id); arm(); }
+function touchPage(pg) { dirtyCache(pg); if (pg._st && pg._st.tmp) return; pg.rev = Math.max(now(), (pg.rev || 0) + 1); const st = owner(pg); if (st) { st.seen = now(); st._n = (st._n || 0) + 1; Q.st.add(st); mark('k' + st.id); } Q.pg.add(pg); mark('p' + pg.id); arm(); }
+function touchStack(st) { if (st.tmp) return; st.m = Math.max(now(), (st.m || 0) + 1); st._n = (st._n || 0) + 1; Q.st.add(st); mark('k' + st.id); arm(); }
 function arm() {
   if (!asked) { asked = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { } }   // 브라우저가 자리가 모자란다고 저절로 지우지 않게
   tell(); clearTimeout(t1); t1 = setTimeout(flushLocal, 350); if (S.cloud) { since = since || now(); later2(Math.max(0, Math.min(1800, since + 12000 - now()))); }   // 쉬지 않고 써도 12초에 한 번은 올린다
