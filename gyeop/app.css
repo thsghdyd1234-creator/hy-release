@@ -506,3 +506,13 @@ body.past #back{display:none}
 /* 책상에서는 알림을 아래에: 위에 놓인 새 종이를 가리지 않게 */
 #app:has(#desk:not([hidden])) #toast{top:auto;bottom:max(24px,var(--sb));z-index:8}
 #piles{padding-left:12px;margin-left:-8px}@container app (max-width:640px){#piles{margin-left:-6px}}
+/* 책갈피, 맨 앞, 잠그기, 여러 쪽 */
+#piles .pn{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 7px var(--desk);z-index:2}
+#pop .pgs .mkd span{position:relative}#pop .pgs .mkd span::after{content:"";position:absolute;right:6px;top:-3px;width:8px;height:16px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+#pop .pgs.many{max-height:min(420px,54vh)}#pop .pgs.many .on span{outline:none}#pop .pgs.many .got span{outline:3px solid var(--ink);outline-offset:1px}#pop .pgs.many .got small{color:var(--ink);font-weight:700}#pop .pgs.many.aim button:not(.got){background:var(--press)}
+#pop .pkh{display:flex;align-items:center;gap:4px;min-height:44px}#pop .pkh b{flex:1;font-size:17px}#pop .pkh button{height:44px;padding:0 10px;font-weight:600}
+#pop .bks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--soft)}#pop .bks span{color:var(--mut);margin-right:4px}#pop .bks button{height:38px;padding:0 11px;border:1px solid var(--mut);border-radius:4px;font-weight:600}
+#pop .rc{gap:12px}#pop .rc canvas{flex:none;border:1px solid var(--mut);background:#fff}#pop .rc span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#pop .sc{margin:12px 0;padding-left:22px}#pop .sc li{margin:0 0 8px;line-height:1.5}
+.lk #tools,.lk #bNew{visibility:hidden}#unlk{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;height:48px;padding:0 18px;border-radius:4px;border:1px solid var(--ink);background:var(--sheet);color:var(--ink);font-size:16px;white-space:nowrap}#unlk b{margin-left:12px}#unlk[hidden]{display:none}
+.pile{scroll-margin-top:64px}

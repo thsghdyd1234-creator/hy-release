@@ -96,15 +96,15 @@ async function picOf(p, name, only) { const c = await W.pageShot(p, 3000); let b
 const allowed = () => { try { const p = document.permissionsPolicy || document.featurePolicy; return !p || p.allowsFeature('web-share'); } catch (e) { return true; } }; let blocked = false, all = false, job = 0;
 const can = d => { try { return touch && !blocked && allowed() && !!navigator.share && (!d.files || !!navigator.canShare && navigator.canShare({ files: d.files })); } catch (e) { return false; } };
 
-function menu(a) {
-  const { st, pg } = app().s, O = app().out, P = O.pages(), many = P.length > 1, my = ++job, no = p => HY.book.is(p._st) ? p._no : p._no + 1; if (!many) all = false;
+function menu(a, only) {
+  if (only) { all = true; menu.sel = 1; } else if (menu.sel) { all = false; menu.sel = 0; } const { st } = app().s, pg = only ? only[0] : app().s.pg, O = app().out, P = only || O.pages(), many = P.length > 1, my = ++job, no = p => HY.book.is(p._st) ? p._no : p._no + 1; if (!many) all = false;
   const L = () => all ? P : [pg], nm = x => O.name((all || !many ? '' : `_${no(pg)}쪽`) + x), title = () => st.title + (all || !many ? '' : ` ${no(pg)}쪽`), show = K => { if (my !== job) return; app().pop(a, K); top = $('pop').firstChild; }, open_ = () => my === job && !$('pop').hidden && !!top && top.isConnected;
   const li = (t, s, f, c = '') => el('button', { cls: 'li ' + c, on: { click: f } }, t, el('small', {}, s)), head = (t, back) => back ? el('button', { cls: 'bk', on: { click: back } }, t) : el('h2', {}, t), do_ = (t, f) => el('button', { cls: 'do', on: { click: f } }, t);
   let pre = null, top = null, I = null;
   const main = () => {
     const K = L(), off = K.reduce((m, p) => m + M.sheetsOf(p).filter(s => s.off && s.type !== 'ai' && p.S.some(q => q.sh === s.id && q.t1 === 0)).length, 0), q = HY.quiz && st.pages.some(p => p.base && p.base.type === 'q');
     if (!all) pre = { p: picOf(pg, nm(''), !touch) }; else pre = null; if (pre) pre.p.catch(() => { });
-    show([head('보내기'), many && el('div', { cls: 'seg' }, [['이 쪽', false], [`모두 ${P.length}쪽`, true]].map(([t, v]) => el('button', { cls: all === v ? 'on' : '', on: { click: () => { if (all !== v) { all = v; main(); } } } }, t))), off ? el('p', { cls: 'cap' }, `걷어 둔 장 ${off}개는 빼고 보내요`) : null,
+    show([head('보내기'), many && only ? el('p', { cls: 'cap' }, `고른 ${P.length}쪽만`) : many && el('div', { cls: 'seg' }, [['이 쪽', false], [`모두 ${P.length}쪽`, true]].map(([t, v]) => el('button', { cls: all === v ? 'on' : '', on: { click: () => { if (all !== v) { all = v; main(); } } } }, t))), off ? el('p', { cls: 'cap' }, `걷어 둔 장 ${off}개는 빼고 보내요`) : null,
       el('p', { cls: 'cap' }, touch ? '누르면 카톡, 메시지, 메일을 고르는 창이 떠요' : '카톡 대화창에 붙여 넣거나 끌어다 놓아요'),
       li('그림', K.length > 30 ? '30쪽까지 돼요' : K.length > 1 ? `${K.length}장` : touch ? '바로 보여요' : '복사해 붙이기', () => K.length > 30 ? toast('쪽이 많으면 PDF로 보내는 게 나아요') : sendPic(), 'to'), li('PDF', '받은 사람이 이어 써요', sendPdf, 'to'), HY.gd || window.claude ? li('링크', '용량이 커도 돼요', sendLink, 'to') : null, HY.link && HY.link.own() ? li('이 쪽 주소 복사', '캐드, 일정, 메모에서 바로 펴기', addr) : null,
       el('p', { cls: 'cap' }, '다른 프로그램으로'), li('일러스트레이터', 'SVG, 장마다 따로', go(O.svg)), li('오토캐드', pg.base && pg.base.type === 'cad' ? 'DXF, 원래 좌표' : pg.scale ? 'DXF, 실제 치수' : 'DXF, 종이 크기', go(O.dxf)), q ? li('합격노트로 돌려보내기', `채점한 ${HY.quiz.back(st.pages).n}문제`, go(O.hap)) : null, li('이 종이 백업', '필기와 파일까지', go(() => O.backup(st))), li('보내는 이름', I && I.n || '정하지 않았어요', name)]);
