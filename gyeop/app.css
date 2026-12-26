@@ -563,3 +563,4 @@ body.tour #toast{display:none!important}
 #tour.ok{padding-bottom:16px}
 @media(max-width:640px){#tour{bottom:calc(68px + var(--sb))}}
 .steps .do{display:block;width:100%;height:46px;margin:2px 0 10px;border-radius:4px;background:#17181A;color:#fff;font-weight:700}
+@container app (max-width:640px) and (min-height:901px){#tools{background:var(--sheet);border:1.3px solid var(--rule);border-radius:4px}}
