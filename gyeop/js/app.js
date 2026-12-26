@@ -84,7 +84,7 @@ function fitView(i = pi) { const a = area(), p = row(i), aw = cw - a.l - a.r, ah
 const bleed = a => T.left ? { l: 10, r: 4 } : { l: 4, r: 10 };
 function fitWide(i = pi) { const a = area(), q = bleed(a), p = row(i), z = (cw - a.l - a.r + q.l + q.r) / p.w; return { s: z, x: a.l - q.l - p.x * z, y: a.t - top(i) * z }; }
 /* 한 쪽씩, 두 쪽씩 */
-function setDuo(v) { if (v) DUO[st.id] = v; else delete DUO[st.id]; LS.set('duo', DUO); TP.P = null; if (T.fw) { T.fw = false; saveT(); } edge(); title(); glide(home()); if (v && cw < 560) toast('화면이 좁아서 지금은 한 쪽씩 보여요. 넓은 화면에서는 두 쪽이 나와요'); }
+function setDuo(v) { if (v) DUO[st.id] = v; else delete DUO[st.id]; LS.set('duo', DUO); TP.P = null; if (T.fw) { T.fw = false; saveT(); } edge(); title(); cancelAnimationFrame(anim); V = home(); paint(); if (v && cw < 560) toast('화면이 좁아서 지금은 한 쪽씩 보여요. 넓은 화면에서는 두 쪽이 나와요'); }
 function duoRow(go) { return st.pages.length < 2 ? null : el('div', { cls: 'seg duo_', role: 'group', 'aria-label': '한 화면에 볼 쪽' }, ...[[0, '한 쪽씩'], [1, '두 쪽씩'], ...(st.pages.length > 2 ? [[2, '첫 쪽 따로']] : [])].map(([v, n]) => el('button', { cls: duoOf() === v ? 'on' : '', 'aria-pressed': duoOf() === v, on: { click: () => { setDuo(v); go(); } } }, n))); }
 /* 다음 쪽, 앞 쪽. 두 쪽씩이면 둘씩 넘어간다 */
 function turn(d) { const { R, I } = tops(), r = R[R.indexOf(I[pi]) + d]; if (!r) return; setPage(r.a); glide(home()); }
