@@ -4,12 +4,12 @@
 (function () {
 'use strict';
 const HY = window.HY, M = HY.store, { max, min, round } = Math, day = ['일', '월', '화', '수', '목', '금', '토'];
-const COVER = { kraft: ['크라프트', '#C2A177', '#FBFAF6'], board: ['그레이보드', '#A9ACA9', '#FBFAF6'], kent: ['켄트지', '#EFEEE9', '#FFFFFF'], ink: ['먹', '#2D2F31', '#FBFAF6'] };
+const COVER = { kraft: ['크라프트', '#C2A177', '#FBFAF6'], board: ['그레이보드', '#A9ACA9', '#FBFAF6'], kent: ['켄트지', '#EFEEE9', '#FFFFFF'], green: ['풀색 천', '#4F7060', '#FBFAF6'], sky: ['하늘', '#93B3C8', '#FBFAF6'], brick: ['벽돌', '#B5654E', '#FBFAF6'], lilac: ['라벤더', '#A99BC4', '#FBFAF6'], navy: ['남색', '#2B3A55', '#FBFAF6'], ink: ['먹', '#2D2F31', '#FBFAF6'] };
 const SIZE = { b5: [182, 257, 'B5'], a5: [148, 210, 'A5'], a4: [210, 297, 'A4'] };
 const num = p => +((/-(\d+)$/.exec(p.id) || [])[1] || 0), nextN = st => M.every(st).reduce((m, p) => max(m, num(p)), 0) + 1;
 const sheet = (st, n, w, h, kind) => M.lay(M.mkPage({ id: st.id + '-' + n, w, h, kind, auto: 1 }), st.made);
 function make(title, o = {}) {
-  const [w, h] = o.wh || SIZE[o.size || 'b5'], st = M.mkStack({ id: o.id || M.uid(), title, made: o.made || M.now(), m: M.now(), book: { cover: o.cover || 'kraft', paper: o.paper || 'line7' } });
+  const [w, h] = o.wh || SIZE[o.size || 'b5'], st = M.mkStack({ id: o.id || M.uid(), title, made: o.made || M.now(), m: M.now(), book: { cover: o.cover || HY.look && HY.look.L.cover || 'kraft', paper: o.paper || HY.paper.name('line', 7, HY.look ? HY.look.L.paper : 'white') } });
   st.pages = [sheet(st, 0, w, h, 'cover'), sheet(st, 1, w, h, st.book.paper)]; return M.arrange(st);
 }
 /* 다음 쪽의 종이. 날짜가 있는 종이는 하루(한 주, 한 달) 뒤로 넘어간다 */
@@ -33,7 +33,7 @@ function unbind(st) { const c = st.pages.find(p => p.kind === 'cover'); st.book 
 /* ── 그리기 ── */
 const label = p => { const W = p.w, H = p.h, w = W * .56, h = W * .27, x = (W + W * .055 - w) / 2; return [x, H * .19, w, h]; };
 function cover(g, p, px, o) {
-  const st = p._st, B = COVER[st && st.book && st.book.cover] || COVER.kraft, W = p.w, H = p.h, [x, y, w, h] = label(p), dark = B === COVER.ink, F = HY.view.FONT;
+  const st = p._st, B = COVER[st && st.book && st.book.cover] || COVER.kraft, W = p.w, H = p.h, [x, y, w, h] = label(p), dark = B === COVER.ink || B === COVER.navy || B === COVER.green, F = HY.view.FONT;
   if (!o.flat) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(1.2, 1.6, W, H); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(2.6, 3.4, W, H); }
   g.fillStyle = B[1]; g.fillRect(0, 0, W, H); g.fillStyle = dark ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.09)'; g.fillRect(0, 0, W * .055, H); g.fillStyle = dark ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.2)'; g.fillRect(W * .055, 0, max(.25, .7 / px), H);
   g.fillStyle = B[2]; g.fillRect(x, y, w, h); g.strokeStyle = dark ? '#17181A' : 'rgba(23,24,26,.75)'; g.lineWidth = max(.3, .8 / px); g.strokeRect(x, y, w, h); g.lineWidth = max(.13, .5 / px); g.strokeRect(x + 1.6, y + 1.6, w - 3.2, h - 3.2);
