@@ -132,7 +132,7 @@ let ft = 0, fx = null;
 function follow(s) {
   const { T, V, pg, cw } = S(); clearTimeout(ft); if (!T.fol || s.k !== 'p' || s.g || V.s < A().fitView().s * 1.5) { fx = null; return; } const h = s.b[3] - s.b[1], a = A().area(), l = a.l, r = cw - a.r; if (h > 16 || s.b[2] - s.b[0] > 40) return; if (!fx || fx.pg !== pg || abs(fx.y - s.b[1]) > 14 || s.b[0] < fx.x - 2) fx = { pg, x: s.b[0], y: s.b[1], b: s.b[3] }; else { fx.y = min(fx.y, s.b[1]); fx.b = max(fx.b, s.b[3]); }
   const [sx] = A().P2S(s.b[2], 0); if (sx < l + (r - l) * .78) return;
-  ft = setTimeout(() => { const q = S(); if (q.mode || q.pg !== pg || q.sel) return; const end = s.b[2] > pg.w - 16, R = HY.paper.row(pg, (fx.y + fx.b) / 2, HY.book.is(pg._st)), pitch = R ? R[1] - R[0] : max(8, (fx.b - fx.y) * 1.6); if (!end) return A().glide({ ...q.V, x: l + (r - l) * .2 - s.b[2] * q.V.s }, 300); const x = fx.x; fx = null; A().glide({ s: q.V.s, x: l + (r - l) * .06 - x * q.V.s, y: q.V.y - pitch * q.V.s }, 380); }, 520);
+  ft = setTimeout(() => { const q = S(); if (q.mode || q.pg !== pg || q.sel) return; const end = s.b[2] > pg.w - 16, R = HY.paper.row(pg, (fx.y + fx.b) / 2, HY.book.is(pg._st)), pitch = R ? R[1] - R[0] : max(8, (fx.b - fx.y) * 1.6); if (!end) return A().glide({ ...q.V, x: l + (r - l) * .2 - (s.b[2] + A().left(q.pi)) * q.V.s }, 300); const x = fx.x; fx = null; A().glide({ s: q.V.s, x: l + (r - l) * .06 - (x + A().left(q.pi)) * q.V.s, y: q.V.y - pitch * q.V.s }, 380); }, 520);
 }
 
 HY.hand = { zig, rubbed, loop, inside, LZ, RU, ruler, rDown, rMove, rUp, edge, along, rDraw, copy, paste, chip, put, asPic, clipPic, empty, keepIt, shelf, wide, follow, PID, FUR, strokes, get clip() { return CL; }, set clip(v) { CL = v; chip(); }, take(v) { CL = v; chip(); } };
