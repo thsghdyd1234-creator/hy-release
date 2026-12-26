@@ -127,7 +127,7 @@ const picked = (p, sh, a, b) => { let n = 0; for (const s of p.S) if (s.sh === s
 function back(pages, own) {
   const q = {}; let n = 0;
   for (const pg of pages) { const A = attempts(pg); if (!A.length) continue; const b = pg.base, had = b.st, st = had ? JSON.parse(JSON.stringify(had)) : { a: [] }; st.a = st.a || []; let k = 0; for (const a of A) { if (own && a.s.seed || st.a.some(x => x[0] === a.t) || st.a.length > 11 && a.t < st.a[0][0]) continue; st.a.push([a.t, picked(pg, a.sh, max(0, ...A.filter(x => x.sh === a.sh && x.t < a.t).map(x => x.t)), a.t), a.ok ? 1 : 0, a.un ? 1 : 0, round(a.ms)]); note(st, a.ok, a.un, a.t); if (had) st.m = max(st.m || 0, a.t); k++; } if (!k) continue; if (!had) st.m = 1; st.a.sort((x, y) => x[0] - y[0]); st.a = st.a.slice(-12); (q[b.q.exam] = q[b.q.exam] || {})[b.q.id] = st; n++; } // 백업 없이 받은 문제는 m 을 낮춰, 합격노트에 이미 있는 메모와 복습 날짜를 덮지 않는다
-  return { n, j: { v: 1, q, sessions: {}, banks: [], bankQ: {}, from: 'hy 겹', exportedAt: new Date().toISOString() } };
+  return { n, j: { v: 1, q, sessions: {}, banks: [], bankQ: {}, from: 'hy note', exportedAt: new Date().toISOString() } };
 }
 const answer = q => { const o = []; if (q.choices && q.answer) o.push(`답 ${CIRC[q.answer - 1] || q.answer} ${q.choices[q.answer - 1] || ''}`); if (q.blanks) o.push(q.blanks.map(a => `${a.label} ${(+a.a).toLocaleString('ko-KR')}${a.unit || ''}`).join(', ')); if (q.model) o.push('모범 답안: ' + q.model); if (q.explanation) o.push(q.explanation); return o.join('\n\n'); };
 /* 그림이 든 문제는 그림이 다 읽힌 뒤에 조각을 낸다 */

@@ -18,7 +18,7 @@ function place(quick) {
   const v = tall(), T = v ? BD.clientHeight : BD.clientWidth, lo = min(v ? 280 : 330, T * .4), hi = T - SP - min(v ? 330 : 380, T * .45), h = max(lo, min(hi, round(T * C.r - SP / 2))), f = first(), at = (n, a, z, low) => { n.style.cssText = v ? `left:0;right:0;top:${a}px;height:${z}px;bottom:auto${low ? '' : ';--sb:0px'}` : `top:0;bottom:0;left:${a}px;width:${z}px;right:auto`; };   // 위쪽에 놓인 것은 홈 막대와 상관이 없다
   at(P, f ? 0 : T - h, h, !f); at(S, f ? h : T - h - SP, SP); at(APP, f ? h + SP : 0, T - h - SP, f); P.classList.toggle('hi', v && f); S.className = v ? 'v' : ''; S.setAttribute('aria-orientation', v ? 'horizontal' : 'vertical'); S.setAttribute('aria-valuenow', round(h / T * 100)); A_.relayout(quick);
 }
-/* 설치해서 쓰는 합격노트(REAL)는 같은 주소의 hy 겹에만 문(HYDOOR)을 열어 준다. 그 문으로 시안의 사본과 똑같은 고리를 만든다. 기록과 승인은 그쪽 것을 그대로 쓴다 */
+/* 설치해서 쓰는 합격노트(REAL)는 같은 주소의 hy note에만 문(HYDOOR)을 열어 준다. 그 문으로 시안의 사본과 똑같은 고리를 만든다. 기록과 승인은 그쪽 것을 그대로 쓴다 */
 const REAL = P.hasAttribute('data-real'), RING = '({get UI(){return UI},get BANK(){return BANK},get EXAMS(){return EXAMS},get STUDY(){return STUDY},get COURSES(){return COURSES},get ACT(){return ACT},beat,EXIDS,record,persist,Local,restoreBackup,go,qKey,fixU,hasCourse,unitFor,render,start,setExam,getU:()=>U,setU:x=>{U=fixU(x);DEMO={}}})';
 const hn = () => { try { const w = F && F.contentWindow, h = w && (w.__hn || typeof w.HYDOOR === 'function' && (w.__hn = w.HYDOOR(RING))); return h && !h.UI.gate && h.getU() && h.BANK.all.size ? h : null; } catch (e) { return null; } };
 /* 아직 들어가지 않았으면 합격노트의 로그인이나 승인 화면이 옆에 그대로 보인다 */

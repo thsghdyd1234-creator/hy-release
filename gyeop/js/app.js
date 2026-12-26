@@ -387,7 +387,7 @@ function putStroke(c) {
   const op = M.edit(pg, [s], []), at = pg; push(op); neatLater(s); if (HY.hap) HY.hap.wrote(pg, s); const l = vis(), nx = HY.book.grow(st) || HY.book.is(st) && pg.S.length < 2; if (nx) { st.bv = (st.bv || 0) + 1; title(); }
   if (!nx && l[l.length - 1] === s0 && !peek && Vp && Vp.s === V.s && Vp.x === V.x && Vp.y === V.y && c.k !== 'h') { mm(g0, pi); K.drawStroke(g0, s, 0, HY.paper.dark(pg)); } else req();
   clearTimeout(putStroke.t); putStroke.t = setTimeout(() => {
-    if (pg !== at || mode === 'draw') { if (pg === at) putStroke.t = setTimeout(() => { edge(); title(); }, 400); return; } const old = pg._mk; edge(); title(); const ms = M.marks(pg); pg._mk = new Set(ms.map(m => m.id + m.done)); if (pg.base && pg.base.type === 'q') { const r = HY.quiz.now(pg); if (r && r.s === s && pg._gr !== s.id) { pg._gr = s.id; flash = { b: s.b, t: performance.now() }; live(); if (!HY.hap.on && !LS.get('told-q', 0)) { LS.set('told-q', 1); toast(`${r.un ? '헷갈린' : r.ok ? '맞은' : '틀린'} 것으로 적었어요. 내보내기에서 합격노트로 돌려보낼 수 있어요`); } } } if (!old) return;
+    if (pg !== at || mode === 'draw') { if (pg === at) putStroke.t = setTimeout(() => { edge(); title(); }, 400); return; } const old = pg._mk; edge(); title(); const ms = M.marks(pg); pg._mk = new Set(ms.map(m => m.id + m.done)); if (pg.base && pg.base.type === 'q') { const r = HY.quiz.now(pg); if (r && r.s === s && pg._gr !== s.id) { pg._gr = s.id; flash = { b: s.b, t: performance.now() }; live(); if (!HY.hap.on && !LS.get('told-q', 0)) { LS.set('told-q', 1); toast(`${r.un ? '헷갈린' : r.ok ? '맞은' : '틀린'} 것으로 적었어요. "보내기"에서 합격노트로 돌려보낼 수 있어요`); } } } if (!old) return;
     const m = ms.find(q => !old.has(q.id + q.done) && now() - q.ink[0].t0 < 60000 || !old.has(q.id + q.done) && q.done); if (!m) return; flash = { b: m.b, t: performance.now() }; live();
     if (!m.done && !LS.get('told-' + m.k, 0)) { LS.set('told-' + m.k, 1); toast({ todo: '네모 뒤에 쓴 글이 할 일이 됐어요. 책상의 "남은 것"에 모여요', ask: '물음표로 끝난 줄을 알아봤어요. 책상의 "남은 것"에 모여요', star: '별을 단 줄을 알아봤어요. 책상의 "남은 것"에 모여요' }[m.k]); }
   }, 300);
@@ -461,14 +461,16 @@ function penTap(d) {
 penTap(document); HY.penTap = penTap;
 for (const n of ['gesturestart', 'gesturechange', 'contextmenu', 'dragstart', 'selectstart']) document.addEventListener(n, e => { if (!/INPUT/.test(e.target.tagName)) e.preventDefault(); }, { passive: false });
 c1.addEventListener('pointerleave', () => { hover = null; if (!mode) live(); });
+/* 한글 자판이어도 같은 자리 글쇠로 듣는다 */
+const keyOf = e => { const k = e.key.toLowerCase(), m = /^Key([A-Z])$/.exec(e.code || ''); return m && !/^[a-z]$/.test(k) ? m[1].toLowerCase() : k; };
 addEventListener('keydown', e => {
-  if (/INPUT|TEXTAREA/.test(e.target.tagName)) { if (e.key === 'Enter' && !e.target.form) e.target.blur(); return; } const c = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) { if (e.key === 'Enter' && !e.target.form) e.target.blur(); return; } const c = e.ctrlKey || e.metaKey, k = keyOf(e);
   if (c && k === 'z') { e.preventDefault(); return e.shiftKey ? redo() : undo(); } if (c && k === 'y') { e.preventDefault(); return redo(); } if (c) return; if (!$('desk').hidden) { if (k === 'escape' && st) openStack(st); return; }
   if (e.key === ' ' && e.target === document.body) { space = true; c1.style.cursor = 'grab'; e.preventDefault(); } if (k === 'x' && !e.repeat && mode === null) startPeek();
   if ('123'.includes(k) && k) pick('pen', +k - 1); if (k === 'h' || k === '4') pick('hi'); if (k === 'e') pick('er'); if (k === 'l') pick('la'); if (k === 'n') newSheet(); if (k === 'f') glide(fitView()); if (k === '[') step(-1); if (k === ']') step(1);
   if (k === 'escape') { if (!$('pop').hidden) hidePop(); else if (sel) clearSel(); else if (cut) setCut(null); } if ((k === 'delete' || k === 'backspace') && sel && !cut) { const s = sel.ss; clearSel(); wipe(s); } else if (k === 'backspace' && HY.link && HY.link.far) HY.link.back(); if (k === 'k' && sel && !cut && HY.link) { e.preventDefault(); return HY.link.tap(); }
 });
-addEventListener('keyup', e => { if (e.key === ' ') { space = false; c1.style.cursor = ''; } if (e.key.toLowerCase() === 'x' && mode === 'peek') { endPeek(); mode = null; } });
+addEventListener('keyup', e => { if (e.key === ' ') { space = false; c1.style.cursor = ''; } if (keyOf(e) === 'x' && mode === 'peek') { endPeek(); mode = null; } });
 document.addEventListener('pointerdown', e => { if (!$('pop').hidden && !e.target.closest('#pop,#rail,#tb,#sel')) hidePop(); }, true);
 
 /* ── 표제란 칸 누르기 ── */
@@ -573,8 +575,10 @@ function found(X, q, w) {
   const all = D.stacks.filter(s => !s.gone).flatMap(s => s.pages.flatMap(p => M.lines(p).map(l => Object.assign(l, { st: s })))), hit = all.filter(l => l.t && plain(l.t).includes(q)).sort((a, b) => b.at - a.at), un = all.filter(l => l.t === undefined), nm = D.stacks.filter(s => !s.gone && plain(s.title).includes(q));
   for (const s of nm) X.append(el('button', { cls: 'more', css: 'color:#17181A;font-weight:700;font-size:16px', on: { click: () => openStack(s) } }, s.title));
   for (const l of hit) { const c = el('canvas'); W.inkImage(c, l.ss, 34, w + 44); X.append(el('div', { cls: 'g', css: 'grid-template-columns:1fr' }, el('button', { cls: 'tx', 'aria-label': l.t + ' 쓴 자리로 가기', on: { click: () => goMark({ pg: l.pg, b: l.b, text: [] }) } }, c), el('small', { css: 'grid-column:1' }, `${l.st.title}, ${ago(l.at)}`))); }
-  const by = HY.link ? HY.link.found(X, q, w, new Set(hit.flatMap(l => l.ss))) : 0, no = !hit.length && !nm.length && !by ? el('p', {}, '읽어 둔 글씨 중에는 없어요.') : null; if (no) X.append(no); foundPdf(X, q, no);
-  if (un.length) X.append(ai ? el('button', { cls: 'more', css: 'color:#1C4E8F;font-weight:700', on: { click: e => readLines(un, e.currentTarget) } }, `아직 안 읽은 글씨 ${un.length}줄 읽기`) : el('p', { css: 'font-size:14px' }, `새로 쓴 ${un.length}줄은 아직 글자로 읽지 않았어요. 이 페이지를 Claude 안에서 열면 읽어서 찾을 수 있어요.`));
+  const tx = D.stacks.filter(s => !s.gone).flatMap(s => s.pages.filter(p => !p.gone).flatMap(p => p.S.filter(b => b.k === 't' && b.t1 === 0 && plain(b.g).includes(q)).map(b => ({ b, p, s })))).sort((a, b) => b.b.t0 - a.b.t0).slice(0, 60);
+  for (const { b, p, s } of tx) X.append(el('div', { cls: 'g', css: 'grid-template-columns:1fr' }, el('button', { cls: 'tx', css: 'text-align:left;font-size:16px;line-height:1.4', 'aria-label': b.g.slice(0, 40) + ' 쓴 자리로 가기', on: { click: () => goMark({ pg: p, b: b.b, text: [] }) } }, b.g.replace(/\s+/g, ' ').slice(0, 70)), el('small', { css: 'grid-column:1' }, `${s.title}, ${ago(b.t0)}`)));
+  const by = HY.link ? HY.link.found(X, q, w, new Set(hit.flatMap(l => l.ss))) : 0, no = !hit.length && !nm.length && !by && !tx.length ? el('p', {}, '읽어 둔 글씨 중에는 없어요.') : null; if (no) X.append(no); foundPdf(X, q, no);
+  if (un.length) X.append(ai ? el('button', { cls: 'more', css: 'color:#1C4E8F;font-weight:700', on: { click: e => readLines(un, e.currentTarget) } }, `아직 안 읽은 글씨 ${un.length}줄 읽기`) : el('p', { css: 'font-size:14px' }, HY.home ? '손글씨는 아직 글자로 읽지 못해요. 종이 이름, 글 상자, PDF 글자, 이어 둔 곳의 이름을 찾아요.' : `새로 쓴 ${un.length}줄은 아직 글자로 읽지 않았어요. 이 페이지를 Claude 안에서 열면 읽어서 찾을 수 있어요.`));
 }
 /* PDF 안 글자. 처음 한 번만 읽어 두고, 다음부터는 바로 찾는다 */
 async function foundPdf(X, q, no) {
@@ -845,11 +849,11 @@ function zip(name, text) {
   const L_ = [80, 75, 3, 4, ...H], C = [80, 75, 1, 2, ...le(20, 2), ...H, ...le(0, 2), ...le(0, 2), ...le(0, 2), ...le(0, 4), ...le(0, 4)], z = L_.length + n.length + d.length;
   return new Blob([new Uint8Array(L_), n, d, new Uint8Array(C), n, new Uint8Array([80, 75, 5, 6, 0, 0, 0, 0, 1, 0, 1, 0, ...le(C.length + n.length, 4), ...le(z, 4), 0, 0])], { type: 'application/zip' });
 }
-async function outHap() { const r = HY.quiz.back(st.pages); if (!r.n) return toast('아직 채점한 문제가 없어요. 문제 번호에 ○ 나 / 를 그어 주세요'); const know = st.pages.some(p => p.base && p.base.st); const j = JSON.stringify(r.j); await save('합격노트_겹에서.json', j); toast(`${r.n}문제를 담았어요. 합격노트의 "내 기록"에서 "백업 불러오기"로 고르면 ${know ? '복습 날짜까지' : '푼 기록이'} 이어져요`, '글로 복사', async () => { try { await navigator.clipboard.writeText(j); toast('복사했어요. 합격노트의 "백업 붙여 넣기"에 붙여 넣으세요'); } catch (e) { toast('여기서는 복사가 막혀 있어요. 내려받은 파일로 불러와 주세요'); } }); }
+async function outHap() { const r = HY.quiz.back(st.pages); if (!r.n) return toast('아직 채점한 문제가 없어요. 문제 번호에 ○ 나 / 를 그어 주세요'); const know = st.pages.some(p => p.base && p.base.st); const j = JSON.stringify(r.j); await save('합격노트_hy note에서.json', j); toast(`${r.n}문제를 담았어요. 합격노트의 "내 기록"에서 "백업 불러오기"로 고르면 ${know ? '복습 날짜까지' : '푼 기록이'} 이어져요`, '글로 복사', async () => { try { await navigator.clipboard.writeText(j); toast('복사했어요. 합격노트의 "백업 붙여 넣기"에 붙여 넣으세요'); } catch (e) { toast('여기서는 복사가 막혀 있어요. 내려받은 파일로 불러와 주세요'); } }); }
 async function outDxf() { const t = dxfText(), d = window.claude && await window.claude.use('downloads').catch(() => null); if (d) save(fileName('_DXF.zip'), zip(fileName('.dxf'), t)); else save(fileName('.dxf'), t); }
 async function backup(one) {
   const L_ = one ? [one] : D.stacks.filter(s => !s.gone), d = new Date(); toast('백업을 만드는 중이에요');
-  try { const z = await HY.keep.pack(L_, (i, n) => { if (n > 8) toast(`백업에 담는 중이에요 ${i}/${n}`); }); await save((one ? fileName('_백업') : `겹_백업_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`) + '.zip', z); if (z.miss) toast(`백업을 받았어요. 파일 ${z.miss}개는 아직 이 기기에 없어서 빠졌어요`); } catch (e) { console.error(e); toast('백업이 너무 커요. 종이를 하나씩 열어 "보내기"에서 따로 받아 주세요'); }
+  try { const z = await HY.keep.pack(L_, (i, n) => { if (n > 8) toast(`백업에 담는 중이에요 ${i}/${n}`); }); await save((one ? fileName('_백업') : `hy note_백업_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`) + '.zip', z); if (z.miss) toast(`백업을 받았어요. 파일 ${z.miss}개는 아직 이 기기에 없어서 빠졌어요`); } catch (e) { console.error(e); toast('백업이 너무 커요. 종이를 하나씩 열어 "보내기"에서 따로 받아 주세요'); }
 }
 /* 백업에 있는 것은 치웠던 것이어도 되살린다 */
 function restore(o, say_ = true) {

@@ -16,8 +16,8 @@ function guide() {
   if (inn) d.append(el('h2', {}, `${out}에서 열어 주세요`), el('p', {}, `${inn} 안에서 연 창에는 필기가 오래 남지 않아요.`), kakao ? '' : el('p', {}, `메뉴에서 "${out}로 열기"를 고르면 돼요.`),
     el('div', { cls: 'go' }, el('button', { type: 'button', on: { click: done } }, '여기서 보기'), kakao ? el('button', { type: 'button', cls: 'main', on: { click: () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); } } }, `${out}로 열기`) : ok));
   else d.append(el('h2', {}, '먼저 홈 화면에 넣어 주세요'), el('p', {}, `${br} 탭에 쓴 필기는 홈 화면 앱으로 넘어가지 않아요. 일주일 넘게 안 열면 지워지기도 해요.`),
-    el('ol', {}, row(ic(SHARE), '공유 단추를 눌러요', '안 보이면 점 세 개 안에 있어요'), row(ic(PLUS), '"홈 화면에 추가"를 골라요'), row(el('img', { src: 'icon-192.png', width: 34, height: 34, alt: '' }), '새로 생긴 hy 겹으로 열어요')),
-    wrote() ? el('p', {}, '여기에 이미 쓴 것은 백업을 받아 새 hy 겹에서 되살리면 돼요.') : '', el('div', { cls: 'go' }, ok));
+    el('ol', {}, row(ic(SHARE), '공유 단추를 눌러요', '안 보이면 점 세 개 안에 있어요'), row(ic(PLUS), '"홈 화면에 추가"를 골라요'), row(el('img', { src: 'icon-192.png', width: 34, height: 34, alt: '' }), '새로 생긴 hy note로 열어요')),
+    wrote() ? el('p', {}, '여기에 이미 쓴 것은 백업을 받아 새 hy note에서 되살리면 돼요.') : '', el('div', { cls: 'go' }, ok));
   document.body.append(d); d.addEventListener('close', () => d.remove()); d.tabIndex = -1; d.showModal(); d.focus();
 }
 const tab = ios && !app || !!inn && !app;
