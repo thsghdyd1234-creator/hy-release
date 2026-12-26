@@ -45,7 +45,7 @@ function go(how) {
   const K = kind(), [w, h] = size(), z = scaleOf(K); keep(); note(K); close(true);
   if (mode === 'new') {
     const d = new Date(), p = P.parse(K), nm = p.T.date ? P.when(K) + ' ' + p.T.n : `${d.getMonth() + 1}월 ${d.getDate()}일 ${p.T.g === 'base' ? how === 'book' ? '노트' : '종이' : p.T.n}`;
-    if (how === 'book') { const s = HY.book.make(p.T.date ? { day: '하루 계획', week: '한 주 계획', month: '달력', plan5: '공정표' }[p.t] : nm, { paper: K, wh: [w, h] }); s.pages[1].scale = z; HY.app.adopt(s, 1); } else HY.app.create(K, null, nm, w, h, null, z); return;
+    if (how === 'book') { const s = HY.book.make(p.T.date ? { day: '하루 계획', week: '한 주 계획', month: '달력', plan5: '공정표' }[p.t] : nm, { paper: K, wh: [w, h] }); s.pages[1].scale = z; HY.app.adopt(s, 1); } else HY.app.create(K, null, nm, w, h, null, z); if (S.z === 'gr' && p.T.g === 'base') { const { pg, st } = HY.app.s; pg.gr = 1; M.touchPage(pg); M.touchStack(st); if (!HY.app.LS.get('told-gr', 0)) { HY.app.LS.set('told-gr', 1); HY.app.toast('오른쪽이나 아래 끝에 쓰면 종이가 넓어져요'); } } return;
   }
   const st = at._st, book = HY.book.is(st);
   if (how === 'add') { HY.app.addPage({ kind: K, w: at.w, h: at.h, scale: z }); return; }

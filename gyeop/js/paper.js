@@ -138,7 +138,7 @@ def('hangul', 'hand', '한글 칸', (o, v) => { const { w, h, m, W } = o, c = +v
 def('staff', 'hand', '오선지', o => { const { w, h, m } = o, g = 1.9, n = floor((h - 2 * m) / 22), sp = (h - 2 * m - n * 4 * g) / max(1, n - 1), L = [], E = []; for (let i = 0; i < n; i++) { const y = m + i * (4 * g + sp); for (let k = 0; k < 5; k++) L.push(m, y + k * g, w - m, y + k * g); E.push(m, y, m, y + 4 * g, w - m, y, w - m, y + 4 * g); } o.l('d', .13, ...L).l('d', .2, ...E); });
 
 const GROUP = [['base', '기본'], ['study', '공부'], ['work', '설계'], ['plan', '계획'], ['hand', '글씨와 악보']], ORDER = Object.keys(TY);
-const SIZE = { a4: [210, 297, 'A4'], a4w: [297, 210, 'A4 가로'], b5: [182, 257, 'B5'], a5: [148, 210, 'A5'], a1w: [841, 594, 'A1 가로'] };
+const SIZE = { a4: [210, 297, 'A4'], a4w: [297, 210, 'A4 가로'], b5: [182, 257, 'B5'], a5: [148, 210, 'A5'], a1w: [841, 594, 'A1 가로'], gr: [420, 297, '넓어지는 종이'] };
 
 /* ── 이름 읽기 ── */
 const OLD = { line6: 'line:6', line7: 'line:7' }, memo = new Map();

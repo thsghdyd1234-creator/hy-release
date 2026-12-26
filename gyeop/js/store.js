@@ -112,8 +112,8 @@ function lines(pg) {
 }
 
 /* ── 담고 꺼내기 ── */
-const packS = s => [s.id, s.sh, s.k, s.c, s.w, s.t0, s.du, s.g || 0, enc(s.P), s.o || 0, s.dev];
-const openS = a => mkStroke({ id: a[0], sh: a[1], k: a[2], c: a[3], w: a[4], t0: a[5], du: a[6], g: a[7] || undefined, P: dec(a[8]), o: a[9] || undefined, dev: a[10] });
+const packS = s => [s.id, s.sh, s.k, s.c, s.w, s.t0, s.du, s.g || 0, enc(s.P), s.o || 0, s.dev, ...(s.f ? [s.f] : [])];
+const openS = a => mkStroke({ id: a[0], sh: a[1], k: a[2], c: a[3], w: a[4], t0: a[5], du: a[6], g: a[7] || undefined, P: dec(a[8]), o: a[9] || undefined, dev: a[10], f: a[11] || undefined });
 /* 밑그림. 무거운 것(사진, 도면 선, PDF)은 key 로 따로 담고 여기엔 이름표만 */
 const packBase = b => !b ? null : b.type === 'plan' ? { type: 'plan', ver: b.ver || 0 } : b.type === 'vec' ? { type: 'vec' } : Object.fromEntries(Object.entries(b).filter(([k]) => k[0] !== '_'));
 const packHist = pg => (pg.hist || []).map(h => ({ until: h.until, base: packBase(h.base) }));
@@ -121,10 +121,10 @@ const packMeta = pg => ({ base: pg.bm ? packBase(pg.base) : undefined, hist: pg.
 const packPage = pg => ({ ...packMeta(pg), dd: pg.dd, S: pg.S.filter(s => !s.seed && s.t1 !== -1).map(packS), rev: pg.rev });
 /* 묶음 기록 안의 쪽 한 줄. 늘 같은 값은 적지 않고, PDF 쪽은 [파일, 몇 쪽] 으로 줄인다 */
 const packPg = p => {
-  const o = { id: p.id, ord: p.ord, w: p.w, h: p.h }, b = p.base; if (p.kind !== 'plain') o.kind = p.kind; for (const k of ['om', 'gone', 'gm', 'scale', 'rev', 'name', 'auto', 'src', 'bk', 'bt']) if (p[k]) o[k] = p[k];
+  const o = { id: p.id, ord: p.ord, w: p.w, h: p.h }, b = p.base; if (p.kind !== 'plain') o.kind = p.kind; for (const k of ['om', 'gone', 'gm', 'scale', 'rev', 'name', 'auto', 'src', 'bk', 'bt', 'gr']) if (p[k]) o[k] = p[k];
   if (b) { if (b.type === 'pdf' && b.tone === undefined) o.pdf = [b.key, b.n]; else o.base = b.type === 'q' ? { type: 'q', n: b.n, w: b.w, from: b.from, q: { id: b.q.id, exam: b.q.exam, subject: b.q.subject, stem: '문제를 불러오는 중이에요' } } : packBase(b); } if (p.tm) o.tm = p.tm; return o; // 문제 글은 쪽 기록에 — 묶음 기록 하나가 너무 커지지 않게
 };
-const openPg = (p, t) => lay(mkPage({ id: p.id, w: p.w, h: p.h, kind: p.kind || 'plain', scale: p.scale || 0, name: p.name || '', base: p.pdf ? { type: 'pdf', key: p.pdf[0], n: p.pdf[1], x: 0, y: 0, w: p.w, h: p.h } : p.base || null, auto: p.auto || 0, rev: 0, ord: p.ord, om: p.om || 0, gone: p.gone || 0, gm: p.gm || 0, bk: p.bk || 0, bt: p.bt || 0, ...(p.src ? { src: p.src } : {}), ...(p.tm ? { tm: p.tm } : {}) }), t);
+const openPg = (p, t) => lay(mkPage({ id: p.id, w: p.w, h: p.h, kind: p.kind || 'plain', scale: p.scale || 0, name: p.name || '', base: p.pdf ? { type: 'pdf', key: p.pdf[0], n: p.pdf[1], x: 0, y: 0, w: p.w, h: p.h } : p.base || null, auto: p.auto || 0, rev: 0, ord: p.ord, om: p.om || 0, gone: p.gone || 0, gm: p.gm || 0, bk: p.bk || 0, bt: p.bt || 0, ...(p.gr ? { gr: 1 } : {}), ...(p.src ? { src: p.src } : {}), ...(p.tm ? { tm: p.tm } : {}) }), t);
 const packStack = st => ({ id: st.id, title: st.title, made: st.made, seen: st.seen, gone: st.gone, m: st.m, sample: st.sample || 0, rv: 1, files: st.files && Object.keys(st.files).length ? st.files : undefined, book: st.book || undefined, src: st.src || undefined, from: st.from || undefined, subs: st.subs || undefined, fo: st.fo || undefined, fm: st.fm || undefined, pin: st.pin || undefined, lk: st.lk || undefined, pm: st.pm || undefined, pages: every(arrange(st)).map(packPg) });
 
 /* 다른 곳에서 온 기록을 합치기 — 획은 합집합, 지움은 나중 것, 장은 나중에 고친 것 */
@@ -152,7 +152,7 @@ function mergeStack(r) {
   if (r.src && !st.src) st.src = r.src; if (r.from && !st.from) st.from = r.from; for (const k in r.subs || {}) { const c = (st.subs = st.subs || {})[k]; if (!c || r.subs[k].t > c.t) st.subs[k] = r.subs[k]; }   // 받은 종이
   for (const k in r.files || {}) { const c = st.files[k], n = r.files[k]; if (!c) st.files[k] = { ...n }; else { if ((n.gm || 0) > (c.gm || 0)) { c.gone = n.gone || 0; c.gm = n.gm; if (n.src) c.src = { ...n.src }; } for (const q in n) if (!c[q] && q !== 'gone') c[q] = n[q]; } }
   const has = new Map(every(st).map(p => [p.id, p]));
-  for (const p of r.pages || []) { const pg = has.get(p.id); if (!pg) { const n = openPg(p, r.made); has.set(n.id, n); st.pages.push(n); continue; } if ((p.gm || 0) > (pg.gm || 0)) { pg.gone = p.gone || 0; pg.gm = p.gm; } if ((p.bt || 0) > (pg.bt || 0)) { pg.bk = p.bk || 0; pg.bt = p.bt; } if (p.ord !== undefined && (pg.ord === undefined || (p.om || 0) > (pg.om || 0))) { pg.ord = p.ord; pg.om = p.om || 0; } if (p.base && p.base.asset && pg.base && !pg.base.asset) pg.base.asset = p.base.asset; if (newer && !pg.base) pg.kind = p.kind || 'plain'; }
+  for (const p of r.pages || []) { const pg = has.get(p.id); if (!pg) { const n = openPg(p, r.made); has.set(n.id, n); st.pages.push(n); continue; } if ((p.gm || 0) > (pg.gm || 0)) { pg.gone = p.gone || 0; pg.gm = p.gm; } if (p.gr && (p.w > pg.w || p.h > pg.h)) { pg.gr = 1; pg.w = Math.max(pg.w, p.w); pg.h = Math.max(pg.h, p.h); } if ((p.bt || 0) > (pg.bt || 0)) { pg.bk = p.bk || 0; pg.bt = p.bt; } if (p.ord !== undefined && (pg.ord === undefined || (p.om || 0) > (pg.om || 0))) { pg.ord = p.ord; pg.om = p.om || 0; } if (p.base && p.base.asset && pg.base && !pg.base.asset) pg.base.asset = p.base.asset; if (newer && !pg.base) pg.kind = p.kind || 'plain'; }
   return arrange(st);
 }
 /* 내 것이 계정에 적힌 묶음보다 앞서 있나 (앞서 있으면 올려야 다른 기기가 안다) */

@@ -88,6 +88,8 @@ function hiPath(P, w, q) {
 }
 
 /* 획을 캔버스에 (좌표계는 이미 mm) */
+/* 연필 가루: 종이 결에 걸린 듯 군데군데 비어 있다 */
+const GR = new Map(); function grain(g, c) { let v = GR.get(c); if (!v) { const n = 128, k = document.createElement('canvas'); k.width = k.height = n; const q = k.getContext('2d'); q.fillStyle = c; q.fillRect(0, 0, n, n); const d = q.getImageData(0, 0, n, n); let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647, b = Array.from({ length: n * n }, rnd); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const at = (i, j) => b[((y + j + n) % n) * n + (x + i + n) % n], m = (at(0, 0) * 2 + at(1, 0) + at(-1, 0) + at(0, 1) + at(0, -1)) / 6; d.data[(y * n + x) * 4 + 3] = m > .6 ? 70 : m > .5 ? 165 : 245; } q.putImageData(d, 0, 0); v = k; GR.set(c, k); } const p = g.createPattern(v, 'repeat'); p.setTransform(new DOMMatrix([.13, 0, 0, .13, 0, 0])); return p; }
 function drawStroke(g, s, color, dark) {
   if (s.k === 'l') return; if (s.k === 'm' || s.k === 'i' || s.k === 't') return HY.stick.draw(g, s, dark);
   if (!s.path) s.path = s.k === 'h' && !s.g && s.P.length > 3 ? hiPath(s.P, s.w) : s.k === 'h' || s.g ? centerPath(s.P, s.g !== 'L' && s.g !== 'R', s.g === 'R' || s.g === 'E') : outlinePath(s.P, s.w);
@@ -96,6 +98,7 @@ function drawStroke(g, s, color, dark) {
     g.save(); if (!dark) g.globalCompositeOperation = 'multiply'; g.globalAlpha *= dark ? .3 : .42;
     g.strokeStyle = c; g.lineWidth = s.w; g.lineCap = s.g ? 'butt' : 'round'; g.lineJoin = 'round'; g.stroke(s.path); g.restore();
   } else if (s.g) { g.strokeStyle = c; g.lineWidth = s.w; g.lineCap = g.lineJoin = 'round'; g.stroke(s.path); }
+  else if (s.f === 'n') { g.save(); g.globalAlpha *= .82; g.fillStyle = grain(g, c); g.fill(s.path); g.restore(); }
   else { g.fillStyle = c; g.fill(s.path); }
 }
 

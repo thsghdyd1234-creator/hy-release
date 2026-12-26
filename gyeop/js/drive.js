@@ -231,6 +231,12 @@ const office = {
     const r = await inDir('file', p => { const b = new Blob([f], { type: m }), meta = { name: f.name.replace(/\.[^.]+$/, ''), mimeType: GA + KIND[k].t, parents: [p], appProperties: { hy: 'o' } }; return f.size > 5e6 ? big(meta, b, 'o' + f.name + f.size + f.lastModified, p => S.onsend && S.onsend(p)) : g('POST', '/upload/drive/v3/files', { q: { uploadType: 'multipart', fields: 'id' }, ...multi(meta, b, m), ms: 180000 }); }); S.onsend && S.onsend(0);
     const d = { id: r.id, k }; try { const b = await office.pdf(d), i = await office.meta(d); return { d: { ...d, at: i.modifiedTime }, b }; } catch (e) { await g('DELETE', 'files/' + r.id).catch(() => { }); throw e; }
   },
+  /* 손글씨 읽기: 그림을 잠깐 구글 문서로 바꿔 글자를 얻고 바로 지운다. [번호] 를 달아 보낸 줄은 번호별로 나눠 준다 */
+  async hand(blob, whole) {
+    const r = await inDir('file', p => g('POST', '/upload/drive/v3/files', { q: { uploadType: 'multipart', fields: 'id', ocrLanguage: 'ko' }, ...multi({ name: '글씨 읽는 중', mimeType: GA + 'document', parents: [p], appProperties: { hy: 'o' } }, blob, 'image/png'), ms: 120000 }));
+    let t; try { t = new TextDecoder().decode(await g('GET', `files/${r.id}/export`, { q: { mimeType: 'text/plain' }, raw: true, ms: 60000 })); } finally { await g('DELETE', 'files/' + r.id).catch(() => { }); }
+    t = t.replace(/^\uFEFF|\r/g, '').replace(/^_{5,}$/gm, ''); if (whole) return t.trim(); const o = {}, q = t.split(/[\[［(【]\s*(\d{1,2})\s*[\]］)】]/); for (let i = 1; i < q.length; i += 2) if (!o[q[i]]) o[q[i]] = q[i + 1].replace(/\s+/g, ' ').trim(); if (!Object.keys(o).length) throw { say: '이번에는 읽지 못했어요' }; return o;
+  },
   async back(d) { return new Blob([await g('GET', `files/${d.id}/export`, { q: { mimeType: KIND[d.k].m }, raw: true, ms: 180000 })], { type: KIND[d.k].m }); }
 };
 HY.gd = {
