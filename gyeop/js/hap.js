@@ -6,15 +6,16 @@
 (function () {
 'use strict';
 const HY = window.HY, { min, max, abs, round } = Math, A_ = HY.app, M = HY.store, D = M.D, Q = HY.quiz, el = A_.el, $ = id => document.getElementById(id);
-const APP = $('app'), P = $('hap'), S = $('spine'), SP = 14, SRC = P.dataset.src || '';
-const C = Object.assign({ on: false, r: .5, swap: false, follow: true, tip: true }, A_.LS.get('split', {})), save = () => A_.LS.set('split', { on: C.on, r: C.r, swap: C.swap, follow: C.follow, tip: C.tip });
+const APP = $('app'), P = $('hap'), S = $('spine'), SP = 14, SRC = HY.pane ? '' : P.dataset.src || '', Q2 = $('two');
+const C = Object.assign({ on: false, r: .5, swap: false, follow: true, tip: true }, A_.LS.get('split', {})), save = () => HY.pane || A_.LS.set('split', { on: C.on, r: C.r, swap: C.swap, follow: C.follow, tip: C.tip });
 let F = null, now = null, seen = '', mine = false, took = 0, tick = 0, eye = null, bad = 0;
 
 /* ── 나란히 놓기 ── */
 const lefty = () => document.body.classList.contains('lefty'), BD = document.body, tall = () => BD.clientWidth < BD.clientHeight * .98;
 const first = () => tall() ? !C.swap : lefty() === C.swap;       // 합격노트가 왼쪽(위)인가: 펜 쥔 손 쪽에 종이를 둔다
+const P_ = P;
 function place(quick) {
-  document.body.classList.toggle('split', C.on); P.hidden = S.hidden = !C.on; if (!C.on) { APP.style.cssText = ''; return A_.relayout(quick); }
+  const two = !!(HY.two && HY.two.on), any = C.on || two, P = two ? Q2 : P_; document.body.classList.toggle('split', any); document.body.classList.toggle('duo', two); P_.hidden = !C.on; Q2.hidden = !two; S.hidden = !any; if (!any) { APP.style.cssText = ''; return A_.relayout(quick); }
   const v = tall(), T = v ? BD.clientHeight : BD.clientWidth, lo = min(v ? 280 : 330, T * .4), hi = T - SP - min(v ? 330 : 380, T * .45), h = max(lo, min(hi, round(T * C.r - SP / 2))), f = first(), at = (n, a, z, low) => { n.style.cssText = v ? `left:0;right:0;top:${a}px;height:${z}px;bottom:auto${low ? '' : ';--sb:0px'}` : `top:0;bottom:0;left:${a}px;width:${z}px;right:auto`; };   // 위쪽에 놓인 것은 홈 막대와 상관이 없다
   at(P, f ? 0 : T - h, h, !f); at(S, f ? h : T - h - SP, SP); at(APP, f ? h + SP : 0, T - h - SP, f); P.classList.toggle('hi', v && f); S.className = v ? 'v' : ''; S.setAttribute('aria-orientation', v ? 'horizontal' : 'vertical'); S.setAttribute('aria-valuenow', round(h / T * 100)); A_.relayout(quick);
 }
@@ -27,7 +28,7 @@ const gate = () => { const d = REAL && doc(); if (!d) return false; const g = d.
 const edgy = () => { try { const d = doc(), n = d.createElement('i'); n.style.cssText = 'position:fixed;width:1px;height:env(safe-area-inset-bottom,0px)'; d.body.append(n); const h = n.offsetHeight; n.remove(); return h > 0; } catch (e) { return false; } };
 const doc = () => { try { return F.contentDocument; } catch (e) { return null; } };
 function open(hash) {
-  if (!SRC) return; A_.hidePop(); if (!F) { P.textContent = ''; P.append(el('p', { cls: 'wait' }, '합격노트를 펴는 중이에요')); F = el('iframe', { title: '합격노트', allow: 'clipboard-write; clipboard-read' }); F.src = SRC + (hash ? '#' + hash : ''); F.onload = () => { bad = 0; paper(); if (HY.penTap) { const d = doc(); if (d && !d._pt) { d._pt = 1; try { HY.penTap(d); } catch (e) { } } } P.classList.toggle('own', edgy()); if (REAL) { P.classList.remove('up'); seen = ''; now = null; } }; P.append(F); }
+  if (!SRC) return; if (HY.two && HY.two.on) return HY.two.close().then(() => open(hash)); A_.hidePop(); if (!F) { P.textContent = ''; P.append(el('p', { cls: 'wait' }, '합격노트를 펴는 중이에요')); F = el('iframe', { title: '합격노트', allow: 'clipboard-write; clipboard-read' }); F.src = SRC + (hash ? '#' + hash : ''); F.onload = () => { bad = 0; paper(); if (HY.penTap) { const d = doc(); if (d && !d._pt) { d._pt = 1; try { HY.penTap(d); } catch (e) { } } } P.classList.toggle('own', edgy()); if (REAL) { P.classList.remove('up'); seen = ''; now = null; } }; P.append(F); }
   const was = C.on; C.on = true; save(); place(); A_.tools(); if (!was) { hello(); wake(); if (hn()) sendUp(); } if (!tick) tick = setInterval(look, 500); if (hash && hn()) F.contentWindow.location.hash = hash;
 }
 /* 처음 폈을 때 한 번: 무엇이 이어지는지 */
@@ -56,13 +57,13 @@ const SNAP = [1 / 3, .4, .5, .6, 2 / 3];
 S.addEventListener('pointerdown', e => {
   if (e.target.closest('button.link')) return; e.preventDefault(); const v = tall(), T = v ? BD.clientHeight : BD.clientWidth, o = BD.getBoundingClientRect(), pos = q => v ? q.clientY - o.top : q.clientX - o.left, p0 = pos(e), f = first(), r0 = C.r; let go = false, raf = 0, r = r0; try { S.setPointerCapture(e.pointerId); } catch (_) { }
   document.body.classList.add('dragging');
-  const mv = q => { const p = pos(q); if (!go && abs(p - p0) < 5) return; go = true; r = f ? p / T : 1 - p / T; const s = SNAP.find(x => abs(x - r) < .018); C.r = s || max(.12, min(.88, r)); P.classList.toggle('shut', r < .17); if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(true); }); };
-  const up = () => { S.removeEventListener('pointermove', mv); S.removeEventListener('pointerup', up); S.removeEventListener('pointercancel', up); cancelAnimationFrame(raf); document.body.classList.remove('dragging'); P.classList.remove('shut'); if (!go) return menu(); if (r < .17) { C.r = r0; return close(); } C.r = max(.25, min(.75, C.r)); save(); place(); };
+  const mv = q => { const p = pos(q); if (!go && abs(p - p0) < 5) return; go = true; r = f ? p / T : 1 - p / T; const s = SNAP.find(x => abs(x - r) < .018); C.r = s || max(.12, min(.88, r)); (C.on ? P : Q2).classList.toggle('shut', r < .17); if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(true); }); };
+  const up = () => { S.removeEventListener('pointermove', mv); S.removeEventListener('pointerup', up); S.removeEventListener('pointercancel', up); cancelAnimationFrame(raf); document.body.classList.remove('dragging'); P.classList.remove('shut'); Q2.classList.remove('shut'); const two = !C.on; if (!go) return two ? HY.two.menu(S.querySelector('i')) : menu(); if (r < .17) { C.r = r0; return two ? HY.two.close() : close(); } C.r = max(.25, min(.75, C.r)); save(); place(); };
   S.addEventListener('pointermove', mv); S.addEventListener('pointerup', up); S.addEventListener('pointercancel', up);
 });
-S.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (k) { e.preventDefault(); C.r = max(.25, min(.75, C.r + (first() ? k : -k) * .02)); save(); place(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); menu(); } });
+S.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (k) { e.preventDefault(); C.r = max(.25, min(.75, C.r + (first() ? k : -k) * .02)); save(); place(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); C.on ? menu() : HY.two.menu(S.querySelector('i')); } });
 S.addEventListener('touchmove', e => e.cancelable && e.preventDefault(), { passive: false });
-let rz = 0; addEventListener('resize', () => { if (!C.on) return; clearTimeout(rz); rz = setTimeout(() => place(), 40); });
+let rz = 0; addEventListener('resize', () => { if (!C.on && !(HY.two && HY.two.on)) return; clearTimeout(rz); rz = setTimeout(() => place(), 40); });
 const LINK = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8H8a4 4 0 0 0 0 8h2"/><path d="M14 8h2a4 4 0 0 1 0 8h-2"/>${on ? '<path d="M8.500 12h7"/>' : '<path d="m10.500 4 1 2.500M13.500 20l-1-2.500"/>'}</g></svg>`;
 function link() { let b = S.querySelector('.link'); if (!b) S.append(b = el('button', { cls: 'link', on: { click: () => setFollow(!C.follow) } })); b.classList.toggle('on', C.follow); b.innerHTML = LINK(C.follow); b.setAttribute('aria-pressed', C.follow); b.setAttribute('aria-label', C.follow ? '문제를 따라가는 중. 누르면 이 종이에 머물러요' : '이 종이에 머무는 중. 누르면 문제를 따라가요'); b.title = C.follow ? '문제를 따라가는 중' : '이 종이에 머무는 중'; }
 /* 문제를 풀면 그 문제의 종이가 펴진다. 개념은 넘겨도 내가 쓰던 종이가 그대로 있다. 실을 따라 넘어온 뒤에도 그렇다 */
@@ -256,7 +257,7 @@ async function cap(n) {
   if (n === 'downloads') return { save: o => x.save({ ...o }) };
   return x;
 }
-HY.hap = { show, inRun, real: REAL, get have() { return !!SRC; }, get on() { return C.on; }, get off() { return !C.on; }, get now() { return now; }, get cfg() { return C; }, hn, doc, act, press, stay, sheet, cap, open, close, toggle, swap, place, menu, look, follow, setFollow, moved, wrote, sweep, sendUp, restore, wrongs, hit, bar: () => bar(now), flip() { const p = A_.s.pg; if ((p && p.id) !== bk || p && p.ver !== bv && alone(p)) bar(now); },
+HY.hap = { show, inRun, real: REAL, get have() { return !!SRC; }, get on() { return C.on; }, get off() { return !C.on; }, get now() { return now; }, get cfg() { return C; }, hn, doc, act, press, stay, sheet, cap, open, close, toggle, swap, half() { C.r = .5; save(); place(); }, place, menu, look, follow, setFollow, moved, wrote, sweep, sendUp, restore, wrongs, hit, bar: () => bar(now), flip() { const p = A_.s.pg; if ((p && p.id) !== bk || p && p.ver !== bv && alone(p)) bar(now); },
   start() { $('bHap').hidden = !SRC; $('bHap').onclick = toggle; S.append(el('i')); link(); if (C.on && SRC) { C.on = false; open(); } },
   guard() { if (!C.on) return; P.classList.add('hold'); clearTimeout(this.g); this.g = setTimeout(() => P.classList.remove('hold'), 700); } };   // 쓰는 동안 손바닥이 합격노트를 누르지 않게
 })();

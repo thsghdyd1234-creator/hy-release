@@ -119,16 +119,29 @@ async function sharp(b, w, h, s) { if (!b || b.type !== 'pdf') return null; cons
 /* ── 글자: PDF에 든 글을 자리까지 모아 둔다 (tx:<파일>). 쪽마다 [글, x, y, 너비, 높이] mm ── */
 const words = new Map(), busy = new Map();
 const flat = t => t.toLowerCase().normalize('NFC').replace(/[\s.,!?'"~:;()·\u00ad\u200b]/g, '');
+/* 한 쪽의 글 조각 */
+async function words1(key, n) { const p = await (await doc(key)).getPage(n), v = p.getViewport({ scale: 1 }), c = await p.getTextContent({ disableCombineTextItems: false }), L = []; for (const q of c.items) { if (!q.str || !q.str.trim()) continue; const m = window.pdfjsLib.Util.transform(v.transform, q.transform), z = Math.hypot(m[2], m[3]) || q.height, up = abs(m[1]) > abs(m[0]), r1 = v => round(v * 10) / 10; L.push(up ? [q.str, r1((m[4] - (m[1] < 0 ? z : 0)) * MM), r1((m[5] - (m[1] < 0 ? q.width : 0)) * MM), r1(z * MM), r1(q.width * MM)] : [q.str, r1(m[4] * MM), r1((m[5] - z * .86) * MM), r1(q.width * MM), r1(z * 1.12 * MM)]); } return L; }
 async function text(key, prog) {
   if (words.has(key)) return words.get(key); if (busy.has(key)) return busy.get(key);
   const go = using(key, async () => {
     let t = await M.kv.get('tx:' + key);
-    if (!t) { const d = await doc(key); t = []; for (let i = 1; i <= d.numPages; i++) { const p = await (await doc(key)).getPage(i), v = p.getViewport({ scale: 1 }), c = await p.getTextContent({ disableCombineTextItems: false }), L = []; for (const q of c.items) { if (!q.str || !q.str.trim()) continue; const m = window.pdfjsLib.Util.transform(v.transform, q.transform), z = Math.hypot(m[2], m[3]) || q.height, up = abs(m[1]) > abs(m[0]), r1 = v => round(v * 10) / 10; L.push(up ? [q.str, r1((m[4] - (m[1] < 0 ? z : 0)) * MM), r1((m[5] - (m[1] < 0 ? q.width : 0)) * MM), r1(z * MM), r1(q.width * MM)] : [q.str, r1(m[4] * MM), r1((m[5] - z * .86) * MM), r1(q.width * MM), r1(z * 1.12 * MM)]); } t.push(L); if (i % 6 === 0) { prog && prog(i, d.numPages); await new Promise(r => setTimeout(r, 0)); } } await M.kv.put('tx:' + key, t); }
+    if (!t) { const d = await doc(key); t = []; for (let i = 1; i <= d.numPages; i++) { const L = await words1(key, i); t.push(L); if (i % 6 === 0) { prog && prog(i, d.numPages); await new Promise(r => setTimeout(r, 0)); } } await M.kv.put('tx:' + key, t); }
     const o = t.map(L => { let f = '', at = []; L.forEach((q, i) => { const s = flat(q[0]); for (let k = 0; k < s.length; k++) at.push(i); f += s; }); return { L, f, at }; }); o.empty = !o.some(q => q.f.length > 3); words.set(key, o); return o;
   }); busy.set(key, go); try { return await go; } finally { busy.delete(key); }
 }
 /* 글자 폭 어림: 한글 1, 띄어쓰기와 점은 가늘게 */
 const wide_ = c => /[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(c) ? 1 : /[\s.,:;'!|il()·]/.test(c) ? .29 : /[A-Z%@m]/.test(c) ? .7 : .57;
+/* ── 글줄에 붙는 형광펜 ── 그은 자리의 글줄을 찾아 [왼쪽, 오른쪽, 가운데 높이, 굵기] 로 돌려준다. 글 위가 아니거나 여러 줄에 걸치면 null */
+const one = new Map();
+function ready(b) { if (!b || b.type !== 'pdf') return; const k = id(b), w = words.get(b.key); if (one.has(k)) return; if (w) { one.set(k, w[b.n - 1] ? w[b.n - 1].L : []); return; } one.set(k, null); words1(b.key, b.n).then(L => one.set(k, L)).catch(() => one.delete(k)); if (one.size > 60) one.delete(one.keys().next().value); }
+/* 한 줄의 글자를 왼쪽부터 [왼쪽, 오른쪽, 낱말의 처음인가, 낱말의 끝인가]. 글자마다 따로 든 PDF 도 있어서 조각이 아니라 글자로 본다 */
+function glyphs(R, h) { const G = []; for (const q of R) { const C = [...q[0]], T = C.reduce((a, c) => a + wide_(c), 0) || 1; let u = 0; for (const c of C) { const a = q[1] + q[3] * u / T; u += wide_(c); if (/\S/.test(c)) G.push([a, q[1] + q[3] * u / T, 0, 0]); } } G.sort((a, b) => a[0] - b[0]); G.forEach((g, k) => { g[2] = !k || g[0] - G[k - 1][1] > h * .13; g[3] = k === G.length - 1 || G[k + 1][0] - g[1] > h * .13; }); return G; }
+function snap(b, P) {
+  const L = b && b.type === 'pdf' && one.get(id(b)); if (!L || !L.length || P.length < 6) return null; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, sy = 0; for (let i = 0; i < P.length; i += 3) { x0 = min(x0, P[i]); x1 = max(x1, P[i]); y0 = min(y0, P[i + 1]); y1 = max(y1, P[i + 1]); sy += P[i + 1]; } const y = sy / (P.length / 3), hit = L.filter(q => q[3] >= q[4] * .4 && y > q[2] - q[4] * .22 && y < q[2] + q[4] * 1.22 && q[1] < x1 && q[1] + q[3] > x0); if (!hit.length || x1 - x0 < 1.5) return null;
+  const c = q => abs(q[2] + q[4] / 2 - y), m = hit.reduce((a, q) => c(q) < c(a) ? q : a), row = hit.filter(q => abs(q[2] + q[4] / 2 - m[2] - m[4] / 2) < m[4] * .45).sort((a, q) => a[1] - q[1]), h = max(...row.map(q => q[4])); if (y1 - y0 > h * 1.5) return null;
+  const all = L.filter(q => abs(q[2] + q[4] / 2 - m[2] - m[4] / 2) < m[4] * .45), G = glyphs(all, h), F = G.filter(g => (g[0] + g[1]) / 2 > x0 && (g[0] + g[1]) / 2 < x1); if (!F.length) return null;
+  const pin = (x, side, flag, g0) => { const W = G.filter(g => g[flag] && abs(g[side] - x) < h * .85), g = W.length ? W.reduce((a, g) => abs(g[side] - x) < abs(a[side] - x) ? g : a) : g0; return g[side]; }, l = pin(x0, 0, 2, F[0]), r = pin(x1, 1, 3, F[F.length - 1]), t = min(...row.map(q => q[2])), e = max(...row.map(q => q[2] + q[4])); return r - l < h * .3 ? null : [l - h * .04, r + h * .04, (t + e) / 2, (e - t) * 1.02];
+}
 /* 한 쪽에서 찾기 → 걸린 글 조각의 네모와 앞뒤 글 */
 function hits(o, n, q, cap = 4) {
   const P = o[n - 1], out = []; if (!P) return out; for (let i = P.f.indexOf(q); i >= 0 && out.length < cap; i = P.f.indexOf(q, i + q.length)) {
@@ -149,6 +162,6 @@ async function outline(key) {
 }
 const unlock = async (key, pw) => { try { const b = await blobOf(key); const d = await read({ blob: b }, pw); d.destroy(); } catch (e) { return false; } PW.set(key, pw); docs.delete(key); forget(key); [...asked].forEach(k => k.startsWith(key + ':') && asked.delete(k)); return true; };
 function forget(key) { for (const m of [low, hot]) for (const [k, c] of [...m]) if (!key || k.startsWith(key + ':')) { drop(c); m.delete(k); } bad.clear(); }
-const api = HY.pdf = { add, read, print, draw, want, sharp, small, text, words, flat, hits, scales, outline, blobOf, fileOf, coming, open: k => docs.has(k) || held.has(k) || pend.has(k), forget, page, doc, lib, load, MM, tiny, low, hot, bad, unlock, ondraw: null, onsmall: null, onlock: null, get idle() { return !run && !next(); } };
+const api = HY.pdf = { shot, ready, snap, one, add, read, print, draw, want, sharp, small, text, words, flat, hits, scales, outline, blobOf, fileOf, coming, open: k => docs.has(k) || held.has(k) || pend.has(k), forget, page, doc, lib, load, MM, tiny, low, hot, bad, unlock, ondraw: null, onsmall: null, onlock: null, get idle() { return !run && !next(); } };
 addEventListener('online', () => { const L = [...bad.keys()]; bad.clear(); for (const [k, q] of [...docs]) if (!q.d) docs.delete(k); if (L.length && api.ondraw) for (const q of todo) api.ondraw(q.b); });
 })();

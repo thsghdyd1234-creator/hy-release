@@ -346,7 +346,7 @@ body.drop::after{content:"여기에 놓으면 종이가 돼요";position:fixed;i
 #spine .link svg{width:22px;height:22px}
 #spine .link.on{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 #bHap[hidden]{display:none}
-.split #bHap{background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.split:not(.duo) #bHap{background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--rule)}
 /* 종이 아래 한 줄 */
 #qbar{position:absolute;left:142px;right:14px;bottom:max(14px,var(--sb));margin:auto;width:fit-content;max-width:calc(100cqw - 160px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;background:var(--sheet);border:1.3px solid var(--rule);border-radius:4px;padding:5px;z-index:2;white-space:nowrap}
 #qbar[hidden]{display:none}
@@ -604,3 +604,26 @@ body,#app,#rail,#desk{background-image:var(--deskim,none)}body.past,body.past #a
 #lk .seg{display:flex;border:1.2px solid var(--rule);border-radius:4px;overflow:hidden}#lk .seg button{flex:1;height:38px;border-left:1px solid var(--soft);font-size:14px}#lk .seg button:first-child{border-left:0}#lk .seg button.on{background:var(--ink);color:var(--sheet);font-weight:700}
 #pp .cs{flex-wrap:wrap}
 #pp .op label{white-space:nowrap}@container app (max-width:640px){#pp .op{gap:8px 9px}#pp .sg button{padding:0 6.5px}}
+
+/* ── 확대 칸 ── 아래에 붙는 큰 칸. 종이 위의 파란 네모가 이 칸이 보는 자리다 */
+#zm{position:absolute;z-index:3;background:var(--sheet);border:1.5px solid #1C4E8F;border-radius:6px;overflow:hidden;box-sizing:content-box;margin:-1.5px}
+#zm[hidden]{display:none}
+#zm .zb{height:46px;display:flex;align-items:stretch;border-bottom:1.3px solid var(--rule);color:var(--ink)}
+#zm .zb i{flex:1}
+#zm .zb button{min-width:44px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;color:inherit;background:none;border:0;white-space:nowrap}
+#zm .zb svg{width:20px;height:20px;flex:none}
+#zm .zc{position:relative}
+#zm canvas{position:absolute;left:0;top:0;touch-action:none}
+body.wide #zm .zb{height:46px}
+@media (max-width:520px){#zm .zb button{min-width:40px;padding:0 6px}#zm .zb .t span{display:none}}
+/* ── 노트 두 권 ── */
+#two{position:absolute;overflow:hidden;background:var(--sheet)}
+#two[hidden]{display:none}
+#two iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .2s}
+#two.up iframe{opacity:1}
+#two .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);padding:24px;text-align:center}
+#two.up .wait{display:none}
+.dragging #two iframe{pointer-events:none}
+#two.shut iframe{opacity:.25}
+.duo #spine .link{display:none}
+.two_{max-height:52vh;overflow:auto;-webkit-overflow-scrolling:touch}

@@ -33,7 +33,7 @@ function drawPaper(g, pg, px, o = {}) {
   if (b && !o.noBase) {
     g.globalAlpha = b.tone === undefined || b.type === 'cad' ? 1 : b.tone;
     if (b.type === 'img') { const I = img.get(b.key); if (I) g.drawImage(I, b.x || 0, b.y || 0, b.w, b.h); }
-    if (b.type === 'pdf') HY.pdf.draw(g, b, px, W, H, o);
+    if (b.type === 'pdf') { HY.pdf.draw(g, b, px, W, H, o); if (o.part) { const q = o.part, r = q.r; g.drawImage(q.cv, r[0], r[1], r[2] - r[0], r[3] - r[1]); } }
     if (b.type === 'cad') HY.cad.draw(g, b, px);
     if (b.type === 'q') HY.quiz.draw(g, pg, b, px);
     if (b.type === 'u') HY.quiz.drawUnit(g, pg, b);

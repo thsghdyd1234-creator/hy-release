@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });   // 브라우저가 자리를 비울 때 이 앱의 기록은 남겨 달라고 한다
-if (!('serviceWorker' in navigator)) return;
+if (!('serviceWorker' in navigator)) return; try { if (window.parent !== window && /[?&]two=/.test(location.search)) return; } catch (e) { }   // 옆 칸은 큰 창이 바꿀 때 같이 바뀐다
 /* 새 판은 받자마자 자리를 잡는다. 막 연 창이고 아직 손대지 않았으면 바로 바꿔 펴고, 쓰던 중이면 물어본다. 로그인하고 돌아온 창과 받은 링크를 여는 창은 끊지 않는다 */
 let had = !!navigator.serviceWorker.controller, used = !!(location.hash || location.search), told = false;
 for (const k of ['pointerdown', 'keydown']) addEventListener(k, () => { used = true; }, { capture: true, passive: true });

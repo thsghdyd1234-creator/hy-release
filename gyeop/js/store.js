@@ -300,5 +300,5 @@ function sheetEdit(pg, fn) {
   return { undo: () => put(old), redo: () => put(neu.map(s => ({ ...s, gone: s.gone }))), pg, t };
 }
 
-HY.store = { D, S, get kv() { return kv; }, base, use, now, get dev() { return dev; }, uid, every, arrange, lay, mkStroke, mkSheet, mkPage, mkStack, sheetsOf, events, alive, marks, lines, dirtyCache, touchPage, touchStack, homeOf, upOf, mkFold, touchFold, mergeFolds, edit, sheetEdit, packPage, packStack, mergePage, mergeStack, slot, bye, loadLocal, connect, reseed, flushLocal, flushCloud, openS, packS, openPg, hash };
+HY.store = { D, S, get kv() { return kv; }, base, use, now, get dev() { return dev; }, uid, every, arrange, lay, mkStroke, mkSheet, mkPage, mkStack, sheetsOf, events, alive, marks, lines, dirtyCache, touchPage, touchStack, homeOf, upOf, mkFold, touchFold, mergeFolds, edit, sheetEdit, packPage, packStack, mergePage, mergeStack, slot, bye, loadLocal, connect, reseed, adopt, flushLocal, flushCloud, openS, packS, openPg, hash };
 })();
