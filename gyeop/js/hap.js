@@ -7,7 +7,7 @@
 'use strict';
 const HY = window.HY, { min, max, abs, round } = Math, A_ = HY.app, M = HY.store, D = M.D, Q = HY.quiz, el = A_.el, $ = id => document.getElementById(id);
 const APP = $('app'), P = $('hap'), S = $('spine'), SP = 14, SRC = P.dataset.src || '';
-const C = Object.assign({ on: false, r: .5, swap: false, follow: true }, A_.LS.get('split', {})), save = () => A_.LS.set('split', { on: C.on, r: C.r, swap: C.swap, follow: C.follow });
+const C = Object.assign({ on: false, r: .5, swap: false, follow: true, tip: true }, A_.LS.get('split', {})), save = () => A_.LS.set('split', { on: C.on, r: C.r, swap: C.swap, follow: C.follow, tip: C.tip });
 let F = null, now = null, seen = '', mine = false, took = 0, tick = 0, eye = null, bad = 0;
 
 /* ── 나란히 놓기 ── */
@@ -27,12 +27,26 @@ const gate = () => { const d = REAL && doc(); if (!d) return false; const g = d.
 const edgy = () => { try { const d = doc(), n = d.createElement('i'); n.style.cssText = 'position:fixed;width:1px;height:env(safe-area-inset-bottom,0px)'; d.body.append(n); const h = n.offsetHeight; n.remove(); return h > 0; } catch (e) { return false; } };
 const doc = () => { try { return F.contentDocument; } catch (e) { return null; } };
 function open(hash) {
-  if (!SRC) return; A_.hidePop(); if (!F) { P.textContent = ''; P.append(el('p', { cls: 'wait' }, '합격노트를 펴는 중이에요')); F = el('iframe', { title: '합격노트', allow: 'clipboard-write; clipboard-read' }); F.src = SRC + (hash ? '#' + hash : ''); F.onload = () => { bad = 0; if (HY.penTap) { const d = doc(); if (d && !d._pt) { d._pt = 1; try { HY.penTap(d); } catch (e) { } } } P.classList.toggle('own', edgy()); if (REAL) { P.classList.remove('up'); seen = ''; now = null; } }; P.append(F); }
-  const was = C.on; C.on = true; save(); place(); A_.tools(); if (!was) { wake(); if (hn()) sendUp(); } if (!tick) tick = setInterval(look, 500); if (hash && hn()) F.contentWindow.location.hash = hash;
+  if (!SRC) return; A_.hidePop(); if (!F) { P.textContent = ''; P.append(el('p', { cls: 'wait' }, '합격노트를 펴는 중이에요')); F = el('iframe', { title: '합격노트', allow: 'clipboard-write; clipboard-read' }); F.src = SRC + (hash ? '#' + hash : ''); F.onload = () => { bad = 0; paper(); if (HY.penTap) { const d = doc(); if (d && !d._pt) { d._pt = 1; try { HY.penTap(d); } catch (e) { } } } P.classList.toggle('own', edgy()); if (REAL) { P.classList.remove('up'); seen = ''; now = null; } }; P.append(F); }
+  const was = C.on; C.on = true; save(); place(); A_.tools(); if (!was) { hello(); wake(); if (hn()) sendUp(); } if (!tick) tick = setInterval(look, 500); if (hash && hn()) F.contentWindow.location.hash = hash;
 }
+/* 처음 폈을 때 한 번: 무엇이 이어지는지 */
+const GO = [['종이가 따라와요', '합격노트에서 문제를 넘기면 그 문제의 종이가 펴져요'], ['번호에 동그라미', '종이에서 치면 합격노트에서도 골라지고 채점돼요'], ['보면서 쓰고 잇기', '개념 이름이 아래에 나와요. 잇기를 누르면 내 글씨가 그 개념에 붙어요']];
+function tips() { A_.pop(S.querySelector('i'), [el('h2', {}, '합격노트와 이어져요'), el('ol', { cls: 'go3' }, GO.map(([b, t]) => el('li', {}, el('b', {}, b), t))), A_.hasGuide('guide-link') && el('button', { cls: 'li', on: { click: () => { A_.hidePop(); A_.guide('guide-link'); } } }, '그림으로 자세히 보기'), el('button', { cls: 'main', on: { click: () => { A_.LS.set('hap3', 1); A_.hidePop(); } } }, '알겠어요')]); }
+function hello() { if (A_.LS.get('hap3', 0) || !$('desk').hidden) return; let n = 0; const t = setInterval(() => { if (!C.on || ++n > 1200) return clearInterval(t); if (P.classList.contains('up') && $('pop').hidden && $('desk').hidden && !A_.s.mode) { clearInterval(t); if (!A_.LS.get('hap3', 0)) { A_.LS.set('hap3', 1); tips(); } } }, 500); }
 function close() { C.on = false; save(); clearInterval(tick); tick = 0; bar(null); sweep(); place(); A_.tools(); wake(); }
 /* 닫아 둔 동안에는 합격노트가 '화면이 꺼진 것'으로 안다 (공부 시간이 저 혼자 늘지 않게). 문은 door.js 에 있다 */
 function shade(d) { const h = Object.getOwnPropertyDescriptor(F.contentWindow.Document.prototype, 'hidden'), off = () => !C.on || h.get.call(d); try { Object.defineProperty(d, 'hidden', { configurable: true, get: off }); Object.defineProperty(d, 'visibilityState', { configurable: true, get: () => off() ? 'hidden' : 'visible' }); } catch (e) { } }
+/* 합격노트에서 시험지 PDF 를 받거나 열면, 종이로 펴서 바로 풀 수 있게 묻는다. 원래 하던 일은 그대로 둔다 */
+function paper() {
+  try {
+    const w = F.contentWindow, U = w.URL, mk = U.createObjectURL; if (U._hy) return; U._hy = 1; let last = 0;
+    const ask = (b, u) => setTimeout(() => { if (!C.on || Date.now() - last < 1500) return; last = Date.now(); const d = doc(), a = [...d.querySelectorAll('a[download]')].reverse().find(a => a.href === u), n = (name || a && a.download || b.name || '시험지').replace(/\.pdf$/i, ''); name = ''; A_.toast(`"${n.slice(0, 20)}"을(를) 종이로 펴서 풀까요?`, '종이로 펴기', () => A_.take([new File([b], n + '.pdf', { type: 'application/pdf' })])); }, 250); let name = '';
+    U.createObjectURL = b => { const u = mk.call(U, b); try { if (b && b.type === 'application/pdf') ask(b, u); } catch (e) { } return u; };
+    const ck = w.HTMLAnchorElement.prototype.click; w.HTMLAnchorElement.prototype.click = function () { if (this.download) name = this.download; return ck.call(this); };
+    doc().addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; if (a.download) name = a.download; if (/\.pdf([?#]|$)/i.test(a.href) && new URL(a.href).origin === location.origin) w.fetch(a.href).then(r => r.ok && r.blob()).then(b => b && ask(b, a.href)).catch(() => { }); }, true);
+  } catch (e) { }
+}
 const wake = () => { const d = doc(); if (d) try { d.dispatchEvent(new (F.contentWindow.Event)('visibilitychange')); } catch (e) { } };
 const toggle = () => C.on ? close() : open();
 function swap() { C.swap = !C.swap; save(); place(); }
@@ -52,6 +66,7 @@ let rz = 0; addEventListener('resize', () => { if (!C.on) return; clearTimeout(r
 const LINK = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8H8a4 4 0 0 0 0 8h2"/><path d="M14 8h2a4 4 0 0 1 0 8h-2"/>${on ? '<path d="M8.500 12h7"/>' : '<path d="m10.500 4 1 2.500M13.500 20l-1-2.500"/>'}</g></svg>`;
 function link() { let b = S.querySelector('.link'); if (!b) S.append(b = el('button', { cls: 'link', on: { click: () => setFollow(!C.follow) } })); b.classList.toggle('on', C.follow); b.innerHTML = LINK(C.follow); b.setAttribute('aria-pressed', C.follow); b.setAttribute('aria-label', C.follow ? '문제를 따라가는 중. 누르면 이 종이에 머물러요' : '이 종이에 머무는 중. 누르면 문제를 따라가요'); b.title = C.follow ? '문제를 따라가는 중' : '이 종이에 머무는 중'; }
 /* 문제를 풀면 그 문제의 종이가 펴진다. 개념은 넘겨도 내가 쓰던 종이가 그대로 있다. 실을 따라 넘어온 뒤에도 그렇다 */
+let prev = null; const back_ = () => { const s = A_.s; if (!prev || prev.st.gone || !prev.st.pages.includes(prev.pg) || prev.st === s.st) return null; const b = s.pg && s.pg.base; return b && (b.type === 'q' || b.type === 'u') ? prev : null; };   // 풀러 가기 전에 쓰던 종이
 let hold = null; const solving = k => k.t === 'q' || k.t === 'v' || !!k.voc, plain = p => !!p && $('desk').hidden && !(p.base && (p.base.type === 'q' || p.base.type === 'u'));
 function stay(st, q) { hold = st ? { st, q } : null; }
 function stays(k) { if (hold && (hold.st !== A_.s.st || solving(k) && hold.q !== k.id)) hold = null; return !!hold || !solving(k) && plain(A_.s.pg); }
@@ -64,7 +79,7 @@ function menu() {
     w ? li('틀린 문제를 종이로', () => pull(), `${w}문제`) : null, h && wrongV().length ? li('틀린 단어를 쓰기 종이로', pullV, `${wrongV().length}개`) : null,
     HY.link && li(HY.link.trail ? '쓸 때 본 곳 적지 않기' : '쓸 때 본 곳 적어 두기', () => { HY.link.trail = !HY.link.trail; A_.toast(HY.link.trail ? '옆에 펴 둔 개념을 보며 쓰면 종이 왼쪽에 실로 적어 둬요' : '이제 적지 않아요. 이미 적은 실은 그대로 있어요'); }),
     !REAL && li('쓰던 합격노트 기록 불러오기', () => how(), '백업 파일'),
-    li(tall() ? '위아래 바꾸기' : '좌우 바꾸기', swap), abs(C.r - .5) > .01 && li('반반으로', () => { C.r = .5; save(); place(); }), li('합격노트 닫기', close)]);
+    li('같이 쓰는 법', tips), li(C.tip ? '개념 이름 줄 숨기기' : '개념 이름 줄 보이기', () => { C.tip = !C.tip; save(); C.quiet = !C.tip; bar(now); }), li(tall() ? '위아래 바꾸기' : '좌우 바꾸기', swap), abs(C.r - .5) > .01 && li('반반으로', () => { C.r = .5; save(); place(); }), li('합격노트 닫기', close)]);
 }
 
 /* ── 합격노트가 지금 보여 주는 것 ── */
@@ -80,10 +95,10 @@ function read() {
 }
 const sig = k => !k ? '' : k.t === 'q' || k.voc ? ['q', k.id, k.n, k.s.ch, k.s.g, k.s.rv, k.sess].join() : k.t + (k.id || k.r);
 function look() {
-  if (!C.on || A_.s.mode === 'draw') return; const k = read(), g_ = !k && gate(); if (REAL) P.classList.toggle('gate', g_); if (g_) { bad = 0; return; } if (!k) { if (F && ++bad === 60) { const w = P.querySelector('.wait'); if (w) w.textContent = '합격노트를 펴지 못했어요. 가운데 줄을 눌러 닫았다가 다시 열어 주세요'; } return; }
+  if (!C.on || A_.s.mode === 'draw') return; const k = read(), g_ = !k && gate(); if (REAL) P.classList.toggle('gate', g_); if (g_) { bad = 0; if (!look.g) { look.g = 1; bar(null); } return; } look.g = 0; if (!k) { if (F && ++bad === 60) { const w = P.querySelector('.wait'); if (w) w.textContent = '합격노트를 펴지 못했어요. 가운데 줄을 눌러 닫았다가 다시 열어 주세요'; } return; }
   if (!P.classList.contains('up')) { P.classList.add('up'); if (eye) eye.disconnect(); if (REAL) shade(doc()); eye = new (F.contentWindow.MutationObserver)(() => { if (HY.link && now && now.t === 'u' && !doc().getElementById('hy-mine')) HY.link.mirror(now); clearTimeout(look.t); look.t = setTimeout(look, 30); }); const v = doc().getElementById('view') || doc().body; const dd = doc(); dd.addEventListener('dragover', e => e.preventDefault()); dd.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files; if (f && f.length) { e.preventDefault(); e.stopPropagation(); A_.take_([...f]); } }, true); eye.observe(v, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-checked', 'aria-pressed'] }); const md = dd.getElementById('modal'); if (md) eye.observe(md, { childList: true }); sendUp(); }
   if (Date.now() - took > 9000) { took = Date.now(); const h = hn(); h.EXIDS && HY.time.take(h.getU(), h.EXIDS); }
-  const g = sig(k), same = g === seen, was = now; if (!same) { seen = g; now = k; } if (HY.link) HY.link.mirror(k); if (same) return;   // 개념을 펴면 거기에 이은 내 글씨를 얹는다
+  const g = sig(k), same = g === seen, was = now; if (same && k.t === 'u' && !k.voc && HY.link) { now = k; const h = HY.link.here(true), x = (h ? h.a : '') + !!HY.link.fresh(); if (x !== look.h) { look.h = x; bar(k); HY.link.place(); } } if (!same) { seen = g; now = k; } if (HY.link) HY.link.mirror(k); if (same) return;   // 개념을 펴면 거기에 이은 내 글씨를 얹는다
   graded();
   if (C.follow && (!was || was.id !== k.id || was.t !== k.t || was.sess !== k.sess) && !stays(k)) follow(k); else if (k.voc) word(k); bar(k);
 }
@@ -100,7 +115,7 @@ function make(k) {
   p = M.mkPage({ id, kind: 'plain', w: Q.SM, h: q ? Q.height(base) : Q.unitH(base), base, bm: Date.now() }); if (!q) p.ord = base.o; p.sheets.push(M.mkSheet({ id: id + '-1', name: q ? '1회' : '첫 장', type: 'white', a: 0, z: 1, t: Date.now() })); p._ghost = 1; st.pages.push(p); M.arrange(st); return p;   // 쓰기 전에는 저장하지 않는다. 넘겨만 보면 쌓이지 않는다
 }
 function follow(k) {
-  if (k.t === '-' || A_.s.mode) return; const p = hit(k) || k.t !== 'v' && make(k), st = p && home(p); if (!st) return; if (k.voc) word(k, true); mine = true;
+  if (k.t === '-' || A_.s.mode) return; if (plain(A_.s.pg)) prev = { st: A_.s.st, pg: A_.s.pg }; const p = hit(k) || k.t !== 'v' && make(k), st = p && home(p); if (!st) return; if (k.voc) word(k, true); mine = true;
   try { if (A_.s.st !== st || !$('desk').hidden) A_.openStack(st, null, p, () => { sweep(p); aim(k, p); }); else { if (A_.s.pg !== p) A_.setPage(st.pages.indexOf(p)); sweep(p); aim(k, p); } } finally { mine = false; }
   if (k.t === 'q') { if (p.base.n !== k.n && p.base.w) { p.base.n = k.n; Q.fresh(p.base); st.bv = (st.bv || 0) + 1; if (!p._ghost) { p.bm = Date.now(); M.touchPage(p); } A_.refresh(); } again(k, p); }   // 종이 번호는 지금 푸는 묶음의 번호와 같게
 }
@@ -188,7 +203,7 @@ function solo(p, say, key) {
   } else if (inkOf(p) && (q.model || q.blanks)) key('답 보고 내가 채점', () => { p._ans = 1; if (q.model) model({ q }, p); else bar(now); }, 'main');
 }
 function bar(k) {
-  if (!B_) APP.append(B_ = el('div', { id: 'qbar', role: 'status', hidden: true })); const s = A_.s, p = k && k.t !== '-' ? hit(k) : null; B_.textContent = ''; bk = s.pg && s.pg.id; bv = s.pg && s.pg.ver; const open_ = C.on && p && $('desk').hidden, here = open_ && p === s.pg, me = $('desk').hidden && s.mode !== 'draw' && alone(s.pg), say = (t, c) => B_.append(el('span', { cls: (c || '') + (String(t).length > 24 ? ' ln' : '') }, t)), key = (t, f, c) => B_.append(el('button', { cls: c || '', on: { click: f } }, t));
+  if (!B_) APP.append(B_ = el('div', { id: 'qbar', role: 'status', hidden: true })); const s = A_.s, p = k && k.t !== '-' ? hit(k) : null, open0 = C.on && $('desk').hidden && s.mode !== 'draw'; B_.textContent = ''; bk = s.pg && s.pg.id; bv = s.pg && s.pg.ver; const open_ = C.on && p && $('desk').hidden, here = open_ && p === s.pg, me = $('desk').hidden && s.mode !== 'draw' && alone(s.pg), say = (t, c) => B_.append(el('span', { cls: (c || '') + (String(t).length > 24 ? ' ln' : '') }, t)), key = (t, f, c) => B_.append(el('button', { cls: c || '', on: { click: f } }, t));
   if (me) solo(s.pg, say, key);
   else if (here && k.t === 'q') {
     const g = k.s.g, n = k.s.ch, next = () => act('next'), ans = k.q.answer, opt = (k.q.choices || []).length, num = k.q.kind === 'fill';
@@ -202,7 +217,10 @@ function bar(k) {
       if (k.s.g) { say(k.s.ok ? k.s.un ? '맞았지만 헷갈렸어요' : '맞았어요' : '틀렸어요', k.s.ok ? 'ok' : 'no'); key(k.last ? '끝내기' : '다음 단어', () => act('next'), 'main'); } else if (k.s.ch && k.study) { key('확실해요', () => act('grade', { u: '0' }), 'main'); key('헷갈려요', () => act('grade', { u: '1' })); } else if (!inkOf(p)) say('굵은 줄의 단어를 따라 써 보세요', 'mut');
       mean(p, key);
   } else if ($('desk').hidden && s.mode !== 'draw' && s.pg && s.pg.base && s.pg.base.type === 'u') { const u = s.pg; mean(u, key); if (!here && !u.base.voc && SRC) key('합격노트에서 보기', () => show(u)); }
+  else if (C.on && open0 && back_() && !(k && (solving(k) || k.t === 'u'))) { const b = back_(); key('쓰던 종이로 돌아가기', () => { prev = null; A_.openStack(b.st, null, b.pg); }, 'main'); }
+  else if (open0 && C.tip && k && k.t === 'u' && !k.voc && HY.link && plain(s.pg)) { const h = HY.link.here(), f = HY.link.fresh(), c = HY.link.card(); if (h && (f || c)) { say(h.n); if (f) key('방금 쓴 줄 잇기', () => { HY.link.tieHere(f); bar(now); }, 'main'); if (c) key('메모지로 붙이기', () => { HY.link.stick(); bar(now); }); } }
   else if (open_ && C.follow && k.t === 'q' && s.pg.base && s.pg.base.type === 'q') { say(`합격노트는 ${p.base.n}번`, 'mut'); if (inRun(s.pg) >= 0) key('이 문제로 맞추기', () => show(s.pg)); key(`${p.base.n}번으로 가기`, () => follow(now)); }
+  if (!B_.childNodes.length && look.g && C.on && $('desk').hidden) { say('쓰던 합격노트가 있으면 "쓰던 기록 되찾기"를 누르세요. 승인을 다시 받지 않아도 돼요', 'mut'); if (A_.hasGuide('guide-hap')) key('처음이면 사용법 보기', () => A_.guide('guide-hap')); }
   B_.hidden = !B_.childNodes.length; if (k && k.s && k.s.ch || me && picked(s.pg, front(s.pg), 0, Infinity)) A_.LS.set('told-ring', 1);
 }
 /* 단원 종이와 단어 종이: 뜻을 비췄다 가렸다 한다. 합격노트를 닫아 두어도 된다 */

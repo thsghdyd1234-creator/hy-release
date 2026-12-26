@@ -65,7 +65,13 @@ function bands(p) {
   const L = R.filter(r => r.y1 - r.y0 > 2.4 || r.ss.length > 3); L.forEach((r, i) => { const used = L.slice(0, i).filter(q => q.y1 + 2 > r.y0 && q.y0 < r.y1 + 2).map(q => q.at); let n = 0; while (used.includes(n)) n++; r.at = n; r.x = 3.2 + n * 2.6; }); p._bd = { v, L }; return L;
 }
 /* 펜을 뗄 때마다: 옆에 보이던 자리가 바뀌었으면 적는다 */
-let hc = null; function here(quick) { if (!HY.hap.on) return null; const t = Date.now(); if (quick && hc && t - hc.t < 700) return hc.v; let v = null; try { const d = HY.hap.doc(), k = HY.hap.now; if (d && k && !k.voc && (k.t === 'u' || k.t === 'q' || k.t === 'v')) { const w = d.defaultView, y = w.innerHeight * .36; v = k.t === 'u' ? spotAt(d, k, d.elementFromPoint(w.innerWidth * .5, y) || d.body, y) : ofQ(k.q); } } catch (e) { } hc = { t, v }; return v; }
+let hc = null; function here(quick) { if (!HY.hap.on) return null; const t = Date.now(); if (quick && hc && t - hc.t < 700) return hc.v; let v = null; try { const d = HY.hap.doc(), k = HY.hap.now; if (d && k && !k.voc && (k.t === 'u' || k.t === 'q' || k.t === 'v')) { const w = d.defaultView, y = w.innerHeight * .36; if (k.t !== 'u') v = ofQ(k.q); else {
+    const at = y => spotAt(d, k, d.elementFromPoint(w.innerWidth * .5, y) || d.body, y), seen = e => { if (!e || !e.isConnected) return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.top > 50 && r.top < w.innerHeight - 40; };
+    if (!d._tie) { d._tie = 1; d.addEventListener('click', e => { try { const k = HY.hap.now, r = e.target.closest('tr.un-w,tr.un-x,#view figure,.un-film button'); if (r && k && k.t === 'u') { const h = spotAt(d, k, r, e.clientY); if (h.a.includes('#')) { d._row = { h, id: k.id }; hc = null; HY.hap.look(); } } } catch (_) { } }, true); }
+    const m = d._row; if (m && m.id === k.id && !m.h.e.isConnected) { const s = parse(m.h.a); m.h.e = s && s.spot && spotEl(d, s.spot) || m.h.e; } if (m && m.id === k.id && seen(m.h.e)) v = m.h; else for (const o of [0, 34, 68, 102, 136, 170, 204, 238, -34, -68]) { v = at(y + o); if (v.a.includes('#')) break; } now_(d, v && /#k:/.test(v.a) && !HY.hap.cfg.quiet ? v.e : null);
+  } } } catch (e) { } hc = { t, v }; return v; }
+/* 지금 잇게 될 낱말 줄 앞에 보라색 금 */
+function now_(d, e) { const o = d._now; if (o === e) return; if (o) o.classList.remove('hy-now'); d._now = e; if (e) { dress(d); e.classList.add('hy-now'); } }
 function saw(p, s) {
   if (s.k === 'l' || !C.trail || p.base && (p.base.type === 'u' || p.base.type === 'q')) return; const h = here(true), k = keys(p), e = k && p.sr[k[k.length - 1]], was = e ? e[0] : ''; if ((h ? h.a : '') === was) { if (h) soon(); return; }
   if (!h && !was) return; (p.sr = p.sr || {})[s.t0] = h ? [h.a, h.u || h.n] : ['', '']; p._sk = null; M.touchPage(p); soon(); if (h && !A_.LS.get('told-trail', 0)) { A_.LS.set('told-trail', 1); setTimeout(() => { A_.toast('옆에 펴 둔 곳을 종이 왼쪽에 실로 적어 둬요. 누르면 그 자리로 가요'); if (A_.s.pg === p) clear(s.b); }, 1200); }
@@ -181,6 +187,17 @@ function tie(p, ss, a, n) {
 }
 /* 알림이 방금 이은 글씨를 덮으면 아래로 비킨다 */
 function clear(b) { const T = $('toast'), t = T.getBoundingClientRect(), a = APP.getBoundingClientRect(), [x0, y0] = A_.P2S(b[0], b[1]), [x1, y1] = A_.P2S(b[2] + 4, b[3] + 4); if (x0 < t.right - a.left && x1 > t.left - a.left && y0 < t.bottom - a.top && y1 > t.top - a.top) T.classList.add('low'); }
+/* 옆에 보이는 개념에 바로 */
+const spot = () => { const h = here(); return h && parse(h.a) ? h : null; };
+function tieHere(ss) { const h = spot(); if (h) tie(A_.s.pg, ss, h.a, h.n); }
+/* 방금 쓴 글줄: 올가미로 고르지 않아도 된다 */
+function fresh() { const { pg, cut } = A_.s; if (!pg || cut || HY.book.is(A_.s.st) && !pg._no && pg.kind === 'cover') return null; const L = pg.S.filter(s => s.t1 === 0 && s.k === 'p' && s.dev === M.dev), s = L[L.length - 1]; if (!s || Date.now() - s.t0 > 18e4) return null; const l = M.lines(pg).find(l => l.ss.includes(s)); if (!l || l.ss.length < 2) return null; const b = boxOf(l.ss), on = pg.S.some(q => q.k === 'l' && q.t1 === 0 && under(pg, q, l.ss).length); return b && !on ? l.ss : null; }
+/* 지금 보는 낱말과 뜻을 메모지로. 붙이면서 그 개념에 이어 둔다 */
+function card() { const h = spot(), k = HY.hap.now; if (!h || !k || k.t !== 'u' || !/#k:/.test(h.a)) return null; const r = h.e && h.e.isConnected && h.e.matches('tr') ? h.e : null, d = r && [...r.children].map(c => { const x = c.cloneNode(true); x.querySelectorAll('button,svg,canvas,.hy-ink').forEach(n => n.remove()); return tidy(x.textContent, 200); }).filter(x => x && x !== h.n && !h.n.includes(x)).join(', '); return d ? { h, d: tidy(d, 160) } : null; }
+function stick() {
+  const c = card(); if (!c) return; const { pg, V, ch } = A_.s, ar = A_.area(), t = A_.top(A_.s.st.pages.indexOf(pg)), w = 58, n = Math.ceil(c.d.length * 4.1 / (w - 8)) + 1, H = max(24, 9 + n * 6.2), y0 = max(6, (ar.t - V.y) / V.s - t + 6), y1 = (ch - ar.b - V.y) / V.s - t - H - 6, x = pg.w - w - 8; let y = y0; const hits = y => pg.S.some(s => s.t1 === 0 && s.b[2] > x && s.b[0] < x + w && s.b[3] > y && s.b[1] < y + H); while (hits(y) && y < y1) y += 4; y = max(4, min(y, pg.h - H - 4));
+  const sh = A_.act(), s = M.mkStroke({ sh: sh.id, k: 't', c: '#17181A', w: 4.4, g: c.h.n + '\n' + c.d, f: SK.NOTE ? SK.NOTE[0] : '#F9E58B', P: SK.quad(x, y, x + w, y + H) }); A_.push(M.edit(pg, [s], [])); tie(pg, [s], c.h.a, c.h.n); A_.toast('메모지로 붙이고 이어 뒀어요', '무르기', () => { A_.undo(); A_.undo(); }); clear(s.b);
+}
 const tied = ss => ss.find(s => s.k === 'l') || null;
 function untie(p, s) { A_.push(M.edit(p, [], [s])); const L = A_.s.sel ? A_.s.sel.ss.filter(q => q !== s) : []; if (L.length) A_.select(A_.s.sel.sh, L); A_.refresh(); HY.hap.look(); A_.toast('실을 풀었어요', '무르기', A_.undo); clear(boxOf(L.length ? L : [s]) || SK.boxOf(s)); }
 
@@ -190,7 +207,7 @@ const B = el('button', { id: 'knot', hidden: true, html: NEEDLE + '<span></span>
 const atLeft = () => HY.hap.on && P.getBoundingClientRect().left < APP.getBoundingClientRect().left - 9;
 function place() {
   const { sel, cut, cw, ch } = A_.s, on = !!sel && !cut && !sel.live && sel.ss.some(s => s.k !== 'l' && s.k !== 'm'); B.hidden = !on; if (!on) return;
-  if (B._of !== sel.ss) { B._of = sel.ss; const t = tied(sel.ss), n = t && called(of(t)); B.lastChild.textContent = t ? n || '이어진 곳' : '잇기'; B.setAttribute('aria-label', t ? `${n}에 이어져 있어요. 누르면 펴거나 풀 수 있어요` : '잇기. 끌어서 합격노트나 다른 쪽에 놓거나, 눌러서 고르세요'); B._on = !!t; } const a = A_.area(), [x0, y0] = A_.P2S(sel.b[0], sel.b[1]), [x1, y1] = A_.P2S(sel.b[2], sel.b[3]), w = B.offsetWidth, X = $('sel'), t = X.offsetTop, l = X.offsetLeft;
+  const h = HY.hap.on ? here(true) : null, hk = h ? h.a : ''; if (B._of !== sel.ss || B._h !== hk) { B._of = sel.ss; B._h = hk; const t = tied(sel.ss), n = t && called(of(t)); B.lastChild.textContent = t ? n || '이어진 곳' : h ? `${tidy(h.n.replace(/\s*[(:].*$/, ''), 10)}에 잇기` : '잇기'; B.setAttribute('aria-label', t ? `${n}에 이어져 있어요. 누르면 펴거나 풀 수 있어요` : '잇기. 끌어서 합격노트나 다른 쪽에 놓거나, 눌러서 고르세요'); B._on = !!t; } const a = A_.area(), [x0, y0] = A_.P2S(sel.b[0], sel.b[1]), [x1, y1] = A_.P2S(sel.b[2], sel.b[3]), w = B.offsetWidth, X = $('sel'), t = X.offsetTop, l = X.offsetLeft;
   let lf = atLeft(), x = lf ? x0 - w - 22 : x1 + 22; if (lf && x < a.l || !lf && x > cw - w - 8) { lf = !lf; x = lf ? x0 - w - 22 : x1 + 22; } const far = x < a.l || x > cw - w - 8; x = max(a.l, min(cw - w - 8, x)); let y = max(a.t, min(ch - 44, (y0 + y1) / 2 - 17));
   if (far) y = y1 + 14 < ch - 44 && !(t > y1 && x < l + X.offsetWidth && x + w > l) ? y1 + 14 : max(a.t, y0 - 104); B.className = (far ? 'far' : lf ? 'lf' : '') + (B._on ? ' on' : ''); B.style.left = x + 'px'; B.style.top = y + 'px';
 }
@@ -214,8 +231,8 @@ B.addEventListener('pointerdown', e => {
 B.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); tap(); } });
 /* 이미 이어진 글씨의 바늘을 누르면: 펴기, 바꾸기, 풀기 */
 function tap() {
-  const { sel, pg } = A_.s, s = sel && tied(sel.ss); if (!sel) return; if (!s) return menu(); const o = of(s), t = parse(o.a), li = (n, f, m) => el('button', { cls: 'li', on: { click: () => { A_.hidePop(); f(); } } }, n, m ? el('small', {}, m) : '');
-  A_.pop(B, [el('h2', {}, called(o) || '이어진 곳'), el('p', {}, t ? { u: '합격노트의 개념', q: '합격노트의 문제', p: '내 종이', w: '웹 주소' }[t.t] : '읽을 수 없는 곳'), li('펴기', () => { A_.clearSel(); if (A_.s.T.back) A_.pick(A_.s.T.back); go({ ...o, s, pg }); }), li('다른 곳에 잇기', menu), li('실 풀기', () => untie(pg, s))]);
+  const { sel, pg } = A_.s, s = sel && tied(sel.ss); if (!sel) return; if (!s) return HY.hap.on && spot() ? tieHere(sel.ss) : menu(); const o = of(s), t = parse(o.a), li = (n, f, m) => el('button', { cls: 'li', on: { click: () => { A_.hidePop(); f(); } } }, n, m ? el('small', {}, m) : '');
+  A_.pop(B, [el('h2', {}, called(o) || '이어진 곳'), el('p', {}, t ? { u: '합격노트의 개념', q: '합격노트의 문제', p: '내 종이', w: '웹 주소' }[t.t] : '읽을 수 없는 곳'), li('펴기', () => { A_.clearSel(); if (A_.s.T.back) A_.pick(A_.s.T.back); go({ ...o, s, pg }); }), li('다른 곳에 잇기', () => menu()), li('실 풀기', () => untie(pg, s))]);
 }
 
 /* 목록: 옆에 펴 둔 곳, 최근에 이은 곳, 내 종이, 찾기 */
@@ -250,7 +267,7 @@ function pages(s, to, back) {
 
 /* ── 합격노트 화면에 내 글씨 얹기 ── 개념을 펴면 거기에 이은 필기와, 그 단원을 보며 쓴 필기가 모인다 */
 const NIGHT = r => `${r} :is(.hy-scrap,.hy-ink){background:#EFEEE9;border-color:transparent transparent ${INK}}${r} .hy-mine>b{color:${LIT}}${r} .hy-cram{background:none;border-color:${LIT};color:${LIT}}${r} .hy-aim{outline-color:${LIT}!important}${r} .hy-spot{animation-name:hyspotd}`;
-const CSS = `.hy-mine{display:flex;gap:10px;align-items:stretch;margin:18px 0 0;padding:0 2px 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+const CSS = `tr.hy-now>*:first-child{box-shadow:inset 4px 0 0 ${INK}}.hy-mine{display:flex;gap:10px;align-items:stretch;margin:18px 0 0;padding:0 2px 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .hy-mine>b{flex:none;align-self:center;font-size:14px;line-height:1.35;color:${INK};max-width:3.2em}
 .hy-scrap{flex:none;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:74px;max-width:236px;padding:10px 12px 8px;margin:0;border:1px solid #cfc9d3;border-bottom:2px dashed ${INK};border-radius:4px 4px 0 0;background:#fff;color:#3c3c42;font:500 13px/1.3 inherit;font-family:inherit;text-align:left;cursor:pointer}
 .hy-scrap canvas{display:block;max-width:100%}.hy-scrap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
@@ -302,7 +319,7 @@ function strip(d, R, col, T) {   // col: 창 안에서는 옆으로 넘기지 �
 /* 문제에서 개념을 폈을 때 뜨는 창에도 내 필기를 넣는다. 창이 낮으면 (휴대폰, 세로 아이패드) 낱말 위에 한 줄로 놓아 바로 보이게 한다 */
 function pocket(d) { const m = d.getElementById('modal'), v = m && !m.hidden && m.querySelector('.cv'), g = v && v.querySelector('[data-act="cgo"]'); if (!g || v._hy) return; v._hy = 1; const R = mineOf(g.dataset.ex, g.dataset.id); if (!R.length) return; const k = v.querySelector('.cv-k'), low = k && d.documentElement.clientHeight < 640, n = HY.hap.now, X = strip(d, R, low ? 0 : max(180, v.clientWidth - 28), n && n.t === 'q' && n.q ? JSON.stringify(n.q) : ''); if (low) k.before(X); else (k || v.querySelector('h2')).after(X); }
 function mirror(k) {
-  const d = HY.hap.doc(); if (!d) return; pocket(d); const head = d.querySelector(HEAD), un = d.querySelector('#view .un'); if (!head || !k || k.t !== 'u' || k.voc || un && un.dataset.u !== k.id) return; const cur = A_.s.pg, key = k.ex + '/' + k.id, R = mineOf(k.ex, k.id);
+  const d = HY.hap.doc(); if (!d) return; pocket(d); const head = d.querySelector(HEAD), un = d.querySelector('#view .un'); if (!head || !k || k.t !== 'u' || k.voc || un && un.dataset.u !== k.id) return; const cur = A_.s.pg, key = k.ex + '/' + k.id, R = mineOf(k.ex, k.id).filter(r => !r.s || !inkOf(r).every(s => s.k === 't' && s.f && String(s.g).startsWith(r.n + '\n')));   // 거기서 붙여 온 메모지는 다시 보여 주지 않는다
   const cram = !!cur && !(cur.base && cur.base.type === 'u' && cur.base.id === k.id), none = !R.length && !cram, sig = key + '|' + cram + '|' + keyOf(R), old = d.getElementById('hy-mine'), view = d.getElementById('view');
   if (view._hy === sig && (old && old.isConnected || none)) { if (none || old.previousElementSibling === head) return; } if (old) old.remove(); d.querySelectorAll('.hy-ink').forEach(n => n.remove()); view._hy = sig; if (none) return;
   const X = strip(d, R); X.id = 'hy-mine'; if (cram) { const b = d.createElement('button'); b.type = 'button'; b.className = 'hy-cram'; b.textContent = '외우는 종이'; b.title = '이 단원의 낱말을 가리고 손으로 써 보는 종이'; b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); leave(); HY.hap.sheet(); }); X.append(b); } head.after(X);
@@ -323,5 +340,5 @@ const own = () => !!document.querySelector('meta[name^="hy:"]'), url = (st, p) =
 async function knock() { const m = /^#p\/([^/]+)\/([^/]+)$/.exec(location.hash); if (!m) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } const t = { st: decodeURIComponent(m[1]), pg: decodeURIComponent(m[2]) }; await wait(() => HY.ready); const f = await wait(() => find(t), 12000); if (f) { leave(); see(f.st, f.pg); } else A_.toast('그 종이가 이 기기에 없어요' + (HY.gd ? '. 같은 아이디로 들어왔는지 봐 주세요' : '')); }
 addEventListener('hashchange', knock); knock();
 
-HY.link = { found, INK, C, parse, of, good, draw, join, loose, cuts, ends, hit, go, saw, margin, place, tied, untie, tie, menu, tap, back: ret, mirror, idea, pdf, areas, svg, href, get far() { return TR.length; }, find, bands, index, into, here, cutTrail, own, url, rows: rowsOf, get trail() { return C.trail; }, set trail(v) { C.trail = v; save(); A_.req(); } };
+HY.link = { found, INK, C, parse, of, good, draw, join, loose, cuts, ends, hit, go, saw, margin, tied, untie, tie, menu, tap, back: ret, mirror, idea, pdf, areas, svg, href, get far() { return TR.length; }, find, bands, index, into, here, spot, tieHere, fresh, card, stick, place, cutTrail, own, url, rows: rowsOf, get trail() { return C.trail; }, set trail(v) { C.trail = v; save(); A_.req(); } };
 })();
