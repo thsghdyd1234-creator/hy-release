@@ -7,7 +7,7 @@
 'use strict';
 const HY = window.HY, { min, max, abs, round } = Math, A_ = HY.app, M = HY.store, D = M.D, Q = HY.quiz, el = A_.el, $ = id => document.getElementById(id);
 const APP = $('app'), P = $('hap'), S = $('spine'), SP = 14, SRC = HY.pane ? '' : P.dataset.src || '', Q2 = $('two');
-const C = Object.assign({ on: false, r: .5, swap: false, follow: true, tip: true }, A_.LS.get('split', {})), save = () => HY.pane || A_.LS.set('split', { on: C.on, r: C.r, swap: C.swap, follow: C.follow, tip: C.tip });
+const C = Object.assign({ on: false, r: .5, swap: false, follow: true, tie: false }, A_.LS.get('split', {})), save = () => HY.pane || A_.LS.set('split', { on: C.on, r: C.r, swap: C.swap, follow: C.follow, tie: C.tie });
 let F = null, now = null, seen = '', mine = false, took = 0, tick = 0, eye = null, bad = 0;
 
 /* ── 나란히 놓기 ── */
@@ -32,7 +32,7 @@ function open(hash) {
   const was = C.on; C.on = true; save(); place(); A_.tools(); if (!was) { hello(); wake(); if (hn()) sendUp(); } if (!tick) tick = setInterval(look, 500); if (hash && hn()) F.contentWindow.location.hash = hash;
 }
 /* 처음 폈을 때 한 번: 무엇이 이어지는지 */
-const GO = [['종이가 따라와요', '합격노트에서 문제를 넘기면 그 문제의 종이가 펴져요'], ['번호에 동그라미', '종이에서 치면 합격노트에서도 골라지고 채점돼요'], ['보면서 쓰고 잇기', '개념 이름이 아래에 나와요. 잇기를 누르면 내 글씨가 그 개념에 붙어요']];
+const GO = [['종이가 따라와요', '합격노트에서 문제를 넘기면 그 문제의 종이가 펴져요'], ['번호에 동그라미', '종이에서 치면 합격노트에서도 골라지고 채점돼요'], ['보면서 쓰고 잇기', '쓴 다음 가운데 손잡이를 누르고 방금 쓴 줄 잇기를 고르면 내 글씨가 그 개념에 붙어요']];
 function tips() { A_.pop(S.querySelector('i'), [el('h2', {}, '합격노트와 이어져요'), el('ol', { cls: 'go3' }, GO.map(([b, t]) => el('li', {}, el('b', {}, b), t))), A_.hasGuide('guide-link') && el('button', { cls: 'li', on: { click: () => { A_.hidePop(); A_.guide('guide-link'); } } }, '그림으로 자세히 보기'), el('button', { cls: 'main', on: { click: () => { A_.LS.set('hap3', 1); A_.hidePop(); } } }, '알겠어요')]); }
 function hello() { if (A_.LS.get('hap3', 0) || !$('desk').hidden) return; let n = 0; const t = setInterval(() => { if (!C.on || ++n > 1200) return clearInterval(t); if (P.classList.contains('up') && $('pop').hidden && $('desk').hidden && !A_.s.mode && !(HY.tour && HY.tour.on)) { clearInterval(t); if (!A_.LS.get('hap3', 0)) { A_.LS.set('hap3', 1); tips(); } } }, 500); }
 function close() { C.on = false; save(); clearInterval(tick); tick = 0; bar(null); sweep(); place(); A_.tools(); wake(); }
@@ -73,14 +73,16 @@ function stay(st, q) { hold = st ? { st, q } : null; }
 function stays(k) { if (hold && (hold.st !== A_.s.st || solving(k) && hold.q !== k.id)) hold = null; return !!hold || !solving(k) && plain(A_.s.pg); }
 function sheet() { if (now && now.t === 'u') { hold = null; follow(now); } }   // 이 단원을 외우는 종이
 function setFollow(on, quiet) { C.follow = on; save(); link(); hold = null; if (on) { seen = ''; now = null; look(); } bar(now); if (!quiet) A_.toast(on ? '합격노트에서 문제를 넘기면 그 문제의 종이가 펴져요' : '합격노트를 넘겨도 이 종이에 머물러요'); }
+/* 지금 보는 개념에 잇기. 쓸 때마다 띄우지 않고 여기서 고른다 */
+function tieRows(li) { const s = A_.s; if (!HY.link || !now || now.t !== 'u' || now.voc || !$('desk').hidden || !s.pg || !plain(s.pg)) return []; const h = HY.link.here(), f = HY.link.fresh(), c = HY.link.card(); return h ? [f && li('방금 쓴 줄 잇기', () => { HY.link.tieHere(f); bar(now); }, h.n), c && li('이 개념을 메모지로 붙이기', () => { HY.link.stick(); bar(now); }, f ? '' : h.n)] : []; }
 function menu() {
   const h = hn(), s = A_.s, w = h ? wrongs() : 0, li = (t, f, n) => el('button', { cls: 'li', on: { click: () => { A_.hidePop(); f(); } } }, t, n ? el('small', {}, n) : '');
   A_.pop(S.querySelector('i'), [el('h2', {}, '합격노트와 나란히'), el('div', { cls: 'seg' }, [[true, '문제 따라가기'], [false, '이 종이에 머물기']].map(([v, n]) => el('button', { cls: C.follow === v ? 'on' : '', on: { click: () => { setFollow(v, true); menu(); } } }, n))),
-    now && now.t === 'q' && s.pg !== hit(now) && li('지금 문제를 이 종이에 붙이기', () => HY.stick && HY.stick.question(now.q)), now && now.t === 'u' && !now.voc && s.pg !== hit(now) && li('이 단원을 외우는 종이 펴기', sheet),
+    now && now.t === 'q' && s.pg !== hit(now) && li('지금 문제를 이 종이에 붙이기', () => HY.stick && HY.stick.question(now.q)), now && now.t === 'u' && !now.voc && s.pg !== hit(now) && li('이 단원을 외우는 종이 펴기', sheet), ...tieRows(li),
     w ? li('틀린 문제를 종이로', () => pull(), `${w}문제`) : null, h && wrongV().length ? li('틀린 단어를 쓰기 종이로', pullV, `${wrongV().length}개`) : null,
     HY.link && li(HY.link.trail ? '쓸 때 본 곳 적지 않기' : '쓸 때 본 곳 적어 두기', () => { HY.link.trail = !HY.link.trail; A_.toast(HY.link.trail ? '옆에 펴 둔 개념을 보며 쓰면 종이 왼쪽에 실로 적어 둬요' : '이제 적지 않아요. 이미 적은 실은 그대로 있어요'); }),
     !REAL && li('쓰던 합격노트 기록 불러오기', () => how(), '백업 파일'),
-    li('같이 쓰는 법', tips), li(C.tip ? '개념 이름 줄 숨기기' : '개념 이름 줄 보이기', () => { C.tip = !C.tip; save(); C.quiet = !C.tip; bar(now); }), li(tall() ? '위아래 바꾸기' : '좌우 바꾸기', swap), abs(C.r - .5) > .01 && li('반반으로', () => { C.r = .5; save(); place(); }), li('합격노트 닫기', close)]);
+    li('같이 쓰는 법', tips), li('쓸 때마다 잇기 단추 띄우기', () => { C.tie = !C.tie; save(); bar(now); }, C.tie ? '켜짐' : '꺼짐'), li(tall() ? '위아래 바꾸기' : '좌우 바꾸기', swap), abs(C.r - .5) > .01 && li('반반으로', () => { C.r = .5; save(); place(); }), li('합격노트 닫기', close)]);
 }
 
 /* ── 합격노트가 지금 보여 주는 것 ── */
@@ -219,7 +221,7 @@ function bar(k) {
       mean(p, key);
   } else if ($('desk').hidden && s.mode !== 'draw' && s.pg && s.pg.base && s.pg.base.type === 'u') { const u = s.pg; mean(u, key); if (!here && !u.base.voc && SRC) key('합격노트에서 보기', () => show(u)); }
   else if (C.on && open0 && back_() && !(k && (solving(k) || k.t === 'u'))) { const b = back_(); key('쓰던 종이로 돌아가기', () => { prev = null; A_.openStack(b.st, null, b.pg); }, 'main'); }
-  else if (open0 && C.tip && k && k.t === 'u' && !k.voc && HY.link && plain(s.pg)) { const h = HY.link.here(), f = HY.link.fresh(), c = HY.link.card(); if (h && (f || c)) { say(h.n); if (f) key('방금 쓴 줄 잇기', () => { HY.link.tieHere(f); bar(now); }, 'main'); if (c) key('메모지로 붙이기', () => { HY.link.stick(); bar(now); }); } }
+  else if (open0 && C.tie && k && k.t === 'u' && !k.voc && HY.link && plain(s.pg)) { const h = HY.link.here(), f = HY.link.fresh(), c = HY.link.card(); if (h && (f || c)) { say(h.n); if (f) key('방금 쓴 줄 잇기', () => { HY.link.tieHere(f); bar(now); }, 'main'); if (c) key('메모지로 붙이기', () => { HY.link.stick(); bar(now); }); } }
   else if (open_ && C.follow && k.t === 'q' && s.pg.base && s.pg.base.type === 'q') { say(`합격노트는 ${p.base.n}번`, 'mut'); if (inRun(s.pg) >= 0) key('이 문제로 맞추기', () => show(s.pg)); key(`${p.base.n}번으로 가기`, () => follow(now)); }
   if (!B_.childNodes.length && look.g && C.on && $('desk').hidden) { say('쓰던 합격노트가 있으면 "쓰던 기록 되찾기"를 누르세요. 승인을 다시 받지 않아도 돼요', 'mut'); if (A_.hasGuide('guide-hap')) key('처음이면 사용법 보기', () => A_.guide('guide-hap')); }
   B_.hidden = !B_.childNodes.length; if (k && k.s && k.s.ch || me && picked(s.pg, front(s.pg), 0, Infinity)) A_.LS.set('told-ring', 1);
