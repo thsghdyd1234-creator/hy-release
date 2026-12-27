@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>hy Print</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="hy Print">
+<style>
+@font-face{font-family:Pretendard;src:url(font.ttf);font-weight:400}@font-face{font-family:Pretendard;src:url(fontb.ttf);font-weight:600 800}
+:root{color-scheme:light dark;--bg:light-dark(#cbc9c3,#191a1b);--ink:light-dark(#1b1c1d,#eeede9);--sub:light-dark(#4b4a46,#b3b1ab);--top:light-dark(#f4f3ef,#242527);--line:light-dark(#b0aea7,#414347);--on:light-dark(#1b1c1d,#eeede9);--onink:light-dark(#fff,#1b1c1d);--body:light-dark(#2a2c2f,#303236);--tray:light-dark(#3a3d41,#404348);--lit:#f3f2ee;--dim:#c3c2bd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #0a9fd8;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{min-height:max(100%,640px);height:max(100%,640px);display:grid;grid-template-rows:auto auto minmax(230px,1fr) auto;position:relative;overflow:hidden}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--top);padding:12px 20px 6px}
+h1{font-size:21px;line-height:1.25;margin:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header p{margin:2px 0 0;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:7px;font-weight:600;white-space:nowrap;flex:none}
+</style>
+<div id="app">
+<header><div><h1 id="fname"></h1><p id="fmeta"></p></div><button class="btn" id="qopen">대기 · 기록</button></header>
+<style>
+#opts{display:flex;gap:13px;padding:6px 20px 12px;background:var(--top);overflow-x:auto;border-bottom:1px solid var(--line)}
+@media(min-width:601px){#opts{flex-wrap:wrap}}.g{flex:none}.g b{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-bottom:3px}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;height:44px}
+.seg button,.seg output,.seg input{padding:0 10px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;height:100%;border:0;background:none}
+.seg>*+*{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:600}
+.seg button:disabled{opacity:.35}.seg input{width:96px;font-size:16px;justify-content:start;border-radius:6px;outline-offset:-3px}
+.seg svg{width:20px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6}
+</style>
+<section id="opts" aria-label="출력 방법"></section>
+<style>
+#stage{grid-row:3;position:relative;overflow:hidden;touch-action:pan-x;user-select:none;-webkit-user-select:none}
+#stage.ready{cursor:grab}
+#say{position:absolute;z-index:3;left:20px;right:20px;top:10px;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;font-size:15px;pointer-events:none}
+#say b{font-weight:700}#say button{pointer-events:auto;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0 4px}
+#strip{position:absolute;inset:40px 0 0;display:flex;align-items:flex-end;gap:26px;padding:0 20px 22px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:none;transition:transform .22s ease-out,opacity .2s}
+#strip::before,#strip::after{content:"";margin:auto}
+#strip.drag{transition:none}#strip.in{transform:translateY(110%);transition:transform .5s ease-in}
+.sheet{position:relative;flex:none;margin-right:var(--back,0px)}
+.face{position:relative;background:#fff;box-shadow:0 2px 3px #0004,0 10px 18px -8px #0006;overflow:hidden}
+.rear{position:absolute;left:28%;bottom:9px;z-index:0;filter:brightness(.93)}.front{z-index:1}
+.cell{position:absolute;display:block;touch-action:pan-x}.cell{overflow:hidden}.cell img,.big img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}.cell u{position:absolute;right:3px;bottom:2px;font-size:11px;line-height:1.3;text-decoration:none;background:#fffd;color:#444;padding:0 3px}.bw img{filter:grayscale(1)}
+.tag{position:absolute;bottom:-20px;left:0;font-size:13px;color:var(--sub);white-space:nowrap}
+#empty{position:absolute;inset:0;display:grid;place-content:center;gap:14px;padding:20px;text-align:center}
+#empty h2{font-size:26px;margin:0;line-height:1.2}#empty p{margin:0;color:var(--sub);max-width:34em}
+#done{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#done .face{position:absolute;left:50%;bottom:0;animation:out .55s ease-out both}
+@keyframes out{from{transform:translate(-50%,105%)}to{transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r))}}
+#tip{position:absolute;z-index:9;transform:translate(-50%,-130%);background:#111;color:#fff;border-radius:7px;padding:9px 13px;font-weight:600;pointer-events:none;white-space:nowrap}
+</style>
+<main id="stage"><div id="say"></div><div id="strip"></div><div id="done" hidden></div>
+<div id="empty" hidden><h2 id="eh"></h2><p id="ep"></p><div id="eb"></div></div></main>
+<input type="file" id="pick" multiple hidden>
+<style>
+#printer{grid-row:4;background:var(--body);color:var(--lit);position:relative;z-index:4;padding:0 20px max(14px,env(safe-area-inset-bottom))}
+#printer::before{content:"";display:block;height:9px;margin:0 -20px;background:#0c0d0e;border-bottom:2px solid #5a5d62}
+#lcd{display:flex;align-items:center;gap:10px 14px;min-height:62px;padding:8px 0;flex-wrap:wrap}
+#lcd i{width:14px;height:14px;flex:none;background:#8d9095;border-radius:3px}
+#lcd[data-s=wait] i{background:#ffd21f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#lcd[data-s=run] i{background:#22b5ea}
+#lcd[data-s=bad] i{background:#ff4f9a;transform:rotate(45deg)}
+#lcd p{margin:0;flex:1 1 220px;font-weight:600}#lcd p small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+#lcd button{min-height:44px;padding:0 16px;border-radius:7px;background:var(--lit);color:#1b1c1d;font-weight:700}
+#lcd .seg{border-color:#7b7e84}#lcd .seg button{border-radius:0;background:none;color:var(--lit);font-weight:500;min-height:0;padding:0 13px}#lcd .seg>*+*{border-color:#7b7e84}#lcd .seg button[aria-pressed=true]{background:var(--lit);color:#1b1c1d;font-weight:700}
+#lcd button.two{background:none;color:var(--lit);border:1px solid #7b7e84}
+.tray{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:4px 16px;width:100%;min-height:74px;margin-bottom:8px;padding:14px 20px 10px;text-align:left;background:var(--tray);border-radius:6px;position:relative;box-shadow:inset 0 1px #ffffff26,0 3px 0 #0005;transition:transform .15s,background .15s}
+.tray::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--w);height:6px;background:repeating-linear-gradient(#fff 0 1px,#bdbcb7 1px 2px)}
+.tray.none::before{background:#111}
+.tray strong{font-size:38px;line-height:1;font-weight:800}.tray span{font-size:17px;font-weight:600}.tray small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+.tray em{font-style:normal;font-size:14px;color:var(--dim);text-align:right}
+.tray.fit em{color:#fff;font-weight:600}.tray.fit{outline:2px solid #ffffffa0;outline-offset:-2px}
+.tray.over{background:var(--lit);color:#1b1c1d;transform:translateY(5px)}.tray.over small,.tray.over em{color:#3a3a38}
+.tray:disabled{opacity:.5;cursor:default}
+@media(max-width:600px){.tray{grid-template-columns:62px minmax(0,1fr);padding-inline:14px}.tray em{display:none}.tray strong{font-size:31px}header,#opts{padding-inline:16px}}
+</style>
+<section id="printer" aria-label="연구실 프린터"><div id="lcd" role="status"></div><button class="tray" id="tA4" data-t="A4"></button><button class="tray" id="tA3" data-t="A3"></button></section>
+<div id="tip" hidden></div>
+<style>
+.cover{position:absolute;inset:0;z-index:20;background:#000a;display:grid}
+#zoom{grid-template-rows:minmax(0,1fr) auto;background:light-dark(#aaa8a2f7,#111f)}
+#big{display:grid;place-items:center;padding:22px;container-type:size}.big{background:#fff;box-shadow:0 8px 30px #0006}.big{position:relative;overflow:hidden}.big.off{opacity:.35}
+.bar{background:var(--top);padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.bar b{min-width:88px;text-align:center}
+.btn.k{background:var(--on);color:var(--onink)}
+#queue{justify-items:end}.panel{background:var(--top);width:min(440px,100%);padding:20px;overflow-y:auto}
+.panel h2{font-size:20px;margin:18px 0 4px}.panel .row{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.row div{flex:1}.row b{display:block;overflow-wrap:anywhere;line-height:1.3}.row small{font-size:14px;color:var(--sub)}
+.top{display:flex;justify-content:space-between;align-items:center}.top h2{margin:0}
+.row button.name{flex:1;text-align:left;min-height:44px}.pw{height:44px;border:1px solid var(--line);border-radius:7px;padding:0 12px;background:var(--top);font-size:16px}.busy::after{content:"";display:block;height:4px;margin:18px auto 0;width:180px;background:linear-gradient(90deg,var(--line) 0 30%,var(--ink) 30% 60%,var(--line) 60%) 0/200%;animation:b 1.4s linear infinite}@keyframes b{to{background-position:-200%}}
+.ls{width:min(560px,86vw);text-align:left}.ls .row{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}a.btn.a{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+</style>
+<div class="cover" id="zoom" hidden role="dialog" aria-label="쪽 크게 보기"><div id="big"></div><div class="bar" id="zbar"></div></div>
+<div class="cover" id="queue" hidden role="dialog" aria-label="대기와 기록"><div class="panel" id="qp"></div></div>
+</div>
+<script type="module" src="cloud.js"></script>
+<script type="module">
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const HY=window.HY,api=HY?HY.api:async(u,d,raw)=>{const r=await fetch(u,d===undefined?{}:{method:'POST',headers:{'X-Hy':'1'},body:raw?d:JSON.stringify(d)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.err||'PC가 답하지 않아요'),{code:r.status});return j};
+let id='',J=null,o=null,off=[],when='now',plans=null,seq=0;            // 보고 있는 파일
+let T={wait:[],files:[],hist:[],why:[]},lost=false,run=null,mine='';     // PC 가 알려 준 것
+let over=null,zi=null,msg=null,moved=false,g=null,wasRun='';
+const hash=HY?HY.hash:i=>history.replaceState(null,'',i?'#j-'+i:'#');
+const st=$('stage'),busy=()=>run&&['sent','take','undo','send','queue','stopping'].includes(run.ph)&&run.id==mine;
+const kept=()=>Array.from({length:J.n},(_,i)=>i+1).filter(i=>!off.includes(i));
+/* 파일 열기 */
+async function open(i,o2,off2){id=i;J=null;o=null;plans=null;msg=null;zi=null;mine='';off=off2||[];hash(i);clear();draw();
+ for(;;){let j;try{j=await api('/api/job/'+i)}catch(e){if(id!=i)return;if(e.code==404){id='';hash('');msg={s:'bad',m:`그 파일은 이제 없어요<small>${HY?'드라이브에서 옮기거나 지웠을 수 있어요':'받은 파일은 며칠 뒤 PC에서 지워져요'}</small>`};draw();return}if(e.code==401)return gone(e);await nap(1500);continue}
+  if(id!=i)return;J=j;if(j.state=='ready'){o={...j.o,...(o2||{})};when='now';draw();replan();return}draw();if(j.state!='convert')return;await nap(700)}}
+const nap=t=>new Promise(r=>setTimeout(r,t));
+function gone(e){document.body.innerHTML=`<div style="display:grid;place-content:center;height:100%;padding:24px;text-align:center"><h1 style="white-space:normal">연결이 끊겼어요</h1><p>${E(e.message)}</p></div>`}
+async function replan(){const n=++seq,i=id;try{const p=await api(`/api/job/${i}/plan`,{o,off});if(n==seq&&i==id){plans=p;draw()}}catch(e){if(n==seq&&i==id){plans={A4:{err:e.message},A3:{err:e.message}};draw()}}}
+function chg(){msg=null;if(!busy())mine='';clear();draw();replan()}
+/* 그리기 */
+const near=(a,b)=>Math.abs(a-b)<.02,pct=s=>{const v=s*100,r=Math.round(v);return(Math.abs(v-r)<.12?r:v.toFixed(1))+'%'};
+function note(q){let s=o.up>1&&o.fit!='real'?`한 면에 ${o.up}쪽`:pct(q.scale);if(J.big&&o.up==1&&!o.crop&&q.scale!=1){const d=100/q.scale;s+=near(d/50,Math.round(d/50))?` · 1:100 도면이면 1:${Math.round(d)}`:' · 축척이 딱 떨어지지 않아요'}return s}
+const im=(p,w)=>{w=w>900?1800:w>360?900:360;return HY?HY.img(id,p,w):`src="/api/job/${id}/p/${p}.png?w=${w}"`};
+function pic(p,w,h,vx,vy,vw,vh){const[a,b]=J.sizes[p-1],W=a/vw*w,H=b/vh*h;return`<img loading="lazy" draggable="false" alt="" ${im(p,W*Math.min(2,devicePixelRatio))} style="width:${W}px;height:${H}px;left:${-vx/vw*w}px;top:${-vy/vh*h}px">`}
+function face(s,z,cls,tag='button'){return`<div class="face ${cls}" style="width:${s.w*z}px;height:${s.h*z}px">${s.c.map(([p,x,y,w,h,...v])=>`<${tag} class="cell" ${tag=='button'?`data-p="${p}" aria-label="${p}쪽 크게 보기"`:''} style="left:${x*z}px;top:${y*z}px;width:${w*z}px;height:${h*z}px">${pic(p,w*z,h*z,...v)}<u>${p}</u></${tag}>`).join('')}</div>`}
+const zoomOf=()=>{let m=297;for(const t in plans)for(const s of plans[t].sides||[])m=Math.max(m,s.h);return Math.max(.35,(st.clientHeight-94)/m)};
+const seg=(k,v0,arr)=>`<div class="seg" role="group">${arr.map(([v,t,dis])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(v0)==String(v)}" ${dis?'disabled':''}>${t}</button>`).join('')}</div>`;
+const ic=n=>`<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 2h16v20H2z${n==2?'M2 12h16':n==4?'M2 12h16M10 2v20':''}"/></svg>`;
+const ranges=()=>{if(!off.length)return'';const r=[];for(const p of kept()){const l=r.at(-1);l&&l[1]==p-1?l[1]=p:r.push([p,p])}return r.map(([x,y])=>x==y?x:x+'-'+y).join(', ')};
+function drawOpts(){const e=$('opts');e.hidden=!o;if(!o)return;const x=e.scrollLeft,re=o.fit=='real';
+ e.innerHTML=`<div class="g"><b>부수</b><div class="seg"><button data-c="-1" aria-label="한 부 줄이기" ${o.copies<2?'disabled':''}>−</button><output>${o.copies}</output><button data-c="1" aria-label="한 부 늘리기">+</button></div></div>
+ <div class="g"><b>앞뒤</b>${seg('dup',o.dup,[[0,'한 면'],[1,'양면']])}</div><div class="g"><b>색</b>${seg('col',o.col,[[1,'컬러'],[0,'흑백']])}</div>
+ <div class="g"><b>종이 한 면에</b>${seg('up',o.up,[1,2,4].map(n=>[n,ic(n)+n+'쪽',re&&n>1]))}</div>
+ <div class="g"><b>크기</b>${seg('fit',o.fit,[['fit','종이에 맞춤'],['real','100% 그대로']])}</div>
+ ${re||J.big?'':`<div class="g"><b>문서 여백</b>${seg('crop',o.crop,[[0,'그대로'],[1,'잘라서 크게']])}</div>`}
+ <div class="g"><b>뽑을 쪽</b><div class="seg"><input id="range" placeholder="전체" aria-label="뽑을 쪽, 예 1-3, 5" value="${ranges()}" autocomplete="off"></div></div>`;e.scrollLeft=x}
+const row=f=>`<div class="row"><button class="name" data-q="file" data-i="${f.id}"><b>${E(f.name)}</b><small>${f.n?`${f.n}쪽 · ${E(f.size)} · `:HY?'':f.state=='convert'?'여는 중 · ':f.state=='pw'?'암호 필요 · ':'열지 못함 · '}${ago(f.at)}</small></button><button class="btn" data-q="drop" data-i="${f.id}">${HY?'치우기':'지우기'}</button></div>`;
+function askLink(){if($('lk'))return;$('eh').textContent='연구실 PC와 연결해 주세요';$('ep').textContent='연구실 PC에 켜 둔 hy Print 아이패드의 연결 설정에서 QR을 찍거나, 받은 주소를 여기에 붙여 넣으세요.';$('eb').innerHTML='<input class="pw" id="lk" aria-label="받은 주소" placeholder="받은 주소" autocomplete="off"> <button class="btn k" id="lkb">연결</button>';$('printer').hidden=true;$('qopen').hidden=true;$('eb').onclick=e=>{if(e.target.id=='lkb'){e.stopPropagation();HY.link($('lk').value)?location.reload():$('ep').textContent='주소가 맞지 않아요. 처음부터 끝까지 복사했는지 봐 주세요.'}}}
+function drawStrip(){const e=$('strip'),t=over||o?.t,live=!!o&&(!mine||run?.id!=mine||['undo','sent','take'].includes(run.ph));e.hidden=!live;st.classList.toggle('ready',live&&!mine);$('empty').hidden=!!o;$('say').innerHTML='';
+ if(HY&&!HY.on()){$('empty').hidden=false;return askLink()}
+ if(!o){const q=J?.state;$('eh').textContent=!id?HY?T.files.length?'뽑을 파일을 고르세요':'뽑을 파일을 넣어 주세요':'뽑을 파일을 공유해 주세요':q=='pw'?'암호가 걸린 PDF예요':q=='error'?'이 파일은 뽑을 수 없어요':'파일을 여는 중';$('empty').classList.toggle('busy',!!id&&(!q||q=='convert'));
+  $('ep').textContent=!id?HY?T.files.length?'':'다른 앱에서 공유를 누르고 구글 드라이브의 연구실 프린터 → 보고 뽑기에 저장하면 여기에 종이로 펼쳐집니다.':'다른 앱에서 공유를 누르고 hy Print를 고르면 여기에 종이로 펼쳐집니다.':q=='error'?J.err:q=='pw'?'문서를 만든 사람이 정한 암호를 넣어 주세요.':q=='convert'?`${J.name?J.name+'. ':''}${HY&&HY.slow(id)&&T.off?'연구실 PC가 꺼져 있어요. 켜지면 열려요. PDF로 내보내 넣으면 지금 볼 수 있어요.':HY&&HY.pct(id)?`드라이브에서 받는 중 ${HY.pct(id)}%`:HY&&!HY.slow(id)?'드라이브에서 받는 중':'오피스와 한글 파일은 연구실 PC가 PDF로 바꾸느라 조금 걸려요.'}`:'';
+  $('eb').innerHTML=q=='pw'?'<input class="pw" id="pw" type="password" aria-label="문서 암호" autocomplete="off"> <button class="btn k" data-a="pw">열기</button>':!id||q=='error'?(HY&&!id?`<div class="ls">${T.files.slice(0,6).map(row).join('')}</div>`:'')+(HY&&id?'<button class="btn" data-a="home">파일 목록</button> ':'')+'<button class="btn" data-a="pick">이 아이패드에서 파일 고르기</button>'+(HY&&!id?' <a class="btn a" href="share.html">공유 단축어 만들기</a>':''):'';return}
+ if(!live)return;const q=plans?.[t];e.classList.toggle('bw',!o.col);if(!q){e.innerHTML='';return}
+ if(q.err){e.innerHTML=`<p style="margin:auto">${E(q.err)}</p>`;return}
+ const z=zoomOf(),x=e.scrollLeft;let h='';for(let i=0;i<q.sides.length;i+=q.dup?2:1){const a=q.sides[i],b=q.dup&&q.sides[i+1],n=q.dup?i/2+1:i+1;h+=`<div class="sheet" style="--back:${b?a.w*z*.28:0}px">${b?face(b,z,'rear'):''}${face(a,z,'front')}<span class="tag">${n}장${q.dup?b?' 앞뒤':' 앞':''}</span></div>`}
+ e.innerHTML=h;e.scrollLeft=x;$('say').innerHTML=`<span><b>${t} 종이로 나올 모습</b>${q.tile>1?` · 한 쪽을 ${q.tile}장으로 나눠 이어 붙이기 (한 면으로)`:''}</span>${off.length?`<span>${off.length}쪽 뺌 <button data-a="all">모두 되살리기</button></span>`:''}`}
+function drawPrinter(){for(const t of['A4','A3']){const e=$('t'+t),q=plans?.[t],b=busy()||lost;e.style.setProperty('--w',t=='A4'?'62%':'88%');e.disabled=!q||!!q.err||b;e.className='tray'+(o?.t==t?' fit':'')+(over==t?' over':'');
+  e.innerHTML=!o||!q||q.err?`<strong>${t}</strong><span>${q?.err?E(q.err):''}</span><em>${t=='A4'?1:2}번 용지함</em>`:`<strong>${t}</strong><span>원본 ${E(J.size)} → 인쇄 ${t}<small>${kept().length}쪽 → 종이 ${q.sheets}장${q.dup?' 양면':''} · ${note(q)}${o.col?'':' · 흑백'}</small></span><em>${over==t?'놓으면 출력':o.t==t?J.again?'지난번 용지함':'알맞은 용지함':t=='A4'?'1번 용지함':'2번 용지함'}</em>`}
+ const r=run,l=$('lcd');let s='',m='',b='';
+ if(lost){s='bad';m=HY?'구글 드라이브에 닿지 않아요<small>아이패드가 인터넷에 연결되어 있는지 봐 주세요</small>':'연구실 PC에 닿지 않아요<small>PC가 켜져 있는지, 아이패드의 Tailscale이 켜져 있는지 봐 주세요</small>'}
+ else if(r&&r.id==mine&&r.ph!='cancel'){
+  if(r.ph=='sent'){s=T.off?'bad':'wait';m=`${T.off?`연구실 PC가 켜지면 ${r.t} ${r.q}장을 뽑아요`:'연구실 PC로 보냈어요'}<small>${E(r.txt)}${T.off?'':' · 보통 몇 초 안에 받아요'}</small>`;b='<button data-a="stop">취소</button>'}
+  else if(r.ph=='take'){s='wait';m=`연구실 PC가 파일을 받는 중<small>${E(r.txt||'')}</small>`;b='<button data-a="stop">취소</button>'}
+  else if(HY&&r.ph=='undo'){s='wait';m=`곧 ${r.t} ${r.q}장이 나와요<small>${E(r.txt)}</small>`;b='<button data-a="stop">취소</button>'}
+  else if(r.ph=='undo'){s='wait';m=`${r.left}초 뒤에 ${r.t} ${r.q}장을 뽑아요<small>${E(r.txt)}</small>`;b='<button data-a="stop">취소</button><button class="two" data-a="skip">지금</button>'}
+  else if(r.ph=='send'){s='run';m=`프린터로 보내는 중 ${r.i} / ${r.q}장<small>${E(r.txt)}</small>`;b='<button data-a="stop">멈추기</button>'}
+  else if(r.ph=='queue'){s=r.note||T.why.length?'bad':'run';m=`${T.why[0]||r.note||(r.i?`${r.i} / ${r.q}장 나오는 중`:'프린터가 뽑는 중')}<small>${E(r.txt)}</small>`;b='<button data-a="stop">멈추기</button>'}
+  else if(r.ph=='stopping'){s='wait';m='멈추는 중<small>이미 들어간 종이는 나올 수 있어요</small>'}
+  else if(r.ph=='stopped'){m='멈췄어요<small>남은 종이는 나오지 않아요</small>';b='<button data-a="again">다시 뽑기</button><button class="two" data-a="back">파일로</button>'}
+  else if(r.ph=='fail'){s='bad';m=`뽑지 못했어요<small>${E(r.note)}</small>`;b='<button data-a="again">다시 뽑기</button><button class="two" data-a="back">파일로</button>'}
+  else{m=`${r.q}장을 다 보냈어요<small>프린터 위쪽 받침에서 가져가세요</small>`;b='<button data-a="again">한 번 더</button><button class="two" data-a="back">파일로</button>'}}
+ else if(mine&&r?.id!=mine){s='wait';m='앞의 출력이 끝나면 뽑아요<small>차례를 기다리는 중</small>';b='<button data-a="stop">취소</button>'}
+ else if(msg){s=msg.s;m=msg.m;b=msg.b||(o&&!s?seg('when',when,[['now','바로 뽑기'],['go','가서 뽑기']]):'')}
+ else if(HY&&T.off){s='bad';m='연구실 PC가 꺼져 있어요<small>지금 넣어 두면 PC가 켜질 때 나와요</small>'}
+ else if(T.err){s='bad';m=`프린터를 쓸 수 없어요<small>${E(T.err)}</small>`}
+ else if(T.why.length){s='bad';m=`${E(T.why[0])}<small>${E(T.printer)}</small>`}
+ else if(o){const q=plans?.[o.t];m=`종이를 아래로 당기거나 용지함을 누르세요<small>${when=='go'?'넣어 두고, 프린터 앞에 가서 대기에서 뽑기를 누르세요':q?.sheets>75?`${q.sheets}장이에요. 받침에 75장까지 쌓이니 중간에 한 번 비워 주세요`:J.again?`${E(J.kind)}, 지난번 방법 그대로예요`:'연구실 프린터 준비됨'}</small>`;if(q?.sheets>75)s='wait';b=seg('when',when,[['now','바로 뽑기'],['go','가서 뽑기']])}
+ else m=`연구실 프린터 준비됨<small>${E(T.printer)}</small>`;
+ l.dataset.s=s;l.innerHTML=`<i></i><p>${m}</p>${b}`;$('qopen').textContent=T.wait.length?`대기 ${T.wait.length} · 파일`:HY?'파일 목록':'받은 파일'}
+function draw(){$('fname').textContent=J?J.name||'파일':'hy Print';$('fmeta').textContent=o?`${J.n}쪽 · 원본 ${J.size}`:'아이패드에서 연구실 프린터로';if(document.activeElement?.id!='range')drawOpts();if(document.activeElement?.id!='pw')drawStrip();drawPrinter()}
+function clear(){$('done').hidden=true;$('done').innerHTML='';$('strip').classList.remove('in')}
+function fly(){const d=$('done'),q=o&&plans?.[o.t];if(!q?.sides||!d.hidden||run?.file&&run.file!=id)return;d.hidden=false;d.classList.toggle('bw',!o.col);const z=zoomOf()*.86,n=Math.min(8,q.one);d.innerHTML='';for(let k=0;k<n;k++){d.insertAdjacentHTML('beforeend',face(q.sides[k*(q.dup?2:1)],z,'','div'));const e=d.lastElementChild;e.style.setProperty('--x',((k*37)%23-11)+'px');e.style.setProperty('--y',-26-(k%4)*3+'px');e.style.setProperty('--r',((k*7)%5-2)*.6+'deg');e.style.animationDelay=k*.35+'s'}}
+/* PC 상태 */
+let left=0,clock=0;
+async function tick(){clearTimeout(clock);try{const s=await api('/api/state');lost=false;T=s;run=s.run;left=0}catch(e){if(e.code==401)return gone(e);if(++left>1)lost=true}
+ const k=JSON.stringify([run?.id,run?.ph]);if(k!=wasRun){wasRun=k;if(run?.id==mine&&mine){if(run.ph=='cancel'){mine='';msg={s:'',m:'취소했어요<small>아무것도 나오지 않았어요</small>'};clear();draw()}else if(['queue','done'].includes(run.ph)){drawStrip();fly()}else if(run.ph!='undo')drawStrip();if(run?.ph=='done'&&J)J.again=true}}
+ if(HY&&!$('queue').hidden)openQ();if(HY&&!id&&$('queue').hidden){const n=HY.fresh();if(n)open(n);else if(document.activeElement?.tagName!='INPUT')drawStrip()}drawPrinter();clearTimeout(clock);clock=setTimeout(tick,HY?HY.every(busy()||left):document.hidden?4000:busy()?500:1800)}
+if(HY)document.addEventListener('visibilitychange',()=>document.hidden||tick());
+/* 뽑기 */
+async function put(t){if(!o||busy()||plans?.[t]?.err||!plans)return;const h=when=='go';o.t=t;msg=null;mine='';clear();if(!h){$('strip').classList.add('in')}drawPrinter();
+ try{const r=await api(`/api/job/${id}/print`,{o,off,hold:h});if(h){msg={s:'wait',m:`대기에 두었어요<small>${E(r.txt)}</small>`,b:'<button data-a="q">대기 보기</button>'};HY?T=HY.state():T.wait.push({});draw()}else{mine=r.id;run={id:r.id,ph:HY?'sent':'undo',left:4,t,q:r.q,txt:r.txt,i:0};wasRun='';drawPrinter()}}catch(e){msg={s:'bad',m:`뽑지 못했어요<small>${E(e.message)}</small>`};clear();draw()}}
+const act={stop(){api(`/api/run/${mine}/stop`,{}).then(()=>HY&&tick()).catch(()=>{});if(run?.id!=mine){mine='';msg={s:'',m:'취소했어요'};clear();draw()}},skip(){api(`/api/run/${mine}/skip`,{}).catch(()=>{})},again(){mine='';clear();draw();if(o)put(o.t)},back(){mine='';clear();draw()},all(){off=[];chg()},home(){id='';J=o=null;hash('');draw()},q(){openQ()},pick(){$('pick').click()},
+ async pw(){try{await api(`/api/job/${id}/password`,{pw:$('pw').value});$('pw').blur();open(id)}catch(e){$('ep').textContent=e.message;$('pw').select()}}};
+/* 쪽 크게 보기 */
+function zoom(p){zi=p;$('zoom').hidden=false;const x=off.includes(p),[a,b]=J.sizes[p-1],r=a/b;$('big').className=o.col?'':'bw';$('big').innerHTML=`<div class="big ${x?'off':''}" style="aspect-ratio:${r};width:min(100cqw,calc(100cqh*${r}))"><img alt="${p}쪽" ${im(p,1800)} style="width:100%;height:100%;left:0;top:0"></div>`;
+ $('zbar').innerHTML=`<button class="btn" data-z="-1" ${p<2?'disabled':''}>이전</button><b>${p} / ${J.n}쪽</b><button class="btn" data-z="1" ${p>=J.n?'disabled':''}>다음</button><button class="btn" data-z="off">${x?'다시 넣기':'이 쪽 빼기'}</button><button class="btn" data-z="only">이 쪽만 뽑기</button><button class="btn k" data-z="x">닫기</button>`}
+const shut=()=>{const c=zi;$('zoom').hidden=$('queue').hidden=true;zi=null;if(c)chg()};
+const ago=t=>{const d=new Date(t*1000),n=new Date,h=d.toTimeString().slice(0,5);return d.toDateString()==n.toDateString()?'오늘 '+h:`${d.getMonth()+1}월 ${d.getDate()}일 ${h}`};
+const PH={fail:' · 못 뽑음',stopped:' · 멈춤',cancel:' · 취소'};
+function openQ(){$('queue').hidden=false;const li=(a,f,none)=>a.length?a.map(f).join(''):`<p style="color:var(--sub)">${none}</p>`;
+ $('qp').innerHTML=`<div class="top"><h2>대기</h2><button class="btn" data-q="x">닫기</button></div>${li(T.wait.filter(w=>w.id),w=>`<div class="row"><div><b>${E(w.name)}</b><small>${E(w.txt)}</small></div>${w.soft?'<small>연구실 PC로 보내는 중</small>':`<button class="btn" data-q="del" data-i="${w.id}">지우기</button><button class="btn k" data-q="go" data-i="${w.id}">뽑기</button>`}</div>`,'가서 뽑을 것이 없어요.')}
+ <h2>${HY?'보고 뽑기에 있는 파일':'받은 파일'}</h2>${li(T.files,row,'아직 받은 파일이 없어요.')}<p><button class="btn" data-a="pick">파일 고르기</button> <a href="${HY?'share.html':'/guide'}" style="color:inherit">공유 단축어 만들기</a></p>
+ ${T.hist.length?'<h2>뽑은 기록</h2>':''}${T.hist.map((h,i)=>`<div class="row"><div><b>${E(h.name)}</b><small>${E(h.txt)}${PH[h.ph]||''}<br>${ago(h.when)}</small></div>${h.here?`<button class="btn" data-q="re" data-i="${i}">다시 열기</button>`:''}</div>`).join('')}`}
+async function q(D){const i=D.i;if(D.q=='x')return shut();if(D.q=='file'){shut();return open(i)}if(D.q=='re'){const h=T.hist[i];shut();return open(h.job,h.o,h.off)}
+ if(D.q=='go'){const w=T.wait.find(x=>x.id==i);await api(`/api/wait/${i}/go`,{});shut();if(!HY){await open(w.job);o={...o,t:w.t}}mine=i;run={id:i,ph:HY?'sent':'undo',left:4,t:w.t,q:0,txt:w.txt,i:0};wasRun='';T=await api('/api/state');if(T.run?.id==i)run=T.run;return draw()}
+ if(D.q=='del')await api(`/api/wait/${i}/del`,{});if(D.q=='drop'){await api(`/api/job/${i}/drop`,{});if(i==id){id='';J=o=null;hash('')}}T=await api('/api/state');draw();openQ()}
+/* 누르기 */
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(moved){moved=false;if(b?.closest('#stage'))return}if(!b){if(e.target.classList.contains('cover'))shut();return}const D=b.dataset;
+ if(D.c){o.copies=Math.min(99,Math.max(1,o.copies+ +D.c));chg()}else if(D.k=='when'){when=D.v;drawPrinter()}
+ else if(D.k){o[D.k]=D.k=='fit'?D.v:+D.v;if(D.v=='real'){o.up=1;o.crop=0}chg()}
+ else if(D.t)put(D.t);else if(D.a){if(D.a=='q'||D.a=='pick'||D.a=='pw')act[D.a]();else act[D.a]()}else if(D.p)zoom(+D.p);
+ else if(D.z){if(D.z=='x')shut();else if(D.z=='off'){off=off.includes(zi)?off.filter(x=>x!=zi):[...off,zi];zoom(zi)}else if(D.z=='only'){const p=zi;off=Array.from({length:J.n},(_,i)=>i+1).filter(x=>x!=p);shut()}else zoom(zi+ +D.z)}
+ else if(D.q)q(D).catch(x=>{msg={s:'bad',m:E(x.message)};shut();draw()});else if(b.id=='qopen')openQ()});
+$('app').addEventListener('change',e=>{if(e.target.id=='pick'){const f=new FormData;for(const x of e.target.files)f.append('file',x,encodeURIComponent(x.name));e.target.value='';shut();id='…';J=o=null;draw();api('/api/files',f,true).then(r=>open(r.ids[0])).catch(x=>{id='';msg={s:'bad',m:E(x.message)};draw()});return}
+ if(e.target.id!='range')return;const n=J.n,v=e.target.value.replace(/\s/g,''),set=new Set;let ok=true;if(v)for(const r of v.split(',').filter(Boolean)){const m=r.match(/^(\d+)(?:[-~](\d+))?$/);if(!m||+m[1]<1||+(m[2]||m[1])>n||+(m[2]||m[1])<+m[1]){ok=false;break}for(let i=+m[1];i<=+(m[2]||m[1]);i++)set.add(i)}
+ if(ok){off=v?Array.from({length:n},(_,i)=>i+1).filter(i=>!set.has(i)):[];chg()}else{msg={s:'bad',m:`쪽 번호를 다시 봐 주세요<small>1부터 ${n}까지, 예: 1-3, 5</small>`};drawPrinter()}});
+$('app').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='range')e.target.blur();if(e.key=='Enter'&&e.target.id=='pw')act.pw();if(e.key=='Escape')shut();if(zi&&e.key=='ArrowRight'&&zi<J.n)zoom(zi+1);if(zi&&e.key=='ArrowLeft'&&zi>1)zoom(zi-1)});
+/* 손잡이: 종이를 아래로 당기기 */
+st.addEventListener('pointerdown',e=>{moved=false;if(!st.classList.contains('ready')||!plans||e.target.closest('#say button'))return;g={x:e.clientX,y:e.clientY,on:false,id:e.pointerId}});
+st.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.on){if(Math.abs(dx)>12&&Math.abs(dx)>dy){g=null;return}if(dy<10)return;g.on=true;moved=true;st.setPointerCapture(g.id);$('strip').classList.add('drag')}
+ $('strip').style.transform=`translateY(${Math.max(0,Math.min(dy*.28,80))}px)`;let t=null;for(const k of['A4','A3']){const r=$('t'+k).getBoundingClientRect();if(e.clientY>=r.top-5&&e.clientY<r.bottom+(k=='A3'?60:4)&&!plans[k].err)t=k}
+ if(t!==over){over=t;drawStrip();drawPrinter()}const tip=$('tip'),R=$('app').getBoundingClientRect();tip.hidden=false;tip.style.left=Math.min(R.width-130,Math.max(130,e.clientX-R.left))+'px';tip.style.top=e.clientY-R.top+'px';tip.textContent=t?`${t} ${plans[t].sheets}장, ${when=='go'?'놓으면 대기':'놓으면 출력'}`:'A4는 위 칸, A3는 아래 칸'});
+const drop=(e,ok)=>{if(!g)return;const t=over,on=g.on;g=null;over=null;$('tip').hidden=true;const s=$('strip');s.classList.remove('drag');s.style.transform='';if(on){if(ok&&t)put(t);else draw();setTimeout(()=>moved=false,50)}};
+st.addEventListener('pointerup',e=>drop(e,true));st.addEventListener('pointercancel',e=>drop(e,false));
+$('strip').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){$('strip').scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+let H=0;const ro=new ResizeObserver(()=>{const h=st.clientHeight;if(Math.abs(h-H)>2){H=h;drawStrip()}});ro.observe(st);
+const route=()=>{const m=(HY?[0,HY.at()]:location.hash.match(/^#j-(\w+)$/));if(m&&m[1]){if(m[1]!=id)open(m[1])}else if(!id)draw()};
+addEventListener('hashchange',route);
+if(HY&&!HY.on())draw();
+else{route();tick()}
+}
+</script></body></html>

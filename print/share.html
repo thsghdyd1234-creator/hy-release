@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>hy Print 공유 단축어</title><link rel="icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>@font-face{font-family:Pretendard;src:url(font.ttf);font-weight:400}@font-face{font-family:Pretendard;src:url(fontb.ttf);font-weight:600 800}
+:root{color-scheme:light dark;--ink:light-dark(#1b1c1d,#eeede9);--sub:light-dark(#4b4a46,#b3b1ab);--top:light-dark(#f4f3ef,#242527);--bg:light-dark(#cbc9c3,#191a1b);--line:light-dark(#b0aea7,#414347)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}main{max-width:760px;margin:0 auto;background:var(--top);min-height:100vh;padding:28px clamp(20px,5vw,48px) 60px}h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:28px 0 6px}p{margin:0 0 10px;color:var(--sub)}ol{padding-left:24px}li{margin-bottom:14px}
+.v{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}.v input{width:100%;height:44px;border:1px solid var(--line);border-radius:7px;padding:0 12px;font:inherit;font-size:16px;color:inherit;background:var(--bg)}button,a.b{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--line);border-radius:7px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none}</style></head><body><main>
+<h1>공유 목록에 hy Print 넣기</h1><p>아이패드의 단축어 앱으로 만듭니다. 한 번 만들면 어느 앱에서든 공유를 누르고 hy Print를 고를 수 있어요. 파일은 25MB쯤까지 됩니다. 더 크면 구글 드라이브의 ‘보고 뽑기’에 저장하세요.</p>
+<p id="no" hidden><b>먼저 hy Print를 연결해 주세요.</b></p><ol>
+<li><b>단축어</b> 앱에서 +를 눌러 새로 만들고 이름을 <b>hy Print</b>로 바꿉니다.</li>
+<li>정보(ⓘ)에서 <b>공유 시트에서 보기</b>를 켭니다. 맨 위에 생긴 ‘받기’의 종류는 <b>파일, PDF, 이미지</b>만 남깁니다.</li>
+<li>동작 추가에서 <b>Base64 인코딩</b>을 넣습니다. 입력은 <b>단축어 입력</b>입니다.</li>
+<li><b>URL 콘텐츠 가져오기</b>를 넣고 URL에 이것을 붙여 넣습니다.<div class="v"><span>URL</span><input id="u" readonly><button data-c="u">복사</button></div></li>
+<li>그 동작을 펼쳐 방법은 <b>POST</b>, 본문 요청은 <b>JSON</b>으로 두고 <b>텍스트</b> 필드를 여섯 개 넣습니다.
+<div class="v"><span>a</span><input id="a" value="put" readonly><button data-c="a">복사</button></div><div class="v"><span>open</span><input id="o" value="1" readonly><button data-c="o">복사</button></div><div class="v"><span>k</span><input id="k" readonly><button data-c="k">복사</button></div>
+<div class="v"><span>name</span><input value="단축어 입력 → 이름" disabled></div><div class="v"><span>ext</span><input value="단축어 입력 → 파일 확장자" disabled></div><div class="v"><span>data</span><input value="Base64로 인코딩됨" disabled></div></li>
+<li><b>URL 열기</b>를 넣습니다. 앞의 ‘URL 콘텐츠’가 저절로 들어갑니다.</li></ol>
+<h2>다른 사람에게 주기</h2><p>만든 단축어를 길게 눌러 <b>공유 → iCloud 링크 복사</b>로 보내면, 받은 사람은 추가만 누르면 됩니다. 단축어 안에 열쇠가 들어 있으니 쓰는 사람에게만 주세요.</p><p><a class="b" id="back" href="./">hy Print로 돌아가기</a></p></main>
+<script>{const $=i=>document.getElementById(i);let c=null;try{c=JSON.parse(localStorage.getItem('hyprint.cfg'))}catch{}if(c){$('u').value='https://script.google.com/macros/s/'+c.s+'/exec';$('k').value=c.k;$('back').href='./#s='+c.s+'&k='+c.k}else $('no').hidden=false;
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const e=$(b.dataset.c);e.focus();e.setSelectionRange(0,9999);let ok=false;try{ok=document.execCommand('copy')}catch{}b.textContent=ok?'복사됨':'길게 눌러 복사';setTimeout(()=>b.textContent='복사',1800)})}</script></body></html>
