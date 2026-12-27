@@ -76,3 +76,4 @@ const fresh=()=>{const f=files[0],old=LS.get('open');if(f&&f.at>Date.now()+skew-
 window.HY={api,on:()=>!!cfg,ask,img:(i,p,w)=>{const u=pics.get(`${i}:${p}:${w}`);return u?`src="${u}"`:`data-hy="${i}:${p}:${w}"`},hash:setHash,at:()=>hash().get('j'),fresh,state,pct:i=>docs.get(i)?.pct,slow:i=>docs.get(i)?.slow,
  every:b=>document.hidden?60000:b||Date.now()<hot?3500:Date.now()-seenAt>60000?1000:9000,link(t){const h=new URLSearchParams((t.split('#')[1]||''));if(!h.get('s')||!h.get('k'))return false;cfg={s:h.get('s'),k:h.get('k')};LS.set('cfg',cfg);setHash('');return true},
  cfg:()=>cfg&&{url:BASE+cfg.s+'/exec',key:cfg.k}};
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
