@@ -3,7 +3,7 @@
  "short_name": "합격노트",
  "description": "자격증 필기 공부 노트",
  "lang": "ko",
- "id": "./",
+ "id": "/hy-release/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
