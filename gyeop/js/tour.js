@@ -1,6 +1,6 @@
 /* tour.js — 처음 켰을 때 따라 해 보기
    설명을 읽게 하지 않고, 진짜 종이 위에 움직이는 펜을 보여 주고 그대로 따라 하게 한다. 해낸 것을 알아보고 저절로 다음으로 간다.
-   쓴 종이는 첫 노트로 남는다 */
+   연습한 종이는 끝나면 저절로 지운다 */
 (function () {
 'use strict';
 const HY = window.HY, $ = id => document.getElementById(id), C = {}, A = () => HY.app, S = () => A().s, now = () => performance.now();
@@ -12,16 +12,23 @@ function word(str, x, y, h) { const G = HY.glyph || {}, k = h / 54, out = []; le
 const zig = b => { const P = [], n = 8; for (let j = 0; j <= n; j++) P.push([j % 2 ? b[2] + 2 : b[0] - 2, b[1] + (b[3] - b[1]) * j / n]); return [P]; };
 /* 쓰는 자리가 크게 보이게 */
 function near() { const a = A().area(), s = S(), f = A().fitView(), w = s.cw - a.l - a.r, z = Math.max(f.s, Math.min(w / 118, 5.2)); if (w / z > s.pg.w) A().glide(f); else A().glide({ s: z, x: a.l - 12 * z, y: a.t - 24 * z - A().top(s.pi) * z }); }
+const kin = f => S().pg.S.some(s => s.f === f && !s.t1), tool_ = () => document.querySelector('#pop:not([hidden]) .li') ? null : [...document.querySelectorAll('#tools [aria-label="할 일"],#tools .more_t')].find(b => b.offsetWidth), spot = P => { const p = A().P2S(P[0], P[1]), o = $('stage').getBoundingClientRect(); return [p[0] + o.left, p[1] + o.top]; };
+/* 할 일을 도구에서 꺼내 놓고, 옆에 쓴다 */
+const TODO = y => [
+  { t: () => '할 일을 꺼내세요', d: () => tool_() && tool_().classList.contains('more_t') ? '더 꺼내기 안에 있어요' : '펜 옆에 있어요', go: near, at: () => tool_(), ok: () => S().T.tool === 'mk' || kin('td') },
+  { t: () => '쓸 자리를 톡 누르세요', d: () => '네모가 그 자리에 놓여요', pt: () => spot([27, y + 4]), back: () => S().T.tool !== 'mk' && !kin('td'), ok: () => kin('td') },
+  { t: () => '옆에 할 일을 쓰세요', d: () => '', back: () => !kin('td'), draw: () => { const s = S().pg.S.filter(s => s.f === 'td' && !s.t1).pop(); return s ? word('과제 내기', s.b[2] + 4, s.b[3] + 1, 10) : []; }, keep: 1, ok: () => HY.store.marks(S().pg).some(m => m.k === 'todo' && m.text.length > 1) && idle(1100), done: '할 일이 됐어요' }
+];
 const STEPS = [
   { t: () => '펜으로 따라 써 보세요', d: () => fine() ? '마우스로 써도 돼요' : '', go: near, draw: () => word('안녕', 24, 52, 17), keep: 1, ok: () => mine().length >= 3 && idle(900), finger: 1 },
   { t: () => '글씨 위를 문질러 지우세요', d: () => '지우개로 바꾸지 않아도 돼요', if: () => S().T.rub && mine().length, draw: () => mine().length ? zig(box(mine())) : [], ok: () => mine().length < base.n },
   { t: () => fine() ? 'Ctrl+Z 를 눌러 되돌리세요' : '두 손가락으로 톡 치면 되돌아와요', d: () => fine() ? '아이패드에서는 두 손가락으로 톡' : '세 손가락으로 치면 다시', if: () => C.did[1], tap: 2, ok: () => mine().length > base.n },
   { t: () => fine() ? '휠을 굴려 종이를 키워 보세요' : '두 손가락을 벌려 종이를 키워 보세요', d: () => fine() ? '스페이스를 누른 채 끌면 옮겨져요' : '한 손가락으로 밀면 옮겨져요', tap: 3, ok: () => Math.abs(S().V.s / base.s - 1) > .1 && idle(300) },
-  { t: () => '네모를 그리고 할 일을 쓰세요', d: () => '네모가 있으면 할 일로 알아봐요', if: () => S().T.todo, go: near, draw: () => [[[22, 77], [31, 76.6], [31.4, 85.6], [22.4, 86], [22, 77]], ...word('과제 내기', 37, 87, 11)], keep: 1, ok: () => HY.store.marks(S().pg).some(m => m.k === 'todo') && idle(1100), done: '할 일이 됐어요' },
-  { t: () => '합격노트를 옆에 펴 보세요', d: () => '문제를 펴면 풀이 종이가 여기에 따라와요', if: () => HY.hap && HY.hap.have && !HY.hap.on, at: 'bHap', ok: () => HY.hap.on },
-  { t: () => '한 번 더 누르면 닫혀요', d: () => '합격노트 로그인은 나중에 해도 돼요', sub: 1, if: () => HY.hap && HY.hap.on && C.did[5], at: 'bHap', wait: 2500, ok: () => !HY.hap.on },
+  ...TODO(77),
+  { t: () => '합격노트를 옆에 펴 보세요', d: () => '문제를 펴면 풀이 종이가 여기에 따라와요', if: () => HY.hap && HY.hap.have && !HY.hap.on, at: 'bHap', ok: () => HY.hap.on, win: () => { C.hap = 1; } },
+  { t: () => '한 번 더 누르면 닫혀요', d: () => '합격노트 로그인은 나중에 해도 돼요', sub: 1, if: () => HY.hap && HY.hap.on && C.hap, at: 'bHap', wait: 2500, ok: () => !HY.hap.on },
   { t: () => '책상으로 가 보세요', d: () => '노트와 할 일이 모여 있는 곳이에요', at: 'bDesk', ok: () => !$('desk').hidden },
-  { t: () => '다 했어요', d: () => HY.store.marks(note ? note.pages[0] : S().pg).length ? '방금 쓴 할 일이 "남은 것"에 모였어요. 누르면 쓴 자리로 가요' : '"첫걸음"에서 이어서 해 볼 수 있어요', end: 1 }
+  { t: () => '다 했어요', d: () => HY.store.marks(note ? note.pages[0] : S().pg).length ? '방금 쓴 할 일이 "남은 것"에 모였어요. 끝나면 네모를 누르고, ×로 지워요' : '"첫걸음"에서 이어서 해 볼 수 있어요', end: 1 }
 ];
 /* ── 생소한 것 하나씩 ── 연습 종이에서 해 보고, 끝나면 종이째 없어진다 */
 const B_ = q => () => typeof q === 'string' ? $(q) || document.querySelector(q) : q(), sel = () => S().sel, LINK = () => S().pg.S.filter(s => s.k === 'l' && !s.t1), past = () => !!S().cut;
@@ -44,12 +51,20 @@ const MINI = [
   { t: () => '미리보기에서 네모를 끌어 보세요', d: () => '보고 싶은 자리로 바로 가요', back: () => $('mini').querySelector('i').hidden, drag: () => { const a = $('mini').querySelector('i').getBoundingClientRect(), b = $('mini').getBoundingClientRect(); return [[a.left + a.width / 2, a.top + a.height / 2], [b.left + b.width / 2, b.bottom - a.height / 2 - 4]]; }, ok: () => Math.abs(S().V.y - base.y) > 60 && idle(500) },
   { t: () => '다 했어요', d: () => '톡 눌러도 그 자리로 가요. 연습한 종이는 지웠어요', end: 1 }
 ];
-const LESSON = { tie: TIE, past: PAST, mini: MINI };
+const got = k => HY.store.marks(S().pg).some(m => m.k === k), star = (x, y, r) => { const P = []; for (let n = 0; n <= 5; n++) { const a = -Math.PI / 2 + n * Math.PI * .8; P.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } return [P]; };
+const MARK = [
+  ...TODO(59),
+  { t: () => '끝난 일은 네모 안에 ✓를 그으세요', d: () => fine() ? '' : '손가락으로 톡 눌러도 돼요', draw: () => { const m = HY.store.marks(S().pg).find(m => m.k === 'todo'); if (!m) return []; const [a, b, c, e] = m.b; return [[[a + .15 * (c - a), b + .5 * (e - b)], [a + .42 * (c - a), b + .88 * (e - b)], [c + 1, b - 1]]]; }, ok: () => HY.store.marks(S().pg).some(m => m.k === 'todo' && m.done), done: '끝난 것이 됐어요' },
+  { t: () => '모르는 줄 끝에 물음표를 쓰세요', d: () => '모르는 것만 따로 모여요', draw: () => { const b = box(mine().filter(s => s.b[1] > 70 && s.b[3] < 102)), x = b[2] + 7, y = b[1]; const P = []; for (let n = 0; n <= 12; n++) { const a = Math.PI + n / 12 * Math.PI * 1.35; P.push([x + 3 * Math.cos(a), y + 3 + 3 * Math.sin(a)]); } P.push([x + .4, y + 7.6], [x, y + 9.4]); return [P, [[x, y + 12.2], [x + .2, y + 12.4]]]; }, keep: 1, ok: () => got('ask') && idle(500), done: '물음이 됐어요' },
+  { t: () => '중요한 줄 앞에 별을 그리세요', d: () => '한 번에 그으면 알아봐요', draw: () => star(22, 117, 5), keep: 1, ok: () => got('star') && idle(500), done: '중요한 것이 됐어요' },
+  { t: () => '다 했어요', d: () => '□ 할 일, ? 모르는 것, ★ 중요한 것이 책상의 "남은 것"에 모여요. 물음표와 별도 도구에서 꺼낼 수 있어요', end: 1 }
+];
+const LESSON = { mark: MARK, tie: TIE, past: PAST, mini: MINI };
 /* 연습 종이: 저장도, 올리기도 하지 않는다 */
 function sheet_(k) {
   const M = HY.store, p = M.mkPage({ kind: 'line:8', w: 210, h: 297 }), sh = M.mkSheet({ name: '첫 장', type: 'direct', a: 0, z: 1 }); p.sheets.push(sh); let t = Date.now() - 9e5; const put = (s, x, y, h, o = {}) => word(s, x, y, h).map(P => { const q = M.mkStroke({ sh: sh.id, w: .7, P: P.flatMap(a => [a[0], a[1], .5]), t0: t += 700, du: 300, ...o }); p.S.push(q); return q; });
   if (k === 'tie') put('양생 5일', 26, 92, 14); if (k === 'mini') { put('양생 5일', 26, 60, 14); put('거푸집', 26, 150, 14); put('설계 강도', 26, 250, 14); }
-  if (k === 'past') { put('양생', 26, 92, 14); const a = put('3일', 70, 92, 14); t += 3000; a.forEach(q => q.t1 = t += 40); C.lost = a.length; put('7일', 70, 92, 14); }
+  if (k === 'mark') { put('양생 5일', 26, 93, 13); put('설계 강도', 32, 123, 13); } if (k === 'past') { put('양생', 26, 92, 14); const a = put('3일', 70, 92, 14); t += 3000; a.forEach(q => q.t1 = t += 40); C.lost = a.length; put('7일', 70, 92, 14); }
   const s = M.arrange(M.mkStack({ title: '연습', pages: [p] })); s.tmp = 1; s.sample = 1; M.D.stacks.push(s); return s;
 }
 /* 옆에 펴 둔 합격노트를 흉내 낸 작은 판 */
@@ -72,7 +87,7 @@ function start(k) {
 function seat() { const s = S(), a = A().area(), r = lab.el.getBoundingClientRect(), o = $('stage').getBoundingClientRect(), side = r.left - o.left > a.l + 300, w = (side ? r.left - o.left : s.cw - a.r) - a.l, b = box(mine()), z = Math.max(2, Math.min((w - 130) / (b[2] - b[0]), 4.6)), top = side ? s.ch * .4 : r.bottom - o.top + 70; A().glide({ s: z, x: a.l + 34 - b[0] * z, y: top - b[1] * z }); }
 function next() { do i++; while (i < L.length && L[i].if && !L[i].if()); if (i >= L.length) return stop(); const s = L[i]; won = 0; t0 = now(); if (s.go) s.go(); base = { n: mine().length, s: S().V.s, y: S().V.y }; setTimeout(() => { if (on && L[i] === s) { base.s = S().V.s; base.y = S().V.y; } }, 420); show(); }
 function show(msg) {
-  const s = L[i], el = A().el, n = L.filter((q, j) => !q.sub && !(q.at === 'bHap' && !(HY.hap && HY.hap.have)) && !q.end), at = n.indexOf(s.sub ? L[i - 1] : s), T = S().T; card.textContent = ''; card.classList.toggle('ok', !!msg);
+  const s = L[i], el = A().el, n = L.filter((q, j) => !q.sub && !(q.at === 'bHap' && !(HY.hap && HY.hap.have)) && !q.end), at = n.indexOf(L.slice(0, i + 1).filter(q => !q.sub).pop()), T = S().T; card.textContent = ''; card.classList.toggle('ok', !!msg);
   if (!s.end) card.append(el('span', { cls: 'bar', 'aria-label': `${n.length}가지 가운데 ${at + 1}번째` }, n.map((q, j) => el('i', { cls: j < at || msg && j === at ? 'on' : j === at ? 'at' : '' }))));
   card.append(el('b', {}, msg || s.t()), msg || !s.d() ? '' : el('small', {}, s.d()));
   if (!msg) card.append(el('div', { cls: 'go' }, s.end ? kind ? [s.more && s.more() ? el('button', { on: { click: () => { const f = s.more()[1]; stop(); f(); } } }, s.more()[0]) : null, el('button', { cls: 'main', on: { click: () => stop() } }, '닫기')] : el('button', { cls: 'main', on: { click: () => stop() } }, '시작하기') : [el('button', { on: { click: () => stop() } }, '그만하기'), s.finger && !fine() && !T.finger && !T.sawPen ? el('button', { on: { click: () => { A().finger(); show(); } } }, '펜슬이 없어요') : null, el('button', { on: { click: next } }, '넘기기')]));
@@ -89,8 +104,8 @@ function sweep() {
 }
 function stop(quiet) {
   if (!on) return; on = false; clearInterval(tick); cancelAnimationFrame(raf); [cv, ring, card].forEach(e => e.remove()); document.body.classList.remove('tour'); if (kind) { const end = i >= L.length - 1; sweep(); if (!$('desk').hidden) A().gather(); kind = ''; if (!end && !quiet) A().toast('연습한 종이는 지웠어요'); return; }
-  if (note && !note.pages.some(p => p.S.some(q => !q.t1))) { note.gone = Date.now(); HY.store.touchStack(note); if (S().st === note && $('desk').hidden) A().toDesk(); else if (!$('desk').hidden) A().desk(); }
-  else if (!$('desk').hidden) A().desk(); note = null; if (!quiet && i < L.length - 1) A().toast('이름을 누르고 "쓰는 법"에서 다시 해 볼 수 있어요');
+  if (note) { const n = note, M = HY.store, empty = !n.pages.some(p => p.S.some(q => !q.t1)), set = v => { n.gone = v; M.touchStack(n); if (S().st === n && $('desk').hidden) A().toDesk(); else if (!$('desk').hidden) A().desk(); }; note = null; if (HY.store.marks(n.pages[0]).length) A().stepDone('mark'); set(Date.now()); if (!empty) return setTimeout(() => A().toast('연습한 종이는 지웠어요', '남겨 두기', () => set(0)), 300); }
+  else if (!$('desk').hidden) A().desk(); note = null; if (!quiet && i < L.length - 1) A().toast('책상의 "따라 하기"에서 다시 해 볼 수 있어요');
 }
 /* 움직이는 펜과 손가락 */
 function paint() {
@@ -98,7 +113,7 @@ function paint() {
   const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); const s = L[i]; if (!s || card.hidden) { ring.hidden = true; return; } if (s.end) { ring.hidden = true; card.style.cssText = ''; return; } g.setTransform(r, 0, 0, r, 0, 0);
   const tb = $('tools').getBoundingClientRect(), sg = $('stage').getBoundingClientRect(), low = $('desk').hidden && tb.top > innerHeight * .6 && tb.width > tb.height, w_ = card.offsetWidth; card.style.cssText = s.end || !$('desk').hidden ? '' : (kind && low && innerWidth < 700 ? `right:8px;margin:0;left:${$('rail').getBoundingClientRect().right + 6}px;width:auto` : `right:auto;margin:0;left:${Math.max(8, Math.min(innerWidth - w_ - 8, sg.left + (sg.width - w_) / 2))}px`) + (low ? `;bottom:${innerHeight - tb.top + 10}px` : '');
   const b = s.at && !won ? typeof s.at === 'function' ? s.at() : $(s.at) : null; ring.hidden = !b; if (b) { const q = b.getBoundingClientRect(); ring.style.cssText = `left:${q.left - 4}px;top:${q.top - 2}px;width:${q.width + 4}px;height:${q.height + 4}px`; const u = calm ? .5 : (now() % 1500) / 1500; finger(g, q.left + Math.min(26, q.width / 2), q.top + q.height / 2, u); return; }
-  if (won) return; if (s.pt) { const p = s.pt(); if (p) finger(g, p[0], p[1], calm ? .5 : (now() % 1500) / 1500); return; }
+  if (won || s.at) return; if (s.pt) { const p = s.pt(); if (p) finger(g, p[0], p[1], calm ? .5 : (now() % 1500) / 1500); return; }
   if (s.drag) { const D_ = s.drag(); if (!D_ || S().mode || document.body.classList.contains('sewing') || last && now() - last < 1200) return; const [a, b] = D_, u = calm ? .6 : (now() % 2600) / 2600, e = Math.min(1, Math.max(0, (u - .18) / .5)), k = e * e * (3 - 2 * e), x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, al = u < .85 ? Math.min(1, u * 8) : (1 - u) / .15; g.globalAlpha = al * .5; g.setLineDash([6, 6]); g.lineWidth = 2; g.strokeStyle = 'rgba(40,86,150,.9)'; g.beginPath(); g.moveTo(...a); g.lineTo(x, y); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; dot(g, x, y, al, 1); return; }
   const ox = $('stage').getBoundingClientRect(), P = (x, y) => { const p = A().P2S(x, y); return [p[0] + ox.left, p[1] + ox.top]; }, t = (now() - Math.max(t0 + 500, last ? last + 1800 : 0)) / 1000;
   if (s.tap) { if (t < 0) return; const [cx, cy] = [ox.left + ox.width * .5, ox.top + ox.height * .42]; if (fine()) return; const u = calm ? .5 : (t % 1.9) / 1.9; if (s.tap === 2) { finger(g, cx - 34, cy, u); finger(g, cx + 34, cy - 14, u); } else { const e = Math.min(1, Math.max(0, (u - .15) / .55)), d = 24 + 80 * (1 - Math.pow(1 - e, 2)), a = u < .85 ? 1 : (1 - u) / .15; dot(g, cx - d, cy + d * .5, a, 1); dot(g, cx + d, cy - d * .5, a, 1); } return; }

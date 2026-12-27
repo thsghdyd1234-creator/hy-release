@@ -11,7 +11,7 @@ const mixA = d => { while (d > PI / 2) d -= PI; while (d < -PI / 2) d += PI; ret
 const box = P => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < P.length; i += 3) { a = min(a, P[i]); b = min(b, P[i + 1]); c = max(c, P[i]); d = max(d, P[i + 1]); } return [a, b, c, d]; };
 
 /* 글씨로 볼 획인가 */
-const isInk = s => s.k === 'p' && !s.g && s.P.length >= 3 && (b => b[3] - b[1] < 14 && b[2] - b[0] < 16)(box(s.P));
+const isInk = s => s.k === 'p' && !s.g && !HY.ink.put(s) && s.P.length >= 3 && (b => b[3] - b[1] < 14 && b[2] - b[0] < 16)(box(s.P));
 
 /* 줄로 나누기: 쓴 차례대로 보며, 같은 높이에서 이어지면 같은 줄 */
 function rows(ss) {

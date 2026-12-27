@@ -355,11 +355,19 @@ function isHook(s) {
 }
 
 /* list: 한 장에 살아 있는 펜 획(시간순), all: 종이 전체의 살아 있는 획(체크 확인용) */
+const put = s => s.k === 'p' && /^(td|sr|as|ad)$/.test(s.f || '');
+const typed = (b, all, dir) => { const h = b[3] - b[1], y = (b[1] + b[3]) / 2, t = all.filter(t => t.k === 't' && t.b[1] < y && t.b[3] > y && (dir > 0 ? t.b[0] > b[0] && t.b[0] < b[2] + 3 * h : t.b[2] < b[2] && t.b[2] > b[0] - 3 * h)); return t.slice(0, 1); };
 function findMarks(list, all) {
   const L = list.filter(s => s.k === 'p'), out = [], used = new Set(), n = L.length;
   for (let i = 0; i < n; i++) {
     const s = L[i]; if (used.has(s)) continue;
     // 네모: 한 번에 그어도, 두세 번에 나눠 그어도
+    /* 도구에서 꺼내 놓은 표시. 모양을 따지지 않는다. 옆의 글 상자도 글로 친다 */
+    if (put(s)) {
+      const k = { td: 'todo', sr: 'star', as: 'ask' }[s.f], d = k === 'ask' && L.find(t => t.f === 'ad' && t.t0 === s.t0 + 1), me = d ? [s, d] : [s], bb = d ? uni(s.b, d.b) : s.b; me.forEach(t => used.add(t)); if (!k) continue;
+      const near = dir => { const o = lineOf(bb, L, me, all, dir); return o.length ? o : typed(bb, all, dir); }, lt = k === 'ask' ? near(-1) : [], text = lt.length ? lt : near(1); if (!text.length) continue;
+      const chk = k === 'star' ? [] : checksOn(bb, all, me, text, k === 'ask'); out.push({ k, b: bb, t: s.t0, ink: me, text: text.filter(t => !chk.includes(t)), chk, done: chk.length > 0, put: 1 }); continue;
+    }
     let b = s.b, ss = [s], ok = false;
     const z0 = max(b[2] - b[0], b[3] - b[1]);
     if (z0 >= 1.8 && z0 <= 12) for (let m = 1; m <= 4; m++) {
@@ -419,5 +427,5 @@ function checksOn(b, all, self, text, loose) {
   return o;
 }
 
-HY.ink = { hiPath, ends, feel, settle, rubOut, openUp, bboxOf, outlinePath, centerPath, drawStroke, soften, simplify, enc, dec, lengthOf, areaOf, segDist, hitStroke, inPoly, inLasso, fitShape, findMarks, isBox, isStar, isHook, uni, gapX, gapY, rad };
+HY.ink = { hiPath, ends, feel, settle, rubOut, openUp, bboxOf, outlinePath, centerPath, drawStroke, soften, simplify, enc, dec, lengthOf, areaOf, segDist, hitStroke, inPoly, inLasso, fitShape, findMarks, put, isBox, isStar, isHook, uni, gapX, gapY, rad };
 })();

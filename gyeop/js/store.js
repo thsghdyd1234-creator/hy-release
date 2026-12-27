@@ -92,7 +92,7 @@ function marks(pg) {
   const vis = new Set(sheetsOf(pg).filter(s => !s.off && !s.by).map(s => s.id)), all = pg.S.filter(s => s.t1 === 0 && vis.has(s.sh)), out = [];
   for (const sh of sheetsOf(pg)) if (!sh.off && sh.type !== 'ai') {
     const L = all.filter(s => s.sh === sh.id).sort((a, b) => a.t0 - b.t0);
-    for (const m of HY.ink.findMarks(L, all)) { if (m.k === 'todo' && S.noTodo) continue; m.sh = sh; m.pg = pg; m.at = m.ink[0].o || m.t; m.id = m.k + m.ink[0].id; out.push(m); }
+    for (const m of HY.ink.findMarks(L, all)) { if (m.k === 'todo' && S.noTodo && !m.put || (pg.dd['x' + m.ink[0].id] || [])[0]) continue; m.sh = sh; m.pg = pg; m.at = m.ink[0].o || m.t; m.id = m.k + m.ink[0].id; out.push(m); }
   }
   return pg._marks = out.sort((a, b) => a.t - b.t);
 }
@@ -102,7 +102,7 @@ function lines(pg) {
   if (pg._ln) return pg._ln; const out = [], took = new Set(), shs = sheetsOf(pg).filter(s => !s.off && s.type !== 'ai');
   for (const q of pg.T0 || []) { const ss = q.ss.filter(s => s.t1 === 0 && shs.some(h => h.id === s.sh)); q.ss.forEach(s => took.add(s)); if (ss.length > q.ss.length / 2) out.push({ ss, t: q.t }); }
   for (const sh of shs) {
-    let c = null; for (const s of pg.S.filter(q => q.sh === sh.id && q.t1 === 0 && q.k === 'p' && !took.has(q)).sort((a, b) => a.t0 - b.t0)) {
+    let c = null; for (const s of pg.S.filter(q => q.sh === sh.id && q.t1 === 0 && q.k === 'p' && !took.has(q) && !HY.ink.put(q)).sort((a, b) => a.t0 - b.t0)) {
       const b = s.b; if (b[3] - b[1] > 17 || b[2] - b[0] > 60 || s.g) { c = null; continue; }
       if (c) { const H = Math.max(c.b[3] - c.b[1], 3.5), y = (b[1] + b[3]) / 2, u = HY.ink.uni(c.b, b); if (y > c.b[1] - .45 * H && y < c.b[3] + .45 * H && b[0] < c.b[2] + 3 * H && b[2] > c.b[0] - 3 * H && s.t0 - c.e < 9e4 && u[3] - u[1] < 18) { c.ss.push(s); c.b = u; c.e = s.t0 + s.du; continue; } }
       c = { ss: [s], b, e: s.t0 + s.du }; out.push(c);
@@ -287,6 +287,8 @@ async function loadLocal() {
 addEventListener('focus', () => { if (WIN.mate && WIN.n >= 0) adopt().catch(() => { }); });
 
 /* ── 고치기 (모두 되돌릴 수 있는 한 묶음으로) ── */
+/* 남은 것 목록에서만 뺀다. 종이에 쓴 것은 그대로다. 지운 기록과 같은 길로 다른 기기에도 간다 */
+function unlist(pg, L, on) { const t = now(); L.forEach(m => pg.dd['x' + m.ink[0].id] = [on ? 1 : 0, t]); touchPage(pg); }
 const setDead = (pg, s, t) => { s.t1 = t; pg.dd[s.id] = [t, now()]; };
 function edit(pg, add, kill, back = []) {   // back: 물렀던 획을 다시 살린다
   const t = now(); kill.forEach(s => setDead(pg, s, t)); add.forEach(s => pg.S.push(s)); back.forEach(s => setDead(pg, s, 0)); add = [...add, ...back]; touchPage(pg);
@@ -300,5 +302,5 @@ function sheetEdit(pg, fn) {
   return { undo: () => put(old), redo: () => put(neu.map(s => ({ ...s, gone: s.gone }))), pg, t };
 }
 
-HY.store = { D, S, get kv() { return kv; }, base, use, now, get dev() { return dev; }, uid, every, arrange, lay, mkStroke, mkSheet, mkPage, mkStack, sheetsOf, events, alive, marks, lines, dirtyCache, touchPage, touchStack, homeOf, upOf, mkFold, touchFold, mergeFolds, edit, sheetEdit, packPage, packStack, mergePage, mergeStack, slot, bye, loadLocal, connect, reseed, adopt, flushLocal, flushCloud, openS, packS, openPg, hash };
+HY.store = { D, S, get kv() { return kv; }, base, use, now, get dev() { return dev; }, uid, every, arrange, lay, mkStroke, mkSheet, mkPage, mkStack, sheetsOf, events, alive, marks, unlist, lines, dirtyCache, touchPage, touchStack, homeOf, upOf, mkFold, touchFold, mergeFolds, edit, sheetEdit, packPage, packStack, mergePage, mergeStack, slot, bye, loadLocal, connect, reseed, adopt, flushLocal, flushCloud, openS, packS, openPg, hash };
 })();
