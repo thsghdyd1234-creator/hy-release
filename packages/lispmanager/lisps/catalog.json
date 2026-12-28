@@ -1441,12 +1441,12 @@
       "warning": "hy 허브에서 hy Layer Export(0.10.0 이상 — 도면을 보면서 고르는 창)를 먼저 설치해야 함. 모형 탭 · AutoCAD 2021 이상.",
       "stable": null,
       "test": {
-        "version": "0.11.1",
-        "date": "2026-12-27",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/hle/hle-0.11.1.zip",
-        "sha256": "21d3bc21b838887cf848c9f5cec6f8b1a5308d7a8682df2aaa81672dc9fc686f",
-        "size": 30034,
-        "notes": "- 도면에 저장된 프린터가 꺼져 있어도 멈추지 않습니다. 이제 그 프린터에 연결하지 않고 뽑고, 페이지 설정도 그대로 되돌립니다.\n- 출력 영역이 '배치'로 저장된 도면(DXF 등)에서 늘 실패하던 것을 고쳤습니다.",
+        "version": "0.11.2",
+        "date": "2026-12-28",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/hle/hle-0.11.2.zip",
+        "sha256": "2a9b801c5d3521dbacf9259c0a88205da153481b91083011b6f4172dfbb11bd0",
+        "size": 30430,
+        "notes": "- 일러스트 · 포토샵에 레이어 이름만 있고 안이 비어 넘어가던 것을 고쳤습니다. 레이어를 바꿀 때마다 도면을 다시 그린 뒤 뽑습니다.\n- 벽 · 기둥 안 채우기가 '채울 벽 없음'으로 빠지던 것도 같은 까닭이라 함께 고쳐집니다.",
         "file": "HLE 레이어별 내보내기.lsp",
         "image": "",
         "extra_files": []
