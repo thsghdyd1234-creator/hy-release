@@ -4357,7 +4357,15 @@
         "notes": "- 첫 등록 (YooLab 3.1.0 rbz의 tools/rd_d5material.rb)",
         "min_hub": "0.13.0"
       },
-      "test": null,
+      "test": {
+        "version": "0.1.1",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-rd-d5material/yl-rd-d5material-0.1.1.rbz",
+        "sha256": "265ec2c264fc517f5f4bbe861e49e9a2f18bb554241c173c04b10cb31fbea969",
+        "size": 6560,
+        "notes": "- 모델에 놓이지 않은 컴포넌트의 재질은 목록에 나오지 않아요",
+        "min_hub": "0.13.0"
+      },
       "history": [],
       "name": "RD·02 D5 재질 맵핑",
       "type": "ruby",
