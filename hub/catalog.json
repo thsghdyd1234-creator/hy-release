@@ -3840,12 +3840,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.5.3",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-dr-door/yl-dr-door-1.5.3.rbz",
-        "sha256": "45e5bace95ace2c7c90570d4a88c8943f89eb9a430742a5a7439c1dcb18390c3",
-        "size": 43343,
-        "notes": "- 창에서 고른 값이 다음에 열 때 처음 값으로 돌아가던 것 고침 — 스케치업이 따옴표가 든 설정 글을 다시 못 읽어서였음 (이 판에서 한 번 만들거나 적용한 뒤부터 기억함)\n- 창 제목의 그림 글자를 뺌 · 만들 수 없을 때의 글을 우리말로",
+        "version": "1.5.4",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-dr-door/yl-dr-door-1.5.4.rbz",
+        "sha256": "ae18c6a8e9bf31b03bc3a16e0d8d9fea9b7ca604442a83a579488e8b6381bdc1",
+        "size": 42691,
+        "notes": "- 미리보기 · 만들기가 빨라지게 면을 한 번에 넣어요 (툴박스 4.1.0 이상) — 회전문 미리보기 10초",
         "min_hub": "0.13.0"
       },
       "history": [],
