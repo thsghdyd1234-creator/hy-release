@@ -1620,22 +1620,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "0.10.1",
-        "date": "2026-12-27",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.10.1.exe",
-        "sha256": "1ab44277b408e2312222da50a4c9eb19d8646d6c32568e96295090a171185cf2",
-        "size": 83734877,
-        "notes": "- 450mm 가 넘는 바깥벽(500 등)도 칠합니다. 예전에는 그 벽과 이어진 안쪽 벽까지 통째로 안 칠해졌습니다 (원형 건물 안 십자 벽).\n- 샤프트 · 복도처럼 둘레가 벽인 좁은 자리는 그대로 안 칠합니다.\n- 다 닫힌 도면에 '안 닫혀서 안 채워져요'라고 뜨던 것을 고쳤습니다. 두께 때문이면 두께 때문이라고 알려 줍니다.",
+        "version": "0.10.2",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.10.2.exe",
+        "sha256": "5d4fa7896e8d3561741319e5054722def2230e3bf283c46e391363cb8c047833",
+        "size": 84960449,
+        "notes": "- 벽 · 기둥 채우기: 창 사이에 남은 짧은 벽을 기둥이 아니라 벽으로 칠해요 (벽보다 굵은 기둥은 그대로 기둥)",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.10.1.exe.part1",
-            "sha256": "e2c91da329f7a5986b6e347fa176e98b456c0720fee19ddaca2d6b25acdf7488",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.10.2.exe.part1",
+            "sha256": "237028a7520c7a2104b397bbe3aa746a05d941244611cc73b54c6019fa0753ee",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.10.1.exe.part2",
-            "sha256": "f3ce7bac56ff40168335f4ddfc89746a47af56e48351fa3ad380c05fdc05fabd",
-            "size": 36548957
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-layer-export/hy-layer-export-0.10.2.exe.part2",
+            "sha256": "069a03df4b0889d2b2f841208dae1004db82e5ddff46b8f0f0f9cd17cfb0c39d",
+            "size": 37774529
           }
         ],
         "min_hub": "0.11.0"
