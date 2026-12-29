@@ -4474,7 +4474,15 @@
         "notes": "- 첫 등록 (YooLab 3.1.0 rbz의 tools/rd_shadow.rb)",
         "min_hub": "0.13.0"
       },
-      "test": null,
+      "test": {
+        "version": "0.2.0",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-rd-shadow/yl-rd-shadow-0.2.0.rbz",
+        "sha256": "8f424a86d9f4e109d559ec357d2bbab29964a82bca701d283a2d9d188213e1cf",
+        "size": 4636,
+        "notes": "- 막대를 움직이면 건물이 새까매지던 것 — 시각을 스케치업이 읽는 대로 넣어요\n- 막대마다 지금 값(시각 · 달 · 진하기)을 보여 주고, 열 때 지금 모델 값에서 시작해요. 시각은 15분 단위\n- 그림자 진하기를 오른쪽으로 밀수록 진하게 (예전엔 거꾸로)\n- [원래 화면으로] — 카메라와 스타일을 배치도로 바꾸기 전으로\n- PNG는 보이는 화면 비율 그대로, 저장하지 못하면 알려요",
+        "min_hub": "0.13.0"
+      },
       "history": [],
       "name": "RD·03 배치도 그림자",
       "type": "ruby",
