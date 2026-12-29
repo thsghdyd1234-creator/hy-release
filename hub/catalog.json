@@ -357,12 +357,12 @@
       "id": "hy-autocomp",
       "stable": null,
       "test": {
-        "version": "0.1.0",
-        "date": "2026-11-12",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-autocomp/hy-autocomp-0.1.0.rbz",
-        "sha256": "923cde1f2ef28ec862543f4cb959d9d04fbfb908da9b9f2517775144841fbb70",
-        "size": 27062,
-        "notes": "첫 등록. AutoComponentBuilder(그룹만, 면 · 변 개수 + 체적 + 상자 크기 비교)를 다시 짠 것:\n- 읽기: 그룹 · 컴포넌트 · 흩어진 면/선 덩어리(서로 붙은 것끼리), 안 고르면 편집 중인 곳 전체\n- 비교: 꼭짓점 · 변 · 면(재질)을 실제로 겹쳐 봄 — 회전은 항상 같은 것, 거울 반전 · 재질 · 허용 오차는 옵션\n- 바꾸기: 같은 것 2개 이상 → 한 컴포넌트의 인스턴스 (이름 · 재질 · 태그 옮김, 빈 정의 지움), 짝 없는 덩어리 → 각각 그룹\n- 패널: 종류별 썸네일 · 개수 · 이름 · 켜고 끄기, 화면 색 미리보기 (Enter 변환 · Esc 닫기)\n- 열린 그룹 안에서도 (좌표를 임시 점으로 확인), 작업 하나 = Ctrl+Z 한 번"
+        "version": "0.1.1",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-autocomp/hy-autocomp-0.1.1.rbz",
+        "sha256": "9579b9b5d4baeda405374bee894262601842cb31a04c2cfae1b955732bfbc0ee",
+        "size": 27162,
+        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요"
       },
       "history": [],
       "name": "hy AutoComp",
