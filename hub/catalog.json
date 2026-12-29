@@ -2462,7 +2462,14 @@
         "size": 50345,
         "notes": "- 'YL 도로망 › 중심선' 그룹을 지워도(보기 불편해서) 이어서 편집이 됨 — 저장된 도로망 그대로 열려 차선 수 · 노면표시 다시 만들기가 된다. 예전엔 지운 중심선을 다시 읽다가 '중심선 그룹에 선이 없습니다'로 멈췄다\n- 중심선 그룹을 지운 뒤에는 노면표시를 다시 만들어도 중심선 그룹을 되살리지 않음 (예전엔 만들 때마다 다시 생겨서 또 지워야 했다)\n- 지운 뒤 [다시 읽기]를 누르면 다시 읽을 중심선이 없다고 안내 (중심선이 보기 불편하면 지우는 대신 태그 YL_도로_중심선 을 꺼도 됨)"
       },
-      "test": null,
+      "test": {
+        "version": "0.3.2",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-road/hy-road-0.3.2.rbz",
+        "sha256": "eafd94b04e7866f77fd6fa3c4bcc4cf9c8c80534ef1eb2d81b1d518ab6d87a07",
+        "size": 51011,
+        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요"
+      },
       "history": [],
       "name": "hy Road",
       "type": "ruby",
