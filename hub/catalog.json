@@ -4902,12 +4902,12 @@
       "id": "yl-ui-kit",
       "stable": null,
       "test": {
-        "version": "1.1.1",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-ui-kit/yl-ui-kit-1.1.1.rbz",
-        "sha256": "decda21c842980b2f72f456629394fc9118372fd0e5b95eb77f4ff50e714ed51",
-        "size": 30324,
-        "notes": "- 창에서 고른 값이 다음에 열 때 처음 값으로 돌아가던 것 고침 — 스케치업이 따옴표가 든 설정 글을 다시 못 읽어서였음 (이 판에서 한 번 만들거나 적용한 뒤부터 기억함) — 행거 · 폴딩도어 · 링 파사드 · 스페이스 프레임 · 커튼월 · 경사로 · 헬릭스가 같이 씀",
+        "version": "1.1.2",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-ui-kit/yl-ui-kit-1.1.2.rbz",
+        "sha256": "e8c798e59201ee4e590bf4e1703c9b89c0aec0b8438aa548cea4e701941fb276",
+        "size": 31064,
+        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요 (링 파사드 · 경사로 · 행거 · 폴딩도어 · 스페이스 프레임 · 커튼월 · 헬릭스)\n- 면을 고를 때 그 툴로 이미 만든 것은 지나쳐요 — 행거 봉에 봉이 달리던 것\n- 숫자 칸에 범위를 넘는 값을 넣으면 끝값으로 바뀐 것을 알려요",
         "min_hub": "0.13.0"
       },
       "history": [],
