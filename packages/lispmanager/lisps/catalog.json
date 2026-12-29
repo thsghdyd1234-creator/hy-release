@@ -165,12 +165,12 @@
       "warning": "YGN CAD(리습매니저 캐드 플러그인)를 넣은 캐드에서는 패널 그리기 › 벽 [중심선 고르기]가 GHS 와 같은 뼈대 판정 · 같은 기록으로 벽을 만듭니다 (서로 만든 중심선을 다시 고를 수 있음). GHL 로 연결한 중심선은 이 리습이, YGN CAD 로 연결한 중심선은 YGN CAD 가 맡습니다. 기존 벽선과 맞물림(1.9.0)은 리습 GH · GHS 에만 있습니다 — YGN CAD [중심선 고르기] · 벽 그리기는 아직 예전 그대로이고, GHL 연결 벽 · 잠긴 레이어의 선은 맞물리지 않고, 기존 호 · 원 벽선은 새 곧은 벽만 맞물립니다 (1.13.0). 맞물림을 끄려면 명령줄에 (setenv \"HyGhJoin\" \"0\") — 다시 켜려면 \"1\".",
       "stable": null,
       "test": {
-        "version": "1.13.1",
-        "date": "2026-12-25",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/gh/gh-1.13.1.zip",
-        "sha256": "01989d2a39f61cf3fc79a32a520ca8a6e39a18d7b5fdc4a57339fa1d1bc9cfee",
-        "size": 115089,
-        "notes": "- 원 하나만 골라 GH 를 하면 질문이 끝나지 않고 이어지던 것을 고침 — 둥근 벽(안 · 바깥 두 원)이 닫힌 폴리선으로 바로 만들어집니다.",
+        "version": "1.14.0",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lisps/gh/gh-1.14.0.zip",
+        "sha256": "44913b05130cc2b96b102e642fc237bd2eaf042160b8ee6a6bb64642b5934ad7",
+        "size": 115925,
+        "notes": "- 비스듬한 벽 · 둥근 벽 끝을 다른 벽의 안쪽 면에 찍었을 때 끝마감이 맞은편으로 삐져나오던 것 · 바깥 면에 찍었을 때 틈이 남던 것을 고침 — 두 면을 그 벽의 중심선에서 끝냅니다. YGN CAD 1.226.0 과 같은 셈.",
         "file": "이중선 벽체 결합 GH.lsp",
         "image": "GH.gif",
         "extra_files": []
@@ -1542,7 +1542,7 @@
       "history": []
     }
   ],
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "categories": [
     "받은 도면 정리",
     "벽·문·계단",
