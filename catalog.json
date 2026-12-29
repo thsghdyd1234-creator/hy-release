@@ -4742,12 +4742,12 @@
       "id": "yl-st-gridshell",
       "stable": null,
       "test": {
-        "version": "0.2.1",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-gridshell/yl-st-gridshell-0.2.1.rbz",
-        "sha256": "3f27872de456125c4a99cfd20c39a67df1560cf3477207c5383f139208c7fba1",
-        "size": 59241,
-        "notes": "- 창에서 고른 값이 다음에 열 때 처음 값으로 돌아가던 것 고침 — 스케치업이 따옴표가 든 설정 글을 다시 못 읽어서였음 (이 판에서 한 번 만들거나 적용한 뒤부터 기억함)",
+        "version": "0.2.2",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-gridshell/yl-st-gridshell-0.2.2.rbz",
+        "sha256": "0a7d86098d7ea81d159299ad62265118e70e9fe827be84d6734c8c727c7c0a8a",
+        "size": 60497,
+        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요\n- 새로 만들 때 무늬 미리보기가 원본 곡면에 가리지 않아요\n- 면을 한 번에 넣어 만드는 시간을 줄였어요 (툴박스 4.1.0 이상)\n- 범위를 넘는 값을 넣으면 무엇이 얼마로 바뀌었는지 창 아래에 알려요",
         "min_hub": "0.13.0"
       },
       "history": [],
