@@ -3567,22 +3567,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.225.1",
+        "version": "1.226.0",
         "date": "2026-12-29",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.225.1.exe",
-        "sha256": "84b768321737c2bd30174275d05584a7ace4bce36c034895e547a6647ccf6430",
-        "size": 68894167,
-        "notes": "- 창 넣기(HYWIN)에서 길이를 치면 그 길이 그대로 들어가요 — 커서가 벽에 비스듬하면 3000이 325가 되던 것",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.226.0.exe",
+        "sha256": "c483462153aa6244cdf111a87606ca8406f298eb8fe7042d3a67a74d37b72e13",
+        "size": 68898945,
+        "notes": "벽 두 가지 (호용이 강의 24강을 보다가 찾은 것):\n\n- 둥근 벽 · 비스듬한 벽 끝을 벽 안쪽 모서리에 찍어도 끝이 맞은편으로 삐져나오지 않아요. 바깥 면에 찍으면 생기던 틈도 메워져요.\n- 중심선 고르기: [두께가 달라도 끝선 맞춤]을 켜면 한 줄로 이어지는 외벽과 내벽이 중심이 아니라 바깥 끝선에 맞춰져요. 두꺼운 벽은 그대로 있고 얇은 벽이 옮겨 가요. 고르는 중에는 F 로 켜고 꺼요. 처음엔 꺼져 있어요.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.225.1.exe.part1",
-            "sha256": "fef201ed3df59b82ece6c2c100898b31eb789db75f50cb0b7980ee7ce47e2ddf",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.226.0.exe.part1",
+            "sha256": "61831cbc925463b29404c69b98ed6e651d2ffd64235d4e1fd77757aa1dea812d",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.225.1.exe.part2",
-            "sha256": "6daac2683218be1b31c635c5c914b47be7da681a492c5558518c326f365719cf",
-            "size": 21708247
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.226.0.exe.part2",
+            "sha256": "eab9faa2d837bebad0d22908cd5258142963a12d893c30ea0e6662122d8e7159",
+            "size": 21713025
           }
         ],
         "min_hub": "0.11.0"
