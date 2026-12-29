@@ -4634,12 +4634,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.8.2",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-sr-stair/yl-sr-stair-1.8.2.rbz",
-        "sha256": "289ac1f1fd81f1638c87fdf6aafe5fb1b52521ba2d073b06b04732a2765847ac",
-        "size": 88916,
-        "notes": "- 창에서 고른 값이 다음에 열 때 처음 값으로 돌아가던 것 고침 — 스케치업이 따옴표가 든 설정 글을 다시 못 읽어서였음 (이 판에서 한 번 만들거나 적용한 뒤부터 기억함)",
+        "version": "1.8.3",
+        "date": "2026-12-29",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-sr-stair/yl-sr-stair-1.8.3.rbz",
+        "sha256": "bf35ac3e854380f837c024fd24a454dbda6351b7c0a6c1a3c98250275ef4e833",
+        "size": 89432,
+        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요\n- 만들기 · 고치기가 빨라지게 면을 한 번에 넣어요 (툴박스 4.1.0 이상) — 나선 계단 고치기 18초\n- 살 사이를 500까지\n- 범위를 넘는 값을 넣으면 무엇이 얼마로 바뀌었는지 창 아래에 알려요",
         "min_hub": "0.13.0"
       },
       "history": [],
