@@ -4767,12 +4767,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.1.4",
-        "date": "2026-12-29",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-beam/yl-st-beam-1.1.4.rbz",
-        "sha256": "8f04de558eb67c4890ca03a2b1ed19f8463113d9e245a2abaa58fc7503283917",
-        "size": 19683,
-        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요\n- 범위를 넘는 값을 넣으면 무엇이 얼마로 바뀌었는지 창 아래에 알려요",
+        "version": "2.0.0",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-beam/yl-st-beam-2.0.0.rbz",
+        "sha256": "379e9b3f17e229d5a72381a2837c6f95d63e4b57cf19dff6e57985e718229557",
+        "size": 15794,
+        "notes": "- 기둥, 보, 트러스가 한 창을 씁니다. 창 위 단추로 오가고, 다른 툴로 만든 것을 고르고 실행하면 그 툴로 열립니다.\n- 3D 그림에서 부재를 누르면 그 부재의 값만 나옵니다. 규격은 실제 비율로 그린 단면을 눌러 고릅니다.\n- 되돌리기가 생겼습니다. 값 칸은 − + 단추, 적기, 방향키로 바뀝니다.\n- 작은보 수를 3D 그림에서 끌어 바꿉니다.\n- 모델 위 미리보기가 선이 아니라 보의 실제 윤곽입니다 (보가 60개를 넘으면 예전처럼 선).\n- 만든 뒤 창을 닫지 않고 이어서 고칠 수 있습니다.\n- 그룹을 연 채 실행하면 미리보기가 엉뚱한 자리에 보이던 것을 고쳤습니다.",
         "min_hub": "0.13.0"
       },
       "history": [],
