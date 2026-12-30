@@ -2636,12 +2636,12 @@
       "id": "hy-settings",
       "stable": null,
       "test": {
-        "version": "0.6.0",
-        "date": "2026-12-27",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-settings/hy-settings-0.6.0.rbz",
-        "sha256": "1f78b10ac6de29abf9cab1c1281c43208d2b52d52ce360d387eba6f38cdde58f",
-        "size": 54692,
-        "notes": "- 새 화면: 탭 넷(툴바 · 단위 · 단축키·CMD·MOSAIC · 확장), 진단은 맨 아래 줄을 누르면 나옴\n- 확장 탭에 Plugins 폴더의 루비가 모두 나옴 — 전에는 스케치업에 확장으로 등록된 것만 보였음\n  - 유가네 툴박스 안의 툴, 파일로만 깔린 루비(제거 가능), 놓여만 있고 안 깔린 설치 파일(바로 설치), 스케치업이 읽지 않는 폴더\n  - 이름이 같은 확장이 둘이어도 고른 쪽만 켜고 끔\n- 툴바 탭: '지금 ↔ 다음에 켤 때'를 밀면 다음에 무엇이 켜지고 꺼지는지 보이고, 어느 쪽에서든 눌러서 바꿈\n- 단위 탭: 지금 모델과 앞으로 쓸 단위를 실제 숫자로 나란히\n- 단축키 탭: 명령 줄의 키를 누르고 새 키를 치면 바뀜(이미 쓰는 키면 옮길지 물음). 바꾸는 대로 예약되고 스케치업을 모두 닫으면 적용\n- 바꾼 것은 되돌리기 단추나 Ctrl+Z 로 되돌림\n- 툴바 켜기/끄기(TB · TBS)는 작은 창 대신 툴바 탭을 바로 엶"
+        "version": "0.6.1",
+        "date": "2026-12-30",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-settings/hy-settings-0.6.1.rbz",
+        "sha256": "aa5f642a314f68d0a80067f338ce2328a086664c94285385b9848ceace6af22b",
+        "size": 56193,
+        "notes": "- 툴바가 있는 루비인데 툴바 목록에서 빠지던 것 고침 (hy Trim · hy Offset · Layover · MOVE37 …) — 다른 루비가 만든 툴바를 먼저 붙잡아 두어 메모리 정리 때 사라지지 않게. 설치한 뒤 스케치업을 다시 켜야 적용\n- 그래도 툴바를 못 찾은 루비는 '누르면 실행' 탭 맨 위에 따로 알림\n- '메뉴에서만 쓰는 루비'에 hy CMD 에 딸린 파일 이름이 나오던 것 뺌"
       },
       "history": [],
       "name": "hy Settings",
