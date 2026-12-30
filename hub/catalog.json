@@ -4801,12 +4801,12 @@
       "id": "yl-st-core",
       "stable": null,
       "test": {
-        "version": "1.4.0",
-        "date": "2026-11-29",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-core/yl-st-core-1.4.0.rbz",
-        "sha256": "616f1e86a700d30e40c5dac39e6c07cbead629e3b9c07d18d563b2964e27aad2",
-        "size": 40432,
-        "notes": "- 곡면 트러스 (API 4, ST·02 4.1): 꺾은선 틀(bot · top · closed) — 하현 · 상현 꺾은선을 길이 비례로 짝짓고, 면 안으로 반 크기만큼 들이고, 그 자리 법선으로 부재 방향을 정함. 닫힌 고리는 한 바퀴.\n- Truss.band — 면 묶음의 테두리에서 띠 모양을 읽음 (면 안에서 잰 꺾임으로 네 모서리 — 세운 띠가 ㄱ자로 꺾여도 모서리로 안 봄 · 두 고리 = 원통). 둘 다 곧으면 예전 직선 틀.\n- Sweep.path — 꺾은선을 따라 한 덩어리로 쓸기 (꺾인 곳 연귀, 25° 덜 꺾인 곳 부드럽게), Poly — 꺾은선 길이 · 점 · 가장 가까운 점 · 자르기.\n- 직선 틀의 트러스는 결과가 그대로 (패턴 계산을 같이 쓰게 나눔).",
+        "version": "1.5.0",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-core/yl-st-core-1.5.0.rbz",
+        "sha256": "496efe1968799363ff6c441d1b0a990ca3f13582d796bb8b449bbd96f3a71872",
+        "size": 58873,
+        "notes": "- 기둥, 보, 트러스가 같이 쓰는 창(st_win)이 들어왔습니다. 툴마다 따로이던 긴 설정 창 셋이 하나로 바뀝니다.\n- 크기를 직접 적은 H형강이 이름에 custom으로 나오던 것을 고쳤습니다.",
         "min_hub": "0.13.0"
       },
       "history": [],
