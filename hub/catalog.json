@@ -2854,12 +2854,12 @@
         "notes": "- 툴바를 세 칸으로 나눔 ('무엇을 클릭하느냐'로): hy Solid (빼기·자르기·교차·합치기·겉껍질·나누기) · 곡면 자르기 · 선 가르기\n  - hy Solid 의 Tab 은 불리언 6가지 안에서만 돈다 (곡면·선이 맨 뒤에 붙어 Tab 을 7번 누르던 것)\n  - 곡면 자르기: Tab = 남길 쪽 바꾸기 (자동·아래·위·둘 다), 우클릭에는 곡면 옵션만\n  - 선 가르기: Tab·←→ = 방향 바꾸기 (자동·수평·수직·화면), 우클릭에는 방향만\n- MOSAIC 에 곡면 자르기(hy.solid.roof · RC) · 선 가르기(hy.solid.line · LS) 등록 · 메뉴 맨 위에 도구 셋"
       },
       "test": {
-        "version": "0.3.2",
+        "version": "0.4.0",
         "date": "2026-12-31",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-solid/hy-solid-0.3.2.rbz",
-        "sha256": "ff6d5b1c5bea7286c7f828c74d676d1b0602e81a8894cfaa7e62fb1dff06e4a2",
-        "size": 90496,
-        "notes": "- 칼을 여러 개 고를 때 잘못 고른 칼을 Shift+클릭으로 한 번 더 누르면 빠짐 (전에는 Esc 로 처음부터 다시 골라야 했음)"
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-solid/hy-solid-0.4.0.rbz",
+        "sha256": "485fb3c8f92ffa278b026776d3218bd5fe52e7020d006eb18c3886a7184a5584",
+        "size": 97277,
+        "notes": "- 칼에 마우스를 올리면 없어질 곳이 누르기 전에 보임. 누르는 횟수와 빠르기는 그대로 (클릭은 미리보기를 기다리지 않음)\n- 지금 연산이 커서 옆에 늘 보임. 닿지 않는 칼이면 '닿지 않음'이라고 알림\n- 연산 바꾸기: Tab 또는 숫자 1~6. 이때 여섯 연산의 결과 그림이 화면 아래에 5초쯤 나오고, 그림을 눌러 골라도 됨\n- X: 대상과 칼 바꾸기\n- 면이 아주 많으면 미리보기를 건너뛰고 칼의 선만 보임"
       },
       "history": [],
       "name": "hy Solid",
