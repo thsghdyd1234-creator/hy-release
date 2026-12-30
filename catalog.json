@@ -1935,12 +1935,25 @@
         "notes": "- 스케치업이 옛 확장으로 켜져 있을 때 앱이 켜지지 않던 문제 고침 (0.8.0)"
       },
       "test": {
-        "version": "0.12.0",
+        "version": "0.13.0",
         "date": "2026-12-30",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.12.0.exe",
-        "sha256": "a8f439272f7b22f6aad2cb114800b640369af21285d2486ddf432e60b9401aa1",
-        "size": 47169540,
-        "notes": "(호용 '우리 모델라이브러리를 루비화 시켜서 스케치업 안에서 바로')\n- **스케치업 안에서 열기**: 툴바의 모델 라이브러리 단추, 확장 메뉴, hy CMD ML 로 스케치업 위에 창이 뜸. 프로그램을 따로 켤 필요 없음\n  - 모델을 누르면 바로 커서에 붙음. 놓을 자리를 클릭하면 끝. 여러 개 고르기는 Ctrl · Shift\n  - 스케치업 옆에 세워 두기 좋은 좁은 모양. 종류는 왼쪽 위 단추, 높이와 태그는 아래 [높이 · 태그 · 더 보기]\n  - 받아 둔 모델 · 설정 · 즐겨찾기는 프로그램 창과 같은 것. 창을 넓히면 프로그램과 같은 모양\n  - 스케치업을 여러 개 켜 두어도 창을 연 그 스케치업에 놓임\n- 가구 바꾸기에 hy CMD MLR\n- 창을 닫고 3분이 지나거나 스케치업을 끄면 뒤에서 돌던 것도 저절로 끝남\n- 스케치업 확장 0.6.0 (스케치업을 다시 켜야 바뀜)"
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.13.0.exe",
+        "sha256": "54b890616dcd3f3c55bcbbcbe5ef1ae5f25ef21096051a183a3fdb92b7507340",
+        "size": 50067982,
+        "notes": "(호용 '업무데스크 100종으로 늘리고 사무가구 60종 소파 100종 식탁 50종으로')\n- 만든 모델 185종 더 (모두 552종). 색만 다른 것이 아니라 모양이 다른 것으로\n  - 소파 30 → 100: 팔 · 등 · 다리가 다른 40종, ㄱ자 · 곡선 · 로비 · 부스 · 앉는 계단 · 야외 등 30종\n  - 업무 데스크 51 → 100: 혼자 쓰는 책상 24종, 여럿이 쓰는 자리 25종 (120도 6인 · 칸막이 · 관제 · 실험대 · 앉고 서는 4인 …)\n  - 식탁 · 탁자 10 → 50: 네모 · 타원 · 둥근 · 야외\n  - 사무 가구 34 → 60: 사물함 · 도면 서랍장 · 칸막이 · 회의 부스 · 전자칠판 · 플로터 · 커피 카운터 · 출입 게이트 …\n- 자세히 + 가 되는 책상 57 → 98종. 이어진 책상에서 집기가 옆자리로 넘어가지 않음\n- 업데이트하고 처음 켤 때 새 모델이 연구실 폴더에도 들어감\n- 스케치업 확장 0.7.0 (스케치업을 다시 켜야 바뀜)",
+        "parts": [
+          {
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.13.0.exe.part1",
+            "sha256": "dfad5ca01b6530e1fadf5651b920614c48b8b0892ccfe7e68abd372a5e3f9a3a",
+            "size": 47185920
+          },
+          {
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.13.0.exe.part2",
+            "sha256": "1de50d731b6869b7e6d49423ac861363d28380485854cd41f7d798d0159a34eb",
+            "size": 2882062
+          }
+        ],
+        "min_hub": "0.11.0"
       },
       "history": [],
       "name": "hy Model Library",
