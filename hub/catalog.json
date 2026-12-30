@@ -4960,12 +4960,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "4.1.3",
+        "version": "5.0.0",
         "date": "2026-12-31",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-truss/yl-st-truss-4.1.3.rbz",
-        "sha256": "e3b196111e5dbeb99224044f051d3823419fcad639ee1f45d5a7724b9455bc70",
-        "size": 18397,
-        "notes": "- '수직재 따로 정하기'를 켜면 창에는 Ø114.3 으로 보이는데 실제로는 사재 단면으로 만들어지던 것 고침 — 이제 지금 쓰는 단면이 그대로 보임",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-truss/yl-st-truss-5.0.0.rbz",
+        "sha256": "3f82f36516f19c4892add947ae344b17d80799f4d3b39ed67dbdbe516e1ede7c",
+        "size": 13384,
+        "notes": "- 기둥, 보, 트러스가 한 창을 씁니다. 창 위 단추로 오가고, 다른 툴로 만든 것을 고르고 실행하면 그 툴로 열립니다.\n- 3D 그림에서 부재를 누르면 그 부재의 값만 나옵니다. 규격은 실제 비율로 그린 단면을 눌러 고릅니다.\n- 되돌리기가 생겼습니다. 값 칸은 − + 단추, 적기, 방향키로 바뀝니다.\n- 칸 수와 트러스 높이를 3D 그림에서 끌어 바꿉니다. 높이를 창에서 바꿀 수 있습니다 (위 현재만 옮김).\n- 만들 수 없는 단면이면 까닭을 적고 그림은 마지막으로 되던 모습을 남깁니다.\n- 그룹을 연 채 실행하면 미리보기가 엉뚱한 자리에 보이던 것을 고쳤습니다.",
         "min_hub": "0.13.0"
       },
       "history": [],
