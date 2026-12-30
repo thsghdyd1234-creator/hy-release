@@ -1925,6 +1925,34 @@
       "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-mark/icon.png"
     },
     {
+      "id": "hy-mirror",
+      "stable": null,
+      "test": {
+        "version": "0.1.0",
+        "date": "2026-12-30",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-mirror/hy-mirror-0.1.0.rbz",
+        "sha256": "10337383ee39a10ae1fb61d4961a8d85a0ae595a7ba02ddc4166b0cf4b88c305",
+        "size": 19247,
+        "notes": "첫 등록 — 기준면 하나를 잡고 하는 일 여섯 가지. 창 없이 화면에서 바로\n- 대칭 복사 (MI) · 뒤집기 — 선이나 면을 누르면 그것이 거울. 끌면 두 점을 지나는 거울 · 거리를 치면 끝에서 그만큼 띄운 거울 · Enter 는 제자리 뒤집기\n- 반만 남겨 대칭 (MIS) — 누른 선에서 잘라 한쪽만 남기고 반대쪽을 똑같이, 이음선 없이 한 덩어리로. 그룹 안의 그룹까지 · 한가운데 놓인 컴포넌트는 안 자름 · Shift 로 남길 쪽\n- 돌려 복사 (MIR) — 중심을 누르면 둘레로 (6 = 6등분 · 30x5 = 30도씩 5개), 끝난 뒤 숫자를 치면 다시\n- 면에 붙이기 · 가운데 맞추기 (MIA) — 여러 물건을 저마다 한 면에. 거리를 치면 그만큼 띄움\n- 오른쪽 클릭 옵션 — 모양은 안 뒤집기(사람 · 차 · 글자) · 한쪽을 고치면 반대쪽도\n- 뒤집힌 것 고르기 · 바로잡기 (메뉴)"
+      },
+      "history": [],
+      "name": "hy Mirror",
+      "type": "ruby",
+      "host": {
+        "app": "SketchUp",
+        "versions": "2022+"
+      },
+      "summary": "기준면 하나를 잡고 대칭 복사 · 반만 남겨 대칭 · 돌려 복사 · 면에 맞추기 — 선이나 면을 한 번 누르면 끝",
+      "description": "선에 대면 그 선을 지나는 세운 면, 세운 면에 대면 그 면, 빈 곳이면 가까운 축에 직각인 면이 거울이 되고 결과가 바로 보인다. 클릭 한 번이면 끝. 끌면 두 점을 지나는 거울, 거리를 치면 고른 것 끝에서 그만큼 띄운 거울, 방향키 축 고정, Enter 는 제자리. 여섯 가지(Tab): 대칭 복사 · 뒤집기(Ctrl) · 반만 남겨 대칭(거울면에서 면과 선을 가르고 한쪽을 지운 뒤 비춰 이음선 없이 합침 — 안쪽 그룹까지, 한가운데 놓인 컴포넌트는 그대로, Shift 남길 쪽) · 돌려 복사(6 = 6등분, 30x5) · 면에 붙이기(뒤에 거리로 띄움) · 가운데 맞추기. 옵션(오른쪽 클릭): 모양은 안 뒤집기, 한쪽을 고치면 반대쪽도(컴포넌트로). 메뉴에 뒤집힌 것 고르기 · 바로잡기. 되돌리기 한 번. hy CMD MI · MIS · MIR · MIA, MOSAIC hy.mirror …, 툴바 한 칸. 진단 HY::Mirror.selfcheck.",
+      "category": "select-edit",
+      "install": {
+        "loader": "hy_mirror.rb"
+      },
+      "user_data": [],
+      "requires": [],
+      "icon": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-mirror/icon.png"
+    },
+    {
       "id": "hy-model-library",
       "stable": {
         "version": "0.8.1",
