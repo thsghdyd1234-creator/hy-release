@@ -1935,22 +1935,22 @@
         "notes": "- 스케치업이 옛 확장으로 켜져 있을 때 앱이 켜지지 않던 문제 고침 (0.8.0)"
       },
       "test": {
-        "version": "0.13.0",
+        "version": "0.14.0",
         "date": "2026-12-30",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.13.0.exe",
-        "sha256": "54b890616dcd3f3c55bcbbcbe5ef1ae5f25ef21096051a183a3fdb92b7507340",
-        "size": 50067982,
-        "notes": "(호용 '업무데스크 100종으로 늘리고 사무가구 60종 소파 100종 식탁 50종으로')\n- 만든 모델 185종 더 (모두 552종). 색만 다른 것이 아니라 모양이 다른 것으로\n  - 소파 30 → 100: 팔 · 등 · 다리가 다른 40종, ㄱ자 · 곡선 · 로비 · 부스 · 앉는 계단 · 야외 등 30종\n  - 업무 데스크 51 → 100: 혼자 쓰는 책상 24종, 여럿이 쓰는 자리 25종 (120도 6인 · 칸막이 · 관제 · 실험대 · 앉고 서는 4인 …)\n  - 식탁 · 탁자 10 → 50: 네모 · 타원 · 둥근 · 야외\n  - 사무 가구 34 → 60: 사물함 · 도면 서랍장 · 칸막이 · 회의 부스 · 전자칠판 · 플로터 · 커피 카운터 · 출입 게이트 …\n- 자세히 + 가 되는 책상 57 → 98종. 이어진 책상에서 집기가 옆자리로 넘어가지 않음\n- 업데이트하고 처음 켤 때 새 모델이 연구실 폴더에도 들어감\n- 스케치업 확장 0.7.0 (스케치업을 다시 켜야 바뀜)",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.14.0.exe",
+        "sha256": "5a34a2adfbc8b9b4e35b3933976883199fa8c155db0a0af9161dc2411ac99d92",
+        "size": 50075111,
+        "notes": "(호용 '모델라이브러리 프로그램을 열지 않고 루비 아이콘을 통해 우리 모델들 넣기나 갈아끼우기' · '스케치업 용 ui도 있어야')\n- **스케치업 용 창**: 툴바 아이콘(hy CMD ML)이 이제 스케치업만으로 도는 창을 엽니다. 프로그램을 안 켜도 되고 인터넷도 필요 없음\n  - **넣기**: 만든 모델 552종을 종류별로 보고 누르면 커서에 모양이 붙음 → 누르는 자리마다 놓임. ← → 로 90°, 각도 + Enter, Esc 로 끝. 책상은 컴퓨터 · 집기를 올린 채로 넣을 수 있음. 최근에 쓴 것 따로\n  - **고른 것 바꾸기**: 가구를 골라 두고 아이콘을 누르면 바로 이쪽. 넣은 것 · 복사한 것 · 그룹 안에 묶은 것도 그 자리 그 방향으로 바뀜\n- 인터넷 모델 찾기(3D Warehouse 등)는 창 아래 [인터넷에서 찾기] · 확장 메뉴 · hy CMD LIB 로 — 이것만 프로그램이 필요\n- 고침: 바꿔 놓은 가구를 스케치업에서 복사하면 원본과 한 자리로 읽어, 다시 바꿀 때 하나가 사라지던 것\n- 고침: 바꾸기 창을 연 채 가구가 아닌 것을 고르면 쓰던 도구가 바뀌던 것\n- 스케치업 확장 0.8.0 (스케치업을 다시 켜야 바뀜)",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.13.0.exe.part1",
-            "sha256": "dfad5ca01b6530e1fadf5651b920614c48b8b0892ccfe7e68abd372a5e3f9a3a",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.14.0.exe.part1",
+            "sha256": "9c897004bac6db6a631c6262d5081fbf4e45a5929da3189aadaf0bee958ba573",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.13.0.exe.part2",
-            "sha256": "1de50d731b6869b7e6d49423ac861363d28380485854cd41f7d798d0159a34eb",
-            "size": 2882062
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.14.0.exe.part2",
+            "sha256": "8d9e03c9c94ad7bb008d5ea16aab68af09771e87e773d4b84dcbc20255555bc1",
+            "size": 2889191
           }
         ],
         "min_hub": "0.11.0"
