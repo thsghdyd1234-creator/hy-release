@@ -3269,12 +3269,12 @@
         "notes": "다른 툴이 곡면 펴기를 쓰는 창구(API) — EL·02 타공판이 곡면(FFD 로 휜 판 등)을 펴서 뚫고 되돌리는 데 씀 (호용: \"WARP 의 계산방법을 역으로\")\n- `HY::Wrap::API.flatten(pairs, param:)` — [[면, 변환], …] → 곡면 점 · 펼친 판 좌표(전개도와 같은 판, +t = 곡면의 위) · 삼각형 · 점 법선 · 판 고리 · 쓴 방식 · 늘어남.\n  숫자 배열만 돌려주고 모델은 안 건드림. 못 펴면 Patch::Err (사용자에게 보여도 되는 문장)\n- `API.flatten_later(pairs, opts, ok:, fail:)` — 큰 곡면은 뒤에서 잘게 (얹기·전개도와 같은 Job, 상태줄 진행 · Esc 취소)\n- `Patch.from_pairs` — 면 목록을 받아 Patch.build 와 같은 정리(방향 맞춤 · 다듬기 · 구멍 · 이음선 · 법선)를 거침. Patch.build 는 이걸 부름 (동작 같음)\n- 펴기·얹기·전개도 동작은 그대로. 바뀐 파일: patch.rb · api.rb(새) · main.rb\n- 시험: test/api_test.rb (물결 벽 = 층 고정 · 볼록 셸 = 늘어남 최소 · 구멍 · 뒤에서 · 실패) — run_all 에 추가"
       },
       "test": {
-        "version": "0.20.0",
-        "date": "2026-12-30",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-wrap/hy-wrap-0.20.0.rbz",
-        "sha256": "9ab5cfe0e0fdeb3ec9a3749254c6c58fb0602c1e29062691e7fcfa853dc7a4a1",
-        "size": 147797,
-        "notes": "얹은 결과의 면이 깨지던 것 (호용: \"warp 는 면 깨지는 기능을 최대한 보완해서\")\n- 곡면 가장자리 · 구멍 · 옆면에서 잘린 자리가 저절로 막혀요. 닫힌 소스(핀 · 판 · 창틀)는 어디서 잘려도 닫힌 몸으로 남아요.\n  예전에는 잘린 자리가 열린 채였고, '절단면 막기'는 느리고 군데군데 빠졌어요. 이제 처음부터 켜져 있고 시간도 더 안 걸려요\n- 가장자리 꺾인 곳을 건너뛰지 않고 꼭짓점까지 그대로 따라 잘라요\n- 소스가 곡면의 오목한 곳보다 두꺼우면 면이 뒤집혀 엉켰어요 → 그 자리만 뒤집히지 않을 만큼 얇게 하고 알려요\n- 재질이 여러 개인 소스도 한 몸으로 붙여요 (예전에는 재질마다 따로 된 그룹)\n- 면 하나가 뒤집힌 소스는 방향을 맞춰서 얹어요\n- 심하게 휜 곡면의 왜곡 보정이 뒤집히면 통째로 취소하던 것 → 뒤집히지 않는 데까지는 살려요. 펼친 판이 제 몸과 겹치는 것도 잡아요\n- 시험: test/closed.rb — 곡면 여섯 × 소스 넷 × 자리 · 회전 · 옆면을 무작위로 바꿔 결과가 닫힌 몸인지 (0.19.1 은 72개 중 23개만 닫혔음)"
+        "version": "0.20.1",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-wrap/hy-wrap-0.20.1.rbz",
+        "sha256": "cb1ed0ccd752905920a18943ad8f031a6f992771ed12b6f8557cf31388ff74e3",
+        "size": 147803,
+        "notes": "- 얹기 · 프리뷰가 'uninitialized constant … Cut' 오류로 안 되던 것 고침 (0.20.0 에서 새 파일을 불러오는 줄이 빠졌음)"
       },
       "history": [],
       "name": "hy Wrap",
