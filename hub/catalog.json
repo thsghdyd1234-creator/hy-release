@@ -1935,22 +1935,22 @@
         "notes": "- 스케치업이 옛 확장으로 켜져 있을 때 앱이 켜지지 않던 문제 고침 (0.8.0)"
       },
       "test": {
-        "version": "0.15.0",
+        "version": "0.15.1",
         "date": "2026-12-30",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.15.0.exe",
-        "sha256": "c277e0c697efbaedbcb02486b044b406fb23f57b72a2fc24769539219cae4f6f",
-        "size": 52788553,
-        "notes": "(호용 '카테고리를 좀더 세분화 … l형 소파와 라운드 소파, 가구는 오피스 테이블과 의자 30종 씩 더' · '캐드 붙여넣기는 전부 지워')\n- **작은 분류**: 스케치업 창의 종류 아래에 한 단계 더 — 의자(사무 · 임원 · 회의 · 방문 · 식탁 · 카페 …), 소파(L형 · 라운드 · 1인 · 2인 · 3인 이상 · 로비 …), 책상, 오피스 테이블 등. 종류를 누르면 작은 분류마다 제목이 붙어 나오고, 바꾸기 쪽 고르기 칸과 찾기도 같은 분류\n- 프로그램의 연구실 폴더도 같은 분류로 (손대지 않은 우리 모델만 옮김 — 고치거나 옮겨 둔 것은 그 자리, 별표 · 태그는 따라감)\n- **모델 120종 더 (모두 672종)**: L형 소파 30 · 라운드 소파 30 · 오피스 테이블 30 · 오피스 의자 30\n- 캐드에서 붙여넣은 도면은 목록에도 보관함에도 안 담기고, 이미 쌓인 것은 프로그램을 켤 때 지움 (3D Warehouse 에서 받은 모델은 그대로)\n- 스케치업 확장 0.9.0 (프로그램을 한 번 켠 뒤 스케치업을 다시 켜야 바뀜)",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.15.1.exe",
+        "sha256": "ccfa7cdcb27673019a2b8765c32f509088843cd8b1ab77358ca9fb5e92fc7b4f",
+        "size": 52790249,
+        "notes": "(호용 '앞으로는 캐드 붙여넣기 기록이 남으면 안되')\n- 이름이 도면 파일인 것(건물.dwg 등)도 보관함에 안 담기고 목록에 안 나옴. 예전에 저절로 담긴 것은 프로그램을 켤 때 지움\n- 스케치업 확장 0.9.1",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.15.0.exe.part1",
-            "sha256": "b482c559cac18c43e13479c8193bbc7f73754535ad522aa8024c4f0f4a34f8ee",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.15.1.exe.part1",
+            "sha256": "fdb6853c656c5277371d1d2afab1dd2a108b542f582d58f4c946bf08a5b06730",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.15.0.exe.part2",
-            "sha256": "6ad7dd9c0507612519b901d936adf01815f8c6a7cc889760328c56fe368230c5",
-            "size": 5602633
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-model-library/hy-model-library-0.15.1.exe.part2",
+            "sha256": "436d41ec0d76c62cc665bb1e61be900bd16700d04d3cbb28742a5daf01ec70c9",
+            "size": 5604329
           }
         ],
         "min_hub": "0.11.0"
