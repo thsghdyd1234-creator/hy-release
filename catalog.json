@@ -4876,12 +4876,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.0.2",
-        "date": "2026-12-29",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-hbeam/yl-st-hbeam-1.0.2.rbz",
-        "sha256": "98d156bf44ada07eae18b3b76beb7c576a1bb4818b5acecf7b9d1ea6aad58a0e",
-        "size": 18598,
-        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요\n- 범위를 넘는 값을 넣으면 무엇이 얼마로 바뀌었는지 창 아래에 알려요",
+        "version": "2.0.0",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-hbeam/yl-st-hbeam-2.0.0.rbz",
+        "sha256": "1188d6034492320c5c618fbe5cc34b4a12f7f32cdb3745bd09ce505869ee2eeb",
+        "size": 14138,
+        "notes": "- 기둥, 보, 트러스가 한 창을 씁니다. 창 위 단추로 오가고, 다른 툴로 만든 것을 고르고 실행하면 그 툴로 열립니다.\n- 3D 그림에서 부재를 누르면 그 부재의 값만 나옵니다. 규격은 실제 비율로 그린 단면을 눌러 고릅니다.\n- 되돌리기가 생겼습니다. 값 칸은 − + 단추, 적기, 방향키로 바뀝니다.\n- 기둥 높이를 3D 그림에서 끌어 바꿉니다. 베이스 판, 앵커, 캡의 자동 값이 숫자로 보입니다.\n- 바꾸기에서 크기마다 어떤 기둥이 되는지 미리 적어 줍니다. 바꾼 뒤 이어서 고칠 수 있습니다.\n- 높이 입력칸에 3.6m처럼 단위를 붙여 적을 수 있습니다.\n- 그룹을 연 채 세우면 엉뚱한 자리에 서던 것을 고쳤습니다. 미리보기 자리도 같습니다.",
         "min_hub": "0.13.0"
       },
       "history": [],
