@@ -4147,12 +4147,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "0.8.2",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-ed-stretch/yl-ed-stretch-0.8.2.rbz",
-        "sha256": "11a0909fc7827ed47b8fc6ed493b387284401386c491ae2009e2492dfc5ee73f",
-        "size": 21296,
-        "notes": "- 크로싱 박스가 늘 \"박스 안에 정점이 없습니다\"라고 하던 것 고침 — 원점에서 떨어진 그룹이면 점 자리를 그룹 위치만큼 밀어서 찾고 있었음\n- 평행투영에서 카메라 뒤쪽으로 셈된 점도 빠지지 않게\n- 패널의 '좌표 보정' 진단 칸을 뺌 (이제 필요 없음)",
+        "version": "0.9.0",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-ed-stretch/yl-ed-stretch-0.9.0.rbz",
+        "sha256": "8e077a01efc8741055e64d13d358a65254565b2940dd3561aaf50da66ac0c534",
+        "size": 22617,
+        "notes": "- 같은 창(컴포넌트)을 여러 개 쓰면 스트레치 때 두 배로 밀리거나 반대쪽 창까지 움직이던 것 고침\n- 통째로 옮겨지는 창 · 문은 컴포넌트 그대로 두고 자리만 옮김. 잘리는 것만 따로 떼어 늘임 — 시작할 때 묻던 '유니크화' 창 하나가 없어짐\n- 둘째 스트레치부터 첫 클릭이 지난번 기준점으로 잡히던 것 고침\n- 목표 치수: 왼쪽 · 아래 끝을 움직일 때 늘리라고 적으면 줄어들던 것 고침\n- 패널의 정점 수가 실제보다 몇 배로 나오던 것 고침 (한 정점을 한 번만 셈)",
         "min_hub": "0.13.0"
       },
       "history": [],
