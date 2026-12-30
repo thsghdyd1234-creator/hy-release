@@ -2854,12 +2854,12 @@
         "notes": "- 툴바를 세 칸으로 나눔 ('무엇을 클릭하느냐'로): hy Solid (빼기·자르기·교차·합치기·겉껍질·나누기) · 곡면 자르기 · 선 가르기\n  - hy Solid 의 Tab 은 불리언 6가지 안에서만 돈다 (곡면·선이 맨 뒤에 붙어 Tab 을 7번 누르던 것)\n  - 곡면 자르기: Tab = 남길 쪽 바꾸기 (자동·아래·위·둘 다), 우클릭에는 곡면 옵션만\n  - 선 가르기: Tab·←→ = 방향 바꾸기 (자동·수평·수직·화면), 우클릭에는 방향만\n- MOSAIC 에 곡면 자르기(hy.solid.roof · RC) · 선 가르기(hy.solid.line · LS) 등록 · 메뉴 맨 위에 도구 셋"
       },
       "test": {
-        "version": "0.3.1",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-solid/hy-solid-0.3.1.rbz",
-        "sha256": "04ca82b5f129c7c1b75787773abf939cb91945467be69151610f5faed9a2b787",
-        "size": 90439,
-        "notes": "- 벽선 가르기 · 자르기 뒤 옛 모서리 자리에 짧은 선이 남던 것 고침"
+        "version": "0.3.2",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-solid/hy-solid-0.3.2.rbz",
+        "sha256": "ff6d5b1c5bea7286c7f828c74d676d1b0602e81a8894cfaa7e62fb1dff06e4a2",
+        "size": 90496,
+        "notes": "- 칼을 여러 개 고를 때 잘못 고른 칼을 Shift+클릭으로 한 번 더 누르면 빠짐 (전에는 Esc 로 처음부터 다시 골라야 했음)"
       },
       "history": [],
       "name": "hy Solid",
