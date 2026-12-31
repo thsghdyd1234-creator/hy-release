@@ -4046,7 +4046,15 @@
         "notes": "- 첫 등록 (YooLab 3.1.0 rbz의 tools/ed_facetrim.rb)",
         "min_hub": "0.13.0"
       },
-      "test": null,
+      "test": {
+        "version": "0.1.1",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-ed-facetrim/yl-ed-facetrim-0.1.1.rbz",
+        "sha256": "505011a6c2b513e8844b9a04b6afb58a0b62ab1a4f0df8b46828867670929615",
+        "size": 3333,
+        "notes": "- 잘라 만든 그룹의 자리를 바로잡음 — 이어서 이중창 · 문을 놓으면 엉뚱한 자리에 생기던 것",
+        "min_hub": "0.13.0"
+      },
       "history": [],
       "name": "ED·02 면 트리밍",
       "type": "ruby",
