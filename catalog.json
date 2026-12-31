@@ -4154,12 +4154,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "date": "2026-12-31",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-ed-stretch/yl-ed-stretch-1.0.0.rbz",
-        "sha256": "67106c88fedf8d3f073505d1498e049e0e0f00003ebb7048d85cf683868d0b45",
-        "size": 31143,
-        "notes": "- 새 화면: 건물에 붙은 치수선을 끌어서 늘임. 끝을 끌면 길이, 칼집을 끌면 자르는 자리, 다른 치수를 누르면 그 방향으로\n- 끄는 동안은 보이기만 하고 Enter 또는 [늘이기]를 눌러야 모델이 바뀜. Esc는 그만두기\n- 창 · 문이 있는 자리가 치수선에 굵게 보임. 가르면 이름을 알리고 [창 밖으로 옮기기]로 비켜 감. 처음 자르는 자리도 창을 비킴\n- 길이 칸에 늘인 뒤 길이(9900, 12m)나 늘일 만큼(+450)을 적음. 너무 줄이면 겹치기 전에 멈춤\n- 돌아앉은 건물은 연 그룹의 축을 따라 자르고 늘임 (전에는 모델 축으로만)\n- 부재마다 길이가 바뀌는지, 옮겨지는지, 제자리인지 목록으로 보임\n- 상자로 고른 것도 화살표를 끌어 옮김\n- Ctrl+Z 뒤에 옛 점을 잡고 있던 것 고침\n- 두 점 찍어 옮기기, 크로싱 박스, 다른 방향으로 옮기기, 목표 치수, 카메라, 격리, 화면 단추는 그대로",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-ed-stretch/yl-ed-stretch-1.0.1.rbz",
+        "sha256": "a0e06bb9b34f08eaa60936b65872e26784bc7ed6101442f6f5792f1ec6baf801",
+        "size": 31370,
+        "notes": "- 상자를 그린 뒤 Shift+드래그로 더하기 · Ctrl+드래그로 빼기가 안 되던 것",
         "min_hub": "0.13.0"
       },
       "history": [],
