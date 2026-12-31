@@ -3183,12 +3183,12 @@
       "id": "hy-vpush",
       "stable": null,
       "test": {
-        "version": "1.0.0",
-        "date": "2026-12-20",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-vpush/hy-vpush-1.0.0.rbz",
-        "sha256": "b97bf915a466b7504d82734edbb5cae0ccadda5c02b094f81ff4043bb0bf6623",
-        "size": 15503,
-        "notes": "- 첫 등록\n- 면을 임의의 기준 벡터 방향으로 압출 — 법선만큼 푸쉬풀한 뒤 윗면을 옆으로 밀어(옆면 평행사변형) 위상 그대로\n- 방향: 두 점(추론 스냅) · Shift+클릭 모서리 · 안내선 · 면 법선 · ←→↑ 축 · 법선에서 기울일 각도 입력(방위는 마우스)\n- 거리: 드래그 · 꼭짓점 스냅(기준축에 투영) · 수치 입력. Shift+면 = 대상 평면까지(꼭짓점마다 연장선이 평면과 만나는 곳 — 같은 그룹 안이면 교차해 용접, 관통 · 평행은 막음)\n- Ctrl 복사 · ↓ 방향 뒤집기 · 더블클릭 = 직전 방향 · 거리(또는 평면) 반복 · Esc 한 단계 뒤로\n- 그룹 안 면도 — PickHelper · InputPoint · pickray 좌표 기준을 면 누를 때 실측(SU2022 는 모두 편집 중 그룹 좌표)\n- 메뉴(Extensions → 없으면 Plugins) · hy CMD VP · VPUSH · MOSAIC hy.vpush, 시험 리그 C1~C10 통과"
+        "version": "1.1.0",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-vpush/hy-vpush-1.1.0.rbz",
+        "sha256": "7cb86c3ae537209ffb3195afbb75bcef1cf0b69453635d7ffb0c33c2624146f7",
+        "size": 15766,
+        "notes": "- 한 번 민 뒤에도 각도를 칠 수 있음 — 거리 단계에서 <30 · 30도 · 30° 로 적으면 각도, 숫자만 적으면 예전처럼 거리"
       },
       "history": [],
       "name": "hy 벡터 푸쉬풀",
