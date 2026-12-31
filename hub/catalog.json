@@ -4741,12 +4741,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.8.3",
-        "date": "2026-12-29",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-sr-stair/yl-sr-stair-1.8.3.rbz",
-        "sha256": "bf35ac3e854380f837c024fd24a454dbda6351b7c0a6c1a3c98250275ef4e833",
-        "size": 89432,
-        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요\n- 만들기 · 고치기가 빨라지게 면을 한 번에 넣어요 (툴박스 4.1.0 이상) — 나선 계단 고치기 18초\n- 살 사이를 500까지\n- 범위를 넘는 값을 넣으면 무엇이 얼마로 바뀌었는지 창 아래에 알려요",
+        "version": "1.8.4",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-sr-stair/yl-sr-stair-1.8.4.rbz",
+        "sha256": "03efb7293f72da9ae8de0f44c912617c0f41a162226aba42426d3a75295c2500",
+        "size": 89313,
+        "notes": "- 면 인식(STRF): 면을 누르기 전부터 창에 층고 칸이 보임. 전에는 지난번에 1자 연속 계단을 썼으면 층고 칸이 숨어 있어서, 지난 층고로 먼저 만들어진 뒤에야 고칠 수 있었음\n- 면을 누르는 동안 쓰지 않는 평면 칸(모양 · 폭 · 단 너비 …)은 감춤. 다른 도구로 바꾸면 원래 칸으로",
         "min_hub": "0.13.0"
       },
       "history": [],
