@@ -5042,12 +5042,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.6.2",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-wn-doublewindow/yl-wn-doublewindow-1.6.2.rbz",
-        "sha256": "92e2507aab50de78ab231d9eed912d5ef2b7abdbdeebb8282754ddbaab7f2d6b",
-        "size": 42615,
-        "notes": "- 창에서 고른 값이 다음에 열 때 처음 값으로 돌아가던 것 고침 — 스케치업이 따옴표가 든 설정 글을 다시 못 읽어서였음 (이 판에서 한 번 만들거나 적용한 뒤부터 기억함)",
+        "version": "1.7.0",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-wn-doublewindow/yl-wn-doublewindow-1.7.0.rbz",
+        "sha256": "47afb80356255fc67f50ece67257a918ea4239e3b8e111709d458d64c4bc0a0d",
+        "size": 42849,
+        "notes": "- '깊이 자리' 칸 — 면에 맞춤(처음 값) | 벽 두께 가운데. 벽 속에 떠 있는 면이면 그 면이 창틀 한가운데",
         "min_hub": "0.13.0"
       },
       "history": [],
