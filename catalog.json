@@ -1579,12 +1579,12 @@
         "notes": "툴바 아이콘 + hy CMD 등록 (호용: 만드는 루비는 전부 CMD 에 넣을 수 있어야 함)\n- 툴바 'HY JPush' 와 아이콘 (hy_jpush/icons/jpush.svg — 돔 셸 두께 + 미는 화살표, hy FFD 툴바와 같은 색). 처음 설치하면 툴바가 보이고, 그 뒤로는 끈 상태를 기억\n- 메뉴 확장 › HY 조인트 푸쉬풀 도 같은 명령(아이콘·상태줄 안내)\n- hy CMD: 명령창에서 JP(또는 JPP)+Space 로 실행. hy CMD 공통 등록 블록(HY::CmdReg)을 그대로 넣어 로드 순서와 상관없음, 별칭은 ALIAS 패널에서 바꿀 수 있음\n- MOSAIC 이 나중에 로드돼도 등록되게 한 번 더 시도\n- 시험: hy CMD 원본과 같이 로드(두 순서)해서 JP·JPP → 도구 켜짐, CmdReg 블록이 hy CMD 원본과 글자 그대로 같은지 검사"
       },
       "test": {
-        "version": "0.5.1",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-jpush/hy-jpush-0.5.1.rbz",
-        "sha256": "d60ac27dfc5d865771bfe4f31b6428a6bc31213a49a3839780652fdc7ae65139",
-        "size": 43872,
-        "notes": "- 라운드로 민 모서리에 짧은 선이 드문드문 남아 보이던 것 고침 (모양은 그대로, 선만 부드럽게)"
+        "version": "0.5.2",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-jpush/hy-jpush-0.5.2.rbz",
+        "sha256": "f624ddf32bb966a59bd81d12fcbc54534bbcaffb07a0ec73e2865c82a46624d7",
+        "size": 45955,
+        "notes": "- 두 방향으로 휜 곡면을 두껍게 밀면 찢어진 것처럼 보이던 것 — 휘는 반지름보다 두꺼우면 안쪽 면끼리 뚫고 지나가는데 그대로 만들고 있었음. 이제 만들기 전에 알리고, 얽히지 않는 가장 두꺼운 값을 찾아 줌 (예 = 그 두께로 · 아니요 = 적은 두께 그대로 · 취소)"
       },
       "history": [],
       "name": "hy JPush",
