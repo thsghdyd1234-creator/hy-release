@@ -974,12 +974,12 @@
         "notes": "- 첫 등록 (그동안 hy_face_split_test.rb 로 쓰던 것을 로더 + hy_face_split/main.rb 로 정리)\n- 조각 하이라이트 → 클릭·드래그로 고르고 Space/Enter 로 분할하고 종료, 만든 그룹이 선택된 채로 끝남\n- 단위(Tab): 덩어리 · 면 · 같은 재질\n- 덩어리: 면 방향과 무관한 '위/아래' 규칙 — 윗면 아래로 내려가는 옆면은 그 덩어리, 칸막이는 양쪽 공유, 경사 지붕 용마루는 한 덩어리\n- 떼어낸 덩어리를 솔리드로 닫음: 열린 테두리에서 맨 아래 높이까지 수직 면 + 바닥 면(구멍 포함), 내부 면 제거, 면 방향 바깥으로 통일\n  - 여러 덩어리 밑에 깔린 바닥은 '공용 바닥' — 전체 분할·전체 선택에서 빠지고, 조각을 다 떼면 원본과 같이 지움\n  - 윗면 없는 조각·윗면이 맨 아래인 조각(두께 없는 땅)은 닫지 않음\n- 결과 보고: 생성 그룹 수 · 원본 삭제 면 수 · 솔리드 N/M (상태바·콘솔)\n- 세그먼트 많은 곡선: 빠른 생성기(Entities#build)·내장 픽·그리기 캐시\n- 진단: HY::FaceSplit.dump (선택한 그룹 → JSON), HY::FaceSplit.selfcheck\n- hy CMD 별칭 FS · MOSAIC 등록(hy.facesplit) · 툴바 1칸 · 확장 메뉴 'hy 조각 분할'"
       },
       "test": {
-        "version": "0.7.0",
-        "date": "2026-12-30",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-face-split/hy-face-split-0.7.0.rbz",
-        "sha256": "1ef8d6cfebac4afeb80d8a011d387e7785ac23db36d29d237fbf573c599c8d19",
-        "size": 39192,
-        "notes": "- 고른 조각이 들려 보이고, 떼면서 새로 막을 옆면이 청록으로 보임 — 떼기 전에 결과를 볼 수 있음\n- 화면 아래 막대: 단위(덩어리·면·같은 재질) · 전부 들기 · 한 그룹으로 · 떼기. Tab · 우클릭 · Space 도 예전 그대로\n- '지금 ↔ 떼면' 손잡이를 밀면 조각이 모두 벌어져 보임 (모델은 바뀌지 않음)\n- 속이 다 막히지 않을 조각과 옆보다 낮아 같이 묶인 자리를 빨갛게 알려 줌\n- 나뉠 선이 없는 덩어리면 무엇을 해야 하는지 알려 줌\n- 떼는 방식과 결과는 0.6.1 과 같음"
+        "version": "0.7.1",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-face-split/hy-face-split-0.7.1.rbz",
+        "sha256": "e3b7de4ccc30dbaae5d136fd9d360e599749cc17731eb27c8db1f3c9677796a0",
+        "size": 42290,
+        "notes": "- 벽 사이 칸막이나 바닥 위 기둥을 떼면 남은 쪽 옆면·바닥에 구멍이 남던 것을 고쳤습니다. 뗀 조각도 남은 덩어리도 솔리드로 남습니다.\n- 바닥 판 위에 선 벽·기둥은 바닥을 두고 바닥 윗면에서 뗍니다. 필지처럼 낮고 넓은 조각은 예전처럼 맨 아래까지 같이 뗍니다."
       },
       "history": [],
       "name": "hy 조각 분할",
