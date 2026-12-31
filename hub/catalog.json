@@ -4288,12 +4288,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.4.2",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-el-perfpanel/yl-el-perfpanel-1.4.2.rbz",
-        "sha256": "93fde4f3c04f5cda8392c58178df3d68adf4b5b2226c35aced82d9858e283589",
-        "size": 100384,
-        "notes": "- 창에서 고른 값이 다음에 열 때 처음 값으로 돌아가던 것 고침 — 스케치업이 따옴표가 든 설정 글을 다시 못 읽어서였음 (이 판에서 한 번 만들거나 적용한 뒤부터 기억함)\n- 곡면을 뚫은 뒤 옆에 길쭉한 선이 남던 것 고침 — 숨긴 원래 면의 테두리 선도 같이 숨김 (타공 풀기를 하면 다시 보임)\n- 만드는 동안 단추에 \"만드는 중…\"을 보여 줌",
+        "version": "1.4.3",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-el-perfpanel/yl-el-perfpanel-1.4.3.rbz",
+        "sha256": "dfe672e6acc21cd63505f6c1e01372cd1f4cf8286aa09789629c9e4daa1e71f3",
+        "size": 100871,
+        "notes": "- 두께 있는 타공판을 만드는 시간을 줄임 — 구멍 1,947개에 110초가 걸렸음. 한 장을 만들고 밀어서 두께를 내던 것을, 앞뒤 면과 구멍 옆면을 바로 짓게 바꿈 (모양은 그대로)",
         "min_hub": "0.13.0"
       },
       "history": [],
