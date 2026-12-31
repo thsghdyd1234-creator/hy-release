@@ -4849,12 +4849,12 @@
       "id": "yl-st-gridshell",
       "stable": null,
       "test": {
-        "version": "0.2.2",
-        "date": "2026-12-29",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-gridshell/yl-st-gridshell-0.2.2.rbz",
-        "sha256": "0a7d86098d7ea81d159299ad62265118e70e9fe827be84d6734c8c727c7c0a8a",
-        "size": 60497,
-        "notes": "- 첫 실행 때 창이 비거나 값이 비어 나오던 것 — 스케치업이 창에 늦게 붙어도 기다렸다 값을 받아요\n- 새로 만들 때 무늬 미리보기가 원본 곡면에 가리지 않아요\n- 면을 한 번에 넣어 만드는 시간을 줄였어요 (툴박스 4.1.0 이상)\n- 범위를 넘는 값을 넣으면 무엇이 얼마로 바뀌었는지 창 아래에 알려요",
+        "version": "0.2.3",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-st-gridshell/yl-st-gridshell-0.2.3.rbz",
+        "sha256": "2444b8ee515715cb0c23ab84fdc5cf7b2a5ceba24efd7530707517105c3f7825",
+        "size": 61267,
+        "notes": "- 유리가 불투명하게 막혀 보이던 것 — 유리 뒷면에도 같은 재질을 칠해 너머가 비쳐요\n- 이미 만든 프레임은 이 툴을 한 번 실행하면 유리가 저절로 투명해져요 (되돌리기 한 번)",
         "min_hub": "0.13.0"
       },
       "history": [],
