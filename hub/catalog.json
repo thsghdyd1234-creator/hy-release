@@ -3276,12 +3276,12 @@
         "notes": "다른 툴이 곡면 펴기를 쓰는 창구(API) — EL·02 타공판이 곡면(FFD 로 휜 판 등)을 펴서 뚫고 되돌리는 데 씀 (호용: \"WARP 의 계산방법을 역으로\")\n- `HY::Wrap::API.flatten(pairs, param:)` — [[면, 변환], …] → 곡면 점 · 펼친 판 좌표(전개도와 같은 판, +t = 곡면의 위) · 삼각형 · 점 법선 · 판 고리 · 쓴 방식 · 늘어남.\n  숫자 배열만 돌려주고 모델은 안 건드림. 못 펴면 Patch::Err (사용자에게 보여도 되는 문장)\n- `API.flatten_later(pairs, opts, ok:, fail:)` — 큰 곡면은 뒤에서 잘게 (얹기·전개도와 같은 Job, 상태줄 진행 · Esc 취소)\n- `Patch.from_pairs` — 면 목록을 받아 Patch.build 와 같은 정리(방향 맞춤 · 다듬기 · 구멍 · 이음선 · 법선)를 거침. Patch.build 는 이걸 부름 (동작 같음)\n- 펴기·얹기·전개도 동작은 그대로. 바뀐 파일: patch.rb · api.rb(새) · main.rb\n- 시험: test/api_test.rb (물결 벽 = 층 고정 · 볼록 셸 = 늘어남 최소 · 구멍 · 뒤에서 · 실패) — run_all 에 추가"
       },
       "test": {
-        "version": "0.20.1",
+        "version": "0.20.2",
         "date": "2026-12-31",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-wrap/hy-wrap-0.20.1.rbz",
-        "sha256": "cb1ed0ccd752905920a18943ad8f031a6f992771ed12b6f8557cf31388ff74e3",
-        "size": 147803,
-        "notes": "- 얹기 · 프리뷰가 'uninitialized constant … Cut' 오류로 안 되던 것 고침 (0.20.0 에서 새 파일을 불러오는 줄이 빠졌음)"
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-wrap/hy-wrap-0.20.2.rbz",
+        "sha256": "99a03eac7da663376af65061124e0ac98d70b25425fb1e6cc03f6f687846a3c3",
+        "size": 149198,
+        "notes": "- 배부른 벽에 '늘어남 최소'로 얹으면 핀 · 판이 벽 속에 묻히던 것 — 가장자리 밖으로 나간 변도 안에 든 구간을 재서 휨\n- 펼친 판을 다시 붙이면 창 옆에 서던 검은 줄 — 한 면이던 곳은 곡면이 정말 꺾인 자리만 선으로"
       },
       "history": [],
       "name": "hy Wrap",
