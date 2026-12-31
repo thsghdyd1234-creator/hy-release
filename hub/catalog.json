@@ -5131,12 +5131,12 @@
         "notes": "- 툴을 껍데기 밖으로 분리: 툴은 Plugins\\yoolab_tools에 하나씩 깔리고 hy 허브가 툴마다 설치·업데이트 (껍데기를 업데이트해도 툴이 지워지지 않음)\n- 툴을 읽는 순서: 개발 폴더 tools → yoolab_tools(허브) → 껍데기 안 tools(예전 방식). 같은 파일 이름은 읽기 전에 앞쪽 하나만 골라 두 버전이 섞이지 않음\n  - 개발 폴더에는 지금 손보는 툴만 넣어 두면 그 툴만 개발본, 나머지는 허브 버전\n- 허브 정보 파일(<툴>.json)에서 버전·변경 내역·아이콘·필요한 껍데기 버전을 읽음\n  - 카드에 버전 표시(개발 폴더에서 읽은 툴은 '개발')\n  - 허브로 업데이트된 툴에 '업데이트됨'(처음 들어온 툴은 '새 툴') 표시, 누르면 본 버전 뒤의 바뀐 내용. [확인]·실행·[모두 확인]으로 지움\n  - 껍데기가 낮아 못 쓰는 툴은 읽지 않고 '툴박스 X 이상 필요'로 표시\n  - 패널에 그림이 없는 새 툴은 정보 파일의 아이콘을 씀 (툴을 추가해도 껍데기를 업데이트할 필요 없음)\n- 툴이 하나도 없으면 hy 허브의 [전체 설치]를 안내\n- 개발 탭: 파일마다 출처(개발·허브)와 버전, 개발 폴더에 가려진 허브 파일 표시"
       },
       "test": {
-        "version": "4.1.0",
-        "date": "2026-12-29",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yoolab/yoolab-4.1.0.rbz",
-        "sha256": "1cf01b41b5b30fa181996832529223a74a27272e81b4d1028123397b4e732c43",
-        "size": 52384,
-        "notes": "- 메시를 빨리 넣는 공용 길(YooLab::Fast) — 도어 · 계단 · 곡면 프레임이 써요 (스케치업 2022 이상, 안 되면 예전 방식 그대로)"
+        "version": "4.1.1",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yoolab/yoolab-4.1.1.rbz",
+        "sha256": "81e0e94884392a7cb847847eaba92ee373dae235086949a9cf76909009ad4e7b",
+        "size": 52553,
+        "notes": "- 설정에 따옴표가 든 글을 저장하면 다음에 못 읽고 콘솔에 SyntaxError 가 뜨던 것"
       },
       "history": [],
       "name": "유가네 툴박스",
