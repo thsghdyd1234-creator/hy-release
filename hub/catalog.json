@@ -3615,22 +3615,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "1.226.0",
-        "date": "2026-12-29",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.226.0.exe",
-        "sha256": "c483462153aa6244cdf111a87606ca8406f298eb8fe7042d3a67a74d37b72e13",
-        "size": 68898945,
-        "notes": "벽 두 가지 (호용이 강의 24강을 보다가 찾은 것):\n\n- 둥근 벽 · 비스듬한 벽 끝을 벽 안쪽 모서리에 찍어도 끝이 맞은편으로 삐져나오지 않아요. 바깥 면에 찍으면 생기던 틈도 메워져요.\n- 중심선 고르기: [두께가 달라도 끝선 맞춤]을 켜면 한 줄로 이어지는 외벽과 내벽이 중심이 아니라 바깥 끝선에 맞춰져요. 두꺼운 벽은 그대로 있고 얇은 벽이 옮겨 가요. 고르는 중에는 F 로 켜고 꺼요. 처음엔 꺼져 있어요.",
+        "version": "1.227.0",
+        "date": "2026-12-31",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.227.0.exe",
+        "sha256": "576467bf644365c3af99dbb38498b22d5f8fb73e71cb6edae893d4438a58049f",
+        "size": 68901539,
+        "notes": "강의 촬영에서 나온 것 둘 (YGN CAD):\n\n- 도곽 없이 [영역 지정]으로 스케치업에 보낸 것도 실시간으로 따라가요. 영역 안을 고치면 잠깐 뒤 스케치업이 바뀌어요. 이미 보내 둔 영역은 한 번 다시 보내면 그때부터 따라가요.\n- 창 넣기(HYWIN)에서 끝점을 절대 좌표(*x,y)로 치면 커서가 어느 쪽에 있든 그 좌표로 들어가요 — 커서가 반대쪽에 있으면 창이 뒤집혀 들어가던 것.",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.226.0.exe.part1",
-            "sha256": "61831cbc925463b29404c69b98ed6e651d2ffd64235d4e1fd77757aa1dea812d",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.227.0.exe.part1",
+            "sha256": "d0d122bcfb48879a8901fa079510e3d9c6c32cad5806a37d99ed75716c7d9a57",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.226.0.exe.part2",
-            "sha256": "eab9faa2d837bebad0d22908cd5258142963a12d893c30ea0e6662122d8e7159",
-            "size": 21713025
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/lispmanager/lispmanager-1.227.0.exe.part2",
+            "sha256": "9a95942ac9310b70def98c07351fd444692acf8e786e752352a0d0ab404c5fd2",
+            "size": 21715619
           }
         ],
         "min_hub": "0.11.0"
