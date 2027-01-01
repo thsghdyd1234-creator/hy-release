@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "tools": [
     {
       "id": "ai2ps",
@@ -3887,12 +3887,12 @@
         "notes": "시험판 — 이음새 정리 + 정리할 태그 (seam-trial 브랜치, 별로면 5.0.4 로 되돌림)\n\n- 이음새 정리(5.1.0): 같은 평면으로 맞닿은 다른 그룹·컴포넌트와의 경계선 토막을 '_SEAM' 레이어(마젠타)로 보내거나 뺀다. 패널 '이음새 정리: 끔 / 레이어 / 지우기' (기본 레이어), 끔이면 예전과 같은 선\n- 정리할 태그: [전체 | 고른 태그만] + 태그 칩 — 난간·계단처럼 고른 태그 안에서만 정리한다. 그 태그 선만 판정하고, 맞닿은 짝 면도 그 태그일 때만 이음새 (다른 태그는 손대지 않음, 판정할 선이 줄어 빨라짐)\n- 단면 절단선은 잘린 솔리드의 태그로 본다"
       },
       "test": {
-        "version": "5.1.1",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/stay-tion-sketchup/stay-tion-sketchup-5.1.1.rbz",
-        "sha256": "b472daecec0ccb9613e11227aee729bd93bb70e833fb9397e91ad32caf8259cf",
-        "size": 488657,
-        "notes": "- 저장한 폴더 · 설정을 다음에 못 읽던 것 고침 (설정 글의 따옴표 · 역슬래시)"
+        "version": "5.3.0",
+        "date": "2027-01-01",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/stay-tion-sketchup/stay-tion-sketchup-5.3.0.rbz",
+        "sha256": "83afd573ef47bb27d89a4ae250ebf56bbbdc2c8b4612b9be448654d772048339",
+        "size": 512581,
+        "notes": "- 구멍이 많은 판(타공판)이 든 모델에서 내보내기가 몇 분씩 멈추던 것 고침 — 면 15만 · 선 27만 모델 217초 → 20초, 나온 파일은 같음\n- 갈라져 있던 두 판을 하나로: 이음새 정리(5.2.0 — 끔 / 레이어 / 지우기 · 정리할 태그) + 층 윗면 해치(5.1.x)\n- 창을 다시 열면 외곽선 같은 설정이 처음 값으로 돌아가던 것 고침 (정식판 5.2.0 에만 빠져 있던 5.1.1 의 수정)"
       },
       "history": [],
       "name": "STAY_tion 스케치업 확장",
