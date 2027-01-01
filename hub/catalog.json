@@ -4203,12 +4203,12 @@
         "min_hub": "0.13.0"
       },
       "test": {
-        "version": "1.0.2",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-el-curtainwall/yl-el-curtainwall-1.0.2.rbz",
-        "sha256": "ea678e1659d32c9c93554814a483d4e9c2673d2fb8e1f9b71289e4e6230b10de",
-        "size": 61994,
-        "notes": "- 창에서 고른 값이 다음에 열 때 처음 값으로 돌아가던 것 고침 — 스케치업이 따옴표가 든 설정 글을 다시 못 읽어서였음 (이 판에서 한 번 만들거나 적용한 뒤부터 기억함)",
+        "version": "1.1.0",
+        "date": "2027-01-01",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/yl-el-curtainwall/yl-el-curtainwall-1.1.0.rbz",
+        "sha256": "098c5f156bb403f3dccb4a51bf921fde2e68fe8a5fd1bc890728a4a64167a269",
+        "size": 68352,
+        "notes": "- 막힌 네 면(둘레 벽)에 두르면 모서리에서 유리가 비스듬히 잘리고 부재가 비틀리던 것 고침 — 꺾인 모서리마다 세로선을 하나 세우고, 모서리와 모서리 사이를 고르게 나눔\n- hy FFD 로 들어 올린 고리 벽에서 세로선 · 가로선이 기울던 것 고침 — 위아래로만 들어 올린 벽은 멀리언이 똑바로 서고 층 선은 수평. 비튼 벽도 층 선은 늘 수평\n- 스팬드럴에 0 을 넣으면 300 으로 바뀌던 것 고침 (0 = 없음)",
         "min_hub": "0.13.0"
       },
       "history": [],
