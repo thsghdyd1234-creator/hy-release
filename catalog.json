@@ -146,7 +146,14 @@
         "size": 56518,
         "notes": "첫 등록\n- 로컬 ComfyUI(SDXL + ControlNet) 연결, 꺼져 있으면 런타임 자동 실행\n- 스타일 23개, 건물 지정·배경 자유도·생성 범위\n- 원본 충실도·품질·AI 윤곽선·시드, 빠른 프리셋\n- 배치 생성(최대 12장), 결과 조절 슬라이더"
       },
-      "test": null,
+      "test": {
+        "version": "0.4.6",
+        "date": "2027-01-02",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-ai/hy-ai-0.4.6.ccx",
+        "sha256": "e2f7cf1af65dfddfd6a47395862e071030fc60cef00bcaa0cfec946f0b4bfda9",
+        "size": 58732,
+        "notes": "- 만드는 동안 다른 문서를 보고 있어도 원본 문서에 결과가 들어감. 원본 문서를 닫았으면 알림\n- 만들다 실패하거나 취소하면 앞 결과가 숨겨진 채 남던 것을 고침\n- 포토샵이 명령을 받지 않았을 때 끝난 것처럼 나오던 것을 고침. 이제 까닭을 알리고, 하던 일은 통째로 되돌림"
+      },
       "history": [],
       "name": "hy AI",
       "type": "uxp",
