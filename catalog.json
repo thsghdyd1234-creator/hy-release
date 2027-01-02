@@ -2333,7 +2333,14 @@
         "size": 37958,
         "notes": "첫 등록\n- 지평선 자동 찾기(소실점)·안내선으로 지정\n- 카메라 높이: 칩·기준 물체로 역산·층 고르기\n- 선택 레이어 맞추기: 크기·3점 투시 기울기, 레이어 이름의 높이 우선, 고급 개체\n- 구도 표시"
       },
-      "test": null,
+      "test": {
+        "version": "0.1.1",
+        "date": "2027-01-02",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-perspective/hy-perspective-0.1.1.ccx",
+        "sha256": "3b3a4852f0c30456bcc4f1807bb01faa450276bb4b35c4f7ac9072e887950333",
+        "size": 40013,
+        "notes": "- 여러 레이어를 맞추다 중간에 실패하면 일부만 바뀐 채 남던 것을 고침. 모두 원래대로 되돌림\n- 포토샵이 명령을 받지 않았을 때 끝난 것처럼 나오던 것을 고침. 이제 까닭을 알리고, 하던 일은 통째로 되돌림"
+      },
       "history": [],
       "name": "hy Perspective",
       "type": "uxp",
