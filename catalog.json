@@ -3874,22 +3874,22 @@
         "min_hub": "0.11.0"
       },
       "test": {
-        "version": "0.32.0",
-        "date": "2026-12-28",
-        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/sd2sku/sd2sku-0.32.0.exe",
-        "sha256": "d7cd1559e932cd98154bb9366d0d171012f4e1dfa817492b829d4e6e0ffbb1b4",
-        "size": 71944887,
-        "notes": "- 새 화면: 화면 전체가 지도. 빨간 네모를 끌어 자리를 잡고(안 = 옮기기, 귀퉁이·변 = 크기, 바깥 = 새로 긋기, 휠 = 확대), 아래 손잡이를 오른쪽으로 밀면 내보낼 모형이 콘타 한 장씩 솟고 마지막에 건물이 선다\n- 눌러서 고치기: 건물(한 층 올리기·내리기·빼기) · 땅(지형 방식·콘타 간격) · 길(차선·보도 자료) · 필지. 층수를 바꾸거나 뺀 건물은 설정을 바꿔 다시 계산해도 그대로\n- [스케치업으로 보내기]: 파일을 고르지 않아도 스케치업이 가져올지 물어봄(임포터 0.48-inbox). 지난 것은 확장 프로그램 > sd2sku > 보낸 모형 가져오기. JSON 저장은 설정에 그대로\n- 레이어와 예전 설정 전부는 오른쪽 위 레이어·설정에. 혼합 지형의 등고선 고르기는 지도에서 바로(누르기, Shift+끌기)\n- 처음 여는 범위는 자료 가운데 700 m 네모(예전엔 자료 전체) — '자료 전체로'를 누르면 전체\n- 지형·도로 계산과 내보내는 값은 0.31.0 과 같음. 새 화면을 못 띄우는 PC는 예전 화면으로 열리고, 설정에서 예전 화면으로 바꿀 수도 있음",
+        "version": "0.33.0",
+        "date": "2027-01-02",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/sd2sku/sd2sku-0.33.0.exe",
+        "sha256": "32d957df0b8396766835a7d555d82905d7c2cb37cc6b0d499446ce2fb60803cb",
+        "size": 73376992,
+        "notes": "- 큰 지도가 훨씬 빨라짐: 도로를 지도 전체가 아니라 네모 둘레만 계산. 마산 25 km² 지도에서 1 km 네모가 80초 → 10초 안팎\n- 도로를 다 기다리지 않아도 지도에 길이 먼저 보임\n- 쉬는 동안 도로 전체를 뒤에서 계산해 둠(큰 지도는 1분쯤). 끝나면 네모를 어디로 옮겨도 1초 안팎이고, 다음에 같은 지도를 열 때도 바로 나옴\n- 네모를 옮길 때 도로 · 건물을 네모보다 250 m 넓게 얹고 버리던 것을 40 m 로 줄임. 혼합 지형의 바닥 만들기도 빨라짐\n- 진행 글의 초를 하는 일마다 새로 셈(예전에는 처음부터 이어서 세어 '얹는 중, 80초'로 보였음)\n- 네모 안의 차선은 예전과 같고, 차도 · 보도 · 필지는 잘린 조각 모양만 조금 다름(넓이 차이 0.01 % 안팎)",
         "parts": [
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/sd2sku/sd2sku-0.32.0.exe.part1",
-            "sha256": "e622b3b9cc94f64fc6ff1021ce4ae0c5858a57809db447c1970df5d924517015",
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/sd2sku/sd2sku-0.33.0.exe.part1",
+            "sha256": "e774740c39066a6801eb2a5f394d26cf00d97f0585d09abb14e085b775f3be8c",
             "size": 47185920
           },
           {
-            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/sd2sku/sd2sku-0.32.0.exe.part2",
-            "sha256": "142e90ba1562c081a0c5993574143358746956bf025ae1da7852646c44c19071",
-            "size": 24758967
+            "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/sd2sku/sd2sku-0.33.0.exe.part2",
+            "sha256": "ac188acfc75e471f61b2e91f26062db8615b4ec76133aea4c887b112ab474fe5",
+            "size": 26191072
           }
         ],
         "min_hub": "0.11.0"
