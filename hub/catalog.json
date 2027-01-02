@@ -2388,7 +2388,14 @@
         "size": 20382,
         "notes": "첫 등록\n- 단계 수·팔레트(색상·채도·밝기, 전경색 가져오기)·단계 그라데이션\n- 프리셋·모노톤·이미지에서 색 뽑기(지금 레이어에서, 밝기순 정렬)\n- 톤 대비·사전 스무딩\n- 결과: 조정 레이어 유지·병합·그룹으로 묶기"
       },
-      "test": null,
+      "test": {
+        "version": "0.2.5",
+        "date": "2027-01-02",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-posterize/hy-posterize-0.2.5.ccx",
+        "sha256": "864c6d64b13a4fd5713187fd22396c74054a70fee6162f5508ebad98ffeaca60",
+        "size": 23182,
+        "notes": "- 미리보기 중에 다른 문서로 옮겨 [취소] · [확정]을 누르면 그 문서의 레이어가 지워질 수 있던 것을 고침. 늘 미리보기를 만든 문서에서 함\n- 슬라이더를 빨리 움직이면 마지막 값이나 먼저 바꾼 다른 값이 빠지던 것을 고침\n- 미리보기 레이어를 손으로 지웠을 때도 [취소]가 됨. 문서를 닫으면 미리보기를 끝냄\n- 실패하면 하던 일을 통째로 되돌림"
+      },
       "history": [],
       "name": "hy Posterize",
       "type": "uxp",
