@@ -1161,7 +1161,14 @@
         "size": 22553,
         "notes": "첫 등록\n- 대표색 자동 추출(색 수)·팔레트 고정\n- 사전 스무딩·잔얼룩 제거·번짐 제거·경계 평활\n- 픽셀화: 셀 크기·계단 정돈·직선화·각도 스냅(자유·직각·직각+45°)\n- 선택 영역 안에만 적용, 결과는 'hyFlat' 레이어 (원본 유지)"
       },
-      "test": null,
+      "test": {
+        "version": "0.2.4",
+        "date": "2027-01-02",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-flat/hy-flat-0.2.4.ccx",
+        "sha256": "4eab8d37749992badb2348bf3fb874039de86bfd975a5b93e3540d2504812f97",
+        "size": 24911,
+        "notes": "- 16비트 문서에서 결과가 한 색으로 나오던 것을 고침\n- 큰 그림에서는 '잔얼룩 제거' 크기를 그림 크기에 맞춰 키움 (긴 변 1600px 기준)\n- 포토샵이 명령을 받지 않았을 때 끝난 것처럼 나오던 것을 고침. 이제 까닭을 알리고, 하던 일은 통째로 되돌림"
+      },
       "history": [],
       "name": "hy Flat",
       "type": "uxp",
