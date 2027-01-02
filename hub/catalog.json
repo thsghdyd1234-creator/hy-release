@@ -2624,7 +2624,14 @@
         "size": 23449,
         "notes": "첫 등록\n- 판 분리(선택한 레이어·보이는 전체)·종이색·색 보정\n- 인쇄 효과: 트래핑·판 어긋남·가장자리 거칠기·잉크 얼룩·잉크 빠짐·종이 질감, 시드\n- 프리셋 5개, 원본 대조·캔버스 미리보기\n- 출력: 판별 레이어(그룹)·한 장으로 합치기, 이전 결과 교체·새로 추가"
       },
-      "test": null,
+      "test": {
+        "version": "0.1.10",
+        "date": "2027-01-02",
+        "asset": "https://raw.githubusercontent.com/thsghdyd1234-creator/hy-release/main/packages/hy-screenprint/hy-screenprint-0.1.10.ccx",
+        "sha256": "96ea95921b742789e13463e5837a01504d0ebc3a80a1f67a63616f0923b37b55",
+        "size": 25591,
+        "notes": "- 캔버스 미리보기 중에 다른 문서로 옮기면 앞 문서에 미리보기 레이어가 남던 것을 고침\n- 포토샵이 명령을 받지 않았을 때 끝난 것처럼 나오던 것을 고침. 이제 까닭을 알리고, 하던 일은 통째로 되돌림. 앞 결과도 그대로 남음"
+      },
       "history": [],
       "name": "hy Screenprint",
       "type": "uxp",
